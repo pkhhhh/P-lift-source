@@ -1,0 +1,46 @@
+﻿# OS & editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Secrets & environment
+.env
+.env.*
+*.pem
+*.key
+*.apk
+*.jks
+*.p12
+*.keystore
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs & generated staging trees
+dist/
+build/
+out/
+release/
+target/
+hosting-dist/
+hosting-dist*/
+windows-app/dist/
+
+# Local caches & temporary test profiles
+.firebase/
+.cache/
+.tmp-*/
+.tmp-edge-profile/
+*.tsbuildinfo
+
+# Installers, archives & logs
+*.exe
+*.msi
+*.dmg
+*.AppImage
+*.zip
+*.tar.gz
+*.blockmap
+*.log
+*-debug.log

@@ -1,0 +1,3647 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-auth="locked" data-ui="v2">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://images.openfoodfacts.org https://static.openfoodfacts.org https://images.openfoodfacts.net; font-src 'self'; connect-src 'self' https: wss: http://localhost:* http://127.0.0.1:*; frame-src 'self' https://p-lift.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="theme-color" content="#110f1e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="P-lift">
+  <title>P-lift</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/ui2.css">
+</head>
+<body>
+  <!-- Global Storage Error Banner (corrupted JSON / quota full) -->
+  <div class="storage-error-banner" id="storageErrorBanner" role="alert" aria-live="assertive" hidden>
+    <div class="storage-error-content">
+      <strong class="storage-error-title" id="storageErrorTitle">Storage issue</strong>
+      <p class="storage-error-text" id="storageErrorText"></p>
+    </div>
+    <button type="button" class="btn btn-ghost btn-xs storage-error-close" id="storageErrorDismissBtn" aria-label="Dismiss storage alert">Dismiss</button>
+  </div>
+
+  <!-- First-Time Dark-Glassmorphic Welcome & Marketing Landing Page (/welcome) -->
+  <section class="welcome-landing" id="welcomeLanding" aria-labelledby="welcomeHeroHeading">
+    <div class="welcome-ambient-glow" aria-hidden="true"></div>
+
+    <header class="welcome-nav">
+      <div class="welcome-nav-inner">
+        <a href="/welcome" class="welcome-brand" id="welcomeBrandLink">
+          <span class="brand-mark welcome-brand-mark" aria-hidden="true">
+            <img src="/logo.png?v=2" alt="" class="brand-logo-img">
+          </span>
+          <span class="welcome-brand-name">P-lift</span>
+        </a>
+        <nav class="welcome-nav-links" aria-label="Welcome sections">
+          <a href="#welcomeShowcaseSection">Showcase</a>
+          <a href="#welcomeFeaturesSection">Features</a>
+          <a href="#welcomeStepsSection">How It Works</a>
+        </nav>
+        <div class="welcome-nav-actions">
+          <button type="button" class="btn btn-ghost btn-xs welcome-signin-trigger" id="welcomeHeaderSignInBtn">Sign In</button>
+          <button type="button" class="btn welcome-cta-primary btn-xs welcome-signup-trigger" id="welcomeHeaderSignUpBtn">Get Started</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="welcome-container">
+      <!-- Hero Section -->
+      <div class="welcome-hero-block">
+        <span class="welcome-eyebrow-pill">
+          <span class="welcome-eyebrow-dot" aria-hidden="true"></span>
+          <span>Strength training &amp; nutrition</span>
+        </span>
+        <h1 class="welcome-hero-title" id="welcomeHeroHeading">
+          Every rep.<br>
+          <span class="welcome-hero-accent">Every calorie.</span>
+        </h1>
+        <p class="welcome-hero-lead">
+          Plan your workouts, check your form in 3D and track meals alongside your lifts. Pick up where you left off on any device.
+        </p>
+        <div class="welcome-hero-ctas">
+          <button type="button" class="btn welcome-cta-primary welcome-cta-lg welcome-signup-trigger" id="welcomeHeroSignUpBtn">
+            Get Started &rarr;
+          </button>
+          <button type="button" class="btn btn-ghost welcome-cta-lg welcome-signin-trigger" id="welcomeHeroSignInBtn">
+            Sign In
+          </button>
+        </div>
+        <div class="welcome-downloads" aria-label="Download P-lift from GitHub">
+          <a href="https://github.com/pkhhhh/P-lift-downloads/releases/latest/download/P-lift-Android.apk" target="_blank" rel="noopener noreferrer">↓ Android APK</a>
+          <a href="https://github.com/pkhhhh/P-lift-downloads/releases/latest/download/P-lift-Windows.exe" target="_blank" rel="noopener noreferrer">↓ Windows x64</a>
+          <a href="https://github.com/pkhhhh/P-lift-downloads/releases/latest" target="_blank" rel="noopener noreferrer">GitHub releases ↗</a>
+        </div>
+        <div class="welcome-trust-strip" aria-label="Key platform highlights">
+          <span>100% Free</span>
+          <span class="welcome-trust-sep" aria-hidden="true"></span>
+          <span>Works offline</span>
+          <span class="welcome-trust-sep" aria-hidden="true"></span>
+          <span>Cloud sync</span>
+        </div>
+      </div>
+
+      <figure class="welcome-hero-banner-wrap" aria-label="Explore P-lift screens">
+        <div class="welcome-deck">
+          <button type="button" data-position="left" aria-pressed="false">
+            <img src="/assets/welcome/workout-preview.png?v=1" alt="Live workout" draggable="false">
+          </button>
+          <button type="button" data-position="center" aria-pressed="true">
+            <img src="/assets/welcome/exercise-3d-preview.png?v=1" alt="3D exercises" draggable="false" fetchpriority="high">
+          </button>
+          <button type="button" data-position="right" aria-pressed="false">
+            <img src="/assets/welcome/calories-preview.png?v=5" alt="Calorie tracker" draggable="false">
+          </button>
+        </div>
+        <figcaption>
+          <button type="button" aria-label="Previous preview">&#8592;</button>
+          <span aria-live="polite">3D exercises</span>
+          <button type="button" aria-label="Next preview">&#8594;</button>
+        </figcaption>
+      </figure>
+
+      <!-- Minimalist Capability Strip -->
+      <div class="welcome-metrics-bar" aria-label="Platform capabilities">
+        <div class="welcome-metric-item">
+          <strong>682</strong>
+          <span>3D exercises</span>
+        </div>
+        <div class="welcome-metric-item">
+          <strong>24</strong>
+          <span>Muscle groups</span>
+        </div>
+        <div class="welcome-metric-item">
+          <strong>9 axes</strong>
+          <span>Volume chart</span>
+        </div>
+        <div class="welcome-metric-item">
+          <strong>52 weeks</strong>
+          <span>Activity history</span>
+        </div>
+      </div>
+
+      <!-- Interactive App previews -->
+      <section class="welcome-showcase" id="welcomeShowcaseSection" aria-labelledby="welcomeShowcaseHeading">
+        <div class="welcome-section-head">
+          <span class="welcome-section-kicker">App previews</span>
+          <h2 class="welcome-section-title" id="welcomeShowcaseHeading">Inside P-lift</h2>
+          <p class="welcome-section-sub">Choose a category to preview the screens you’ll use.</p>
+        </div>
+
+        <div class="welcome-showcase-tabs" id="welcomeShowcaseTabs" role="tablist" aria-label="Filter product screens">
+          <button type="button" role="tab" class="welcome-showcase-tab is-active" data-showcase-group="training" aria-selected="true">Training &amp; Plates</button>
+          <button type="button" role="tab" class="welcome-showcase-tab" data-showcase-group="library" aria-selected="false">3D Library</button>
+          <button type="button" role="tab" class="welcome-showcase-tab" data-showcase-group="nutrition" aria-selected="false">Calories &amp; Weight</button>
+          <button type="button" role="tab" class="welcome-showcase-tab" data-showcase-group="analytics" aria-selected="false">Volume &amp; AI</button>
+        </div>
+
+        <div class="welcome-preview-grid" id="welcomeShowcaseGrid">
+          <article class="welcome-preview-card" data-showcase-item="training">
+            <div class="welcome-phone-frame">
+              <img
+                src="/assets/welcome/workout-preview.png?v=1"
+                alt="P-lift Live Workout mode with previous workout ghost targets, RIR selector, unilateral L/R toggle, supersets, warm-up generator, PR e1RM badge, and rest timer"
+                width="390"
+                height="844"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="welcome-preview-copy">
+              <span class="welcome-preview-tag">Live Workout</span>
+              <h3>Log each set</h3>
+              <p>See your last workout as you lift.</p>
+              <ul class="welcome-preview-bullets">
+                <li>Reuse weights and reps</li>
+                <li>Pair exercises in supersets</li>
+                <li>Time your rest between sets</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="welcome-preview-card" data-showcase-item="training">
+            <div class="welcome-phone-frame">
+              <img
+                src="/assets/welcome/plates-preview.png?v=1"
+                alt="P-lift interactive 3D Visual Plate Calculator showing a 155 kg loaded barbell with color-coded plates and customizable plate inventory"
+                width="390"
+                height="844"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="welcome-preview-copy">
+              <span class="welcome-preview-tag">Plate Calculator</span>
+              <h3>Load the bar</h3>
+              <p>Enter a target weight to see the plates for each side.</p>
+              <ul class="welcome-preview-bullets">
+                <li>Rotate the bar in 3D</li>
+                <li>Switch between kg and lb</li>
+                <li>Save plate colors and sizes</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="welcome-preview-card" data-showcase-item="library" hidden>
+            <div class="welcome-phone-frame">
+              <img
+                src="/assets/welcome/exercise-3d-preview.png?v=1"
+                alt="P-lift interactive 3D movement form player for Barbell Bench Press with Male/Female toggle, 360-degree orbit, form cues, and Best Estimated 1RM"
+                width="390"
+                height="844"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="welcome-preview-copy">
+              <span class="welcome-preview-tag">3D Form Player</span>
+              <h3>Check your form</h3>
+              <p>Watch each movement from the angle you need.</p>
+              <ul class="welcome-preview-bullets">
+                <li>Rotate the model 360°</li>
+                <li>Slow down the animation</li>
+                <li>Replay saved clips offline</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="welcome-preview-card" data-showcase-item="library" hidden>
+            <div class="welcome-phone-frame">
+              <img
+                src="/assets/welcome/muscles-preview.png?v=5"
+                alt="P-lift Exercise Library with 22-muscle Front and Back interactive body map and equipment filters"
+                width="390"
+                height="844"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="welcome-preview-copy">
+              <span class="welcome-preview-tag">Exercise Library</span>
+              <h3>Find a movement</h3>
+              <p>Tap a muscle on the body map to find exercises.</p>
+              <ul class="welcome-preview-bullets">
+                <li>Explore front and back views</li>
+                <li>Filter by equipment</li>
+                <li>Add your own exercises</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="welcome-preview-card" data-showcase-item="nutrition" hidden>
+            <div class="welcome-phone-frame">
+              <img
+                src="/assets/welcome/calories-preview.png?v=5"
+                alt="P-lift glowing 360-degree Calories, Protein, Carbs, and Fats rings with Copy Yesterday and intake graph"
+                width="390"
+                height="844"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="welcome-preview-copy">
+              <span class="welcome-preview-tag">Calories &amp; Macros</span>
+              <h3>Track daily intake</h3>
+              <p>See how much of each daily target remains.</p>
+              <ul class="welcome-preview-bullets">
+                <li>Copy yesterday’s meals</li>
+                <li>Save custom foods</li>
+                <li>Review your macros</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="welcome-preview-card" data-showcase-item="nutrition" hidden>
+            <div class="welcome-phone-frame">
+              <img
+                src="/assets/welcome/weight-preview.png?v=5"
+                alt="P-lift Weight Tracker with 7-day rolling average, week-over-week delta, adaptive BMR projection curve, and goal line"
+                width="390"
+                height="844"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="welcome-preview-copy">
+              <span class="welcome-preview-tag">Weight &amp; BMR</span>
+              <h3>Follow your trend</h3>
+              <p>See the direction of your weight beyond daily changes.</p>
+              <ul class="welcome-preview-bullets">
+                <li>Compare weekly averages</li>
+                <li>View your projected weight</li>
+                <li>Check progress toward your goal</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="welcome-preview-card" data-showcase-item="analytics" hidden>
+            <div class="welcome-phone-frame">
+              <img
+                src="/assets/welcome/sets-preview.png?v=1"
+                alt="P-lift Sets Distribution 9-axis muscle radar chart, workout totals, and balanced percentage legend"
+                width="390"
+                height="844"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="welcome-preview-copy">
+              <span class="welcome-preview-tag">Sets &amp; Volume</span>
+              <h3>Review your volume</h3>
+              <p>See which muscles get the most work.</p>
+              <ul class="welcome-preview-bullets">
+                <li>Compare muscle groups</li>
+                <li>Check the weekly heatmap</li>
+                <li>Review fatigue alerts</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="welcome-preview-card" data-showcase-item="analytics" hidden>
+            <div class="welcome-phone-frame">
+              <img
+                src="/assets/welcome/ai-coach-preview.png?v=2"
+                alt="P-lift optional BYOK AI Coach showing live progressive overload Push day targets and protein guidance"
+                width="390"
+                height="844"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="welcome-preview-copy">
+              <span class="welcome-preview-tag">AI Coach &middot; Optional</span>
+              <h3>Ask about your plan</h3>
+              <p>Connect your own AI provider to discuss your training.</p>
+              <ul class="welcome-preview-bullets">
+                <li>Review your split</li>
+                <li>Plan weight increases</li>
+                <li>Explore meal ideas</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- What's New Feature Grid -->
+      <section class="welcome-highlights-section" id="welcomeFeaturesSection" aria-labelledby="welcomeHighlightsHeading">
+        <div class="welcome-section-head">
+          <span class="welcome-section-kicker">Features</span>
+          <h2 class="welcome-section-title" id="welcomeHighlightsHeading">Make P-lift yours</h2>
+        </div>
+
+        <div class="welcome-highlights-grid">
+          <article class="welcome-highlight-card">
+            <div class="welcome-highlight-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.43-.18-.84-.44-1.12-.29-.29-.44-.65-.44-1.12a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2Z"/></svg>
+            </div>
+            <h3>Your color palette</h3>
+            <p>Choose a theme or set your own colors for the app and charts.</p>
+            <div class="welcome-theme-swatches" aria-hidden="true">
+              <span style="--sw:#8b5cf6"></span>
+              <span style="--sw:#06b6d4"></span>
+              <span style="--sw:#10b981"></span>
+              <span style="--sw:#3b82f6"></span>
+              <span style="--sw:#f43f5e"></span>
+              <span style="--sw:#f59e0b"></span>
+            </div>
+          </article>
+
+          <article class="welcome-highlight-card">
+            <div class="welcome-highlight-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+            </div>
+            <h3>A year of activity</h3>
+            <p>See workouts, meals and active streaks together on your calendar.</p>
+          </article>
+
+          <article class="welcome-highlight-card">
+            <div class="welcome-highlight-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/></svg>
+            </div>
+            <h3>Flexible routines</h3>
+            <p>Search for exercises and adjust the sets and weights for each day.</p>
+          </article>
+
+          <article class="welcome-highlight-card">
+            <div class="welcome-highlight-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <h3>Fatigue alerts</h3>
+            <p>See when training volume climbs or estimated strength drops across sessions.</p>
+          </article>
+
+          <article class="welcome-highlight-card">
+            <div class="welcome-highlight-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"/></svg>
+            </div>
+            <h3>Offline form guides</h3>
+            <p>Replay previously viewed exercises when the gym has poor reception.</p>
+          </article>
+
+          <article class="welcome-highlight-card">
+            <div class="welcome-highlight-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <h3>Cross-device sync</h3>
+            <p>Keep your plan in sync on iPhone, Android and Windows.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Clean 6-Step Workflow -->
+      <section class="welcome-steps-section" id="welcomeStepsSection" aria-labelledby="welcomeStepsHeading">
+        <div class="welcome-section-head">
+          <span class="welcome-section-kicker">How It Works</span>
+          <h2 class="welcome-section-title" id="welcomeStepsHeading">Your first week with P-lift</h2>
+        </div>
+
+        <ol class="welcome-steps-grid">
+          <li class="welcome-step-card">
+            <span class="welcome-step-num">01</span>
+            <h3>Plan your week</h3>
+            <p>Choose a routine or build one around the days you can train.</p>
+          </li>
+          <li class="welcome-step-card">
+            <span class="welcome-step-num">02</span>
+            <h3>Choose your lifts</h3>
+            <p>Find exercises by muscle group and check each movement in 3D.</p>
+          </li>
+          <li class="welcome-step-card">
+            <span class="welcome-step-num">03</span>
+            <h3>Record your sets</h3>
+            <p>Log weights and reps as you train. Use the timer between sets.</p>
+          </li>
+          <li class="welcome-step-card">
+            <span class="welcome-step-num">04</span>
+            <h3>Set a weight goal</h3>
+            <p>Enter your starting weight and choose a target to follow over time.</p>
+          </li>
+          <li class="welcome-step-card">
+            <span class="welcome-step-num">05</span>
+            <h3>Log your meals</h3>
+            <p>Add foods to see how your daily calories and macros compare with your goals.</p>
+          </li>
+          <li class="welcome-step-card">
+            <span class="welcome-step-num">06</span>
+            <h3>Review your week</h3>
+            <p>Check your training volume and adjust next week’s plan.</p>
+          </li>
+        </ol>
+
+        <div class="welcome-bottom-cta">
+          <div>
+            <h3>Ready for your first session?</h3>
+            <p>Set up your training plan in four guided steps.</p>
+          </div>
+          <div class="welcome-bottom-cta-btns">
+            <button type="button" class="btn welcome-cta-primary welcome-signup-trigger" id="welcomeBottomSignUpBtn">Get Started &rarr;</button>
+            <button type="button" class="btn btn-ghost welcome-signin-trigger" id="welcomeBottomSignInBtn">Sign In</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="welcome-footer-bar">
+        <div class="welcome-footer-brand">
+          <strong>P-lift</strong>
+          <span>&copy; 2026 &middot; Open Source</span>
+        </div>
+        <div class="welcome-footer-links">
+          <button type="button" class="welcome-footer-link" id="welcomeDownloadPdfBtn">Tutorial (PDF)</button>
+          <a href="https://github.com/pkhhhh/P-lift-source" target="_blank" rel="noopener noreferrer" class="welcome-footer-link">GitHub</a>
+          <button type="button" class="welcome-footer-link welcome-signin-trigger">Sign In</button>
+          <button type="button" class="welcome-footer-link welcome-signup-trigger">Sign Up</button>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Dark Glassmorphic Auth Gate (shown when visitor clicks Sign In / Sign Up) -->
+  <section class="auth-gate" id="authGate" aria-labelledby="authCardTitle">
+    <div class="auth-backdrop-glow" aria-hidden="true"></div>
+    <div class="auth-card" role="region" aria-labelledby="authCardTitle">
+      <button type="button" class="auth-back-welcome-btn" id="authBackToWelcomeBtn">&larr; Back to Welcome</button>
+      <div class="auth-brand">
+        <div class="brand-mark auth-brand-mark" aria-hidden="true">
+          <img src="/logo.png?v=2" alt="" class="brand-logo-img">
+        </div>
+        <div>
+          <h1 class="auth-title" id="authCardTitle">P-lift</h1>
+          <p class="auth-subtitle" id="authSubtitle">Sign in to sync your workouts &amp; split</p>
+        </div>
+      </div>
+
+      <div class="segmented auth-mode-toggle" role="tablist" aria-label="Authentication mode">
+        <button
+          type="button"
+          role="tab"
+          id="authModeSignInBtn"
+          class="segmented-btn auth-mode-btn"
+          aria-selected="true"
+        >
+          Sign In
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="authModeSignUpBtn"
+          class="segmented-btn auth-mode-btn"
+          aria-selected="false"
+        >
+          Sign Up
+        </button>
+      </div>
+
+      <form class="auth-form" id="authForm" novalidate>
+        <div class="field" id="authDisplayNameWrap" hidden>
+          <label for="authDisplayName" class="section-label">Display Name</label>
+          <input
+            type="text"
+            id="authDisplayName"
+            name="displayName"
+            class="input auth-input"
+            autocomplete="name"
+            maxlength="24"
+            placeholder="Your display name"
+            aria-describedby="authError"
+          >
+        </div>
+
+        <div class="field">
+          <label for="authEmail" class="section-label">Email</label>
+          <input
+            type="email"
+            id="authEmail"
+            name="email"
+            class="input auth-input"
+            autocomplete="email"
+            autocapitalize="none"
+            autocorrect="off"
+            spellcheck="false"
+            maxlength="120"
+            placeholder="you@example.com"
+            aria-describedby="authError"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <div class="auth-field-head">
+            <label for="authPassword" class="section-label">Password</label>
+            <button type="button" class="auth-link-btn" id="authForgotBtn">Forgot password?</button>
+          </div>
+          <div class="password-input-wrap">
+            <input
+              type="password"
+              id="authPassword"
+              name="password"
+              class="input auth-input auth-password-input"
+              autocomplete="current-password"
+              minlength="8"
+              placeholder="Minimum 8 characters"
+              aria-describedby="authError"
+              required
+            >
+            <button
+              type="button"
+              class="password-toggle-btn"
+              id="authPasswordToggle"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              <svg class="pw-icon-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="pw-icon-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/>
+                <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/>
+                <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/>
+                <path d="m2 2 20 20"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="field" id="authConfirmWrap" hidden>
+          <label for="authConfirmPassword" class="section-label">Confirm Password</label>
+          <div class="password-input-wrap">
+            <input
+              type="password"
+              id="authConfirmPassword"
+              name="confirmPassword"
+              class="input auth-input auth-password-input"
+              autocomplete="new-password"
+              minlength="8"
+              placeholder="Re-enter password"
+              aria-describedby="authError"
+            >
+            <button
+              type="button"
+              class="password-toggle-btn"
+              id="authConfirmToggle"
+              aria-label="Show confirm password"
+              aria-pressed="false"
+            >
+              <svg class="pw-icon-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="pw-icon-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/>
+                <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/>
+                <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/>
+                <path d="m2 2 20 20"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p class="auth-error" id="authError" role="alert" aria-live="assertive" hidden></p>
+        <p class="auth-info" id="authInfo" role="status" aria-live="polite" hidden></p>
+
+        <p class="auth-device-note" id="authDeviceNote" hidden>
+          Your workouts, splits, calories, and weight logs sync securely to your cloud account across devices.
+        </p>
+
+        <button type="submit" class="btn btn-primary auth-submit-btn" id="authSubmitBtn">
+          <span class="auth-spinner" id="authSpinner" hidden aria-hidden="true"></span>
+          <span id="authSubmitText">Sign In</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <img src="/logo.png?v=2" alt="" class="brand-logo-img">
+        </div>
+        <div>
+          <h1 class="brand-title">P-lift</h1>
+          <p class="brand-subtitle">Plan your gym split &amp; track every set</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="topbar-actions" id="topbarRepeatWrap">
+          <span class="topbar-repeat-label">Cycle repetition</span>
+          <div class="segmented segmented-topbar" id="repeatModeToggle" role="radiogroup" aria-label="Cycle repetition">
+            <span class="segmented-pill-indicator" id="repeatPillIndicator" aria-hidden="true"></span>
+            <button
+              type="button"
+              role="radio"
+              id="modeContinuousBtn"
+              class="segmented-btn"
+              data-mode="continuous"
+              aria-checked="true"
+              title="Day 1 restarts immediately after your last split day"
+            >
+              After last day
+            </button>
+            <button
+              type="button"
+              role="radio"
+              id="modeWeeklyBtn"
+              class="segmented-btn"
+              data-mode="weekly"
+              aria-checked="false"
+              title="Anchors each split day to its weekday every week"
+            >
+              Every week
+            </button>
+          </div>
+        </div>
+        <button type="button" class="topbar-settings-btn" id="tabSettingsBtn" aria-label="Settings" title="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace" id="mainWorkspace" data-view="calendar">
+      <!-- Left panel: Split Builder -->
+      <aside class="panel builder-panel" id="builderPanel" aria-labelledby="splitNameInput">
+        <div class="panel-header">
+          <div class="split-title-wrap">
+            <input
+              type="text"
+              id="splitNameInput"
+              class="split-name-input"
+              maxlength="36"
+              aria-label="Current split name"
+              title="Click to rename your split"
+            >
+            <p class="panel-meta" id="splitSummary"></p>
+          </div>
+          <div class="split-header-actions" id="splitHeaderActions">
+            <button
+              type="button"
+              class="btn btn-ghost btn-xs new-cycle-btn"
+              id="newCycleBtn"
+              title="Archive past days, save current split as preset, and start a fresh cycle"
+            >
+              Add New Cycle
+            </button>
+            <div class="preset-dropdown" id="presetDropdown">
+            <button
+              type="button"
+              class="preset-trigger"
+              id="presetTriggerBtn"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="presetMenu"
+            >
+              <span>Preset Cycles</span>
+              <svg class="preset-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="preset-menu" id="presetMenu" role="menu" hidden>
+              <form class="preset-save-form" id="savePresetForm">
+                <label for="newPresetNameInput" class="section-label-mini">Save current split as preset</label>
+                <div class="preset-save-row">
+                  <input
+                    type="text"
+                    id="newPresetNameInput"
+                    class="input input-sm"
+                    placeholder="e.g. Summer PPL…"
+                    maxlength="32"
+                    autocomplete="off"
+                    required
+                  >
+                  <button type="submit" class="btn btn-primary btn-xs">Save</button>
+                </div>
+              </form>
+              <div class="preset-menu-scroll" id="presetMenuList"></div>
+            </div>
+          </div>
+          <input type="file" id="importSplitFileInput" accept=".json,application/json" hidden>
+          <button
+            type="button"
+            class="btn btn-ghost btn-xs split-io-btn split-extra-action"
+            id="importSplitBtn"
+            title="Import a workout split (.json file)"
+            hidden
+          >
+            Import(JSON)
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary btn-xs split-io-btn share-trigger-btn split-extra-action"
+            id="shareSplitViewBtn"
+            title="Share your split and stats"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"/>
+              <circle cx="6" cy="12" r="3"/>
+              <circle cx="18" cy="19" r="3"/>
+              <path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>
+            </svg>
+            <span>Share</span>
+          </button>
+          <button
+            type="button"
+            class="btn btn-ghost btn-xs split-more-btn"
+            id="splitActionsMoreBtn"
+            aria-expanded="false"
+            title="Show Import and Share options"
+          >
+            More +2
+          </button>
+          </div>
+        </div>
+
+        <div class="inline-notice" id="weeklyOverflowNotice" hidden>
+          Weekly mode anchors the first 7 days of your split to weekdays. Switch to <strong>After last day</strong> to cycle through all <span id="overflowCount"></span> days.
+        </div>
+
+        <!-- Starting Date -->
+        <div class="settings-row">
+          <div class="field">
+            <label for="startDateInput" class="section-label">Starting Date</label>
+            <input type="date" id="startDateInput" class="input">
+          </div>
+        </div>
+
+        <!-- Ordered Split Days List -->
+        <div class="split-list-wrap">
+          <div class="split-list-head">
+            <span class="section-label">Splits</span>
+            <div class="split-head-actions">
+              <button
+                type="button"
+                class="split-head-icon-btn"
+                id="splitSearchToggleBtn"
+                aria-label="Search splits and exercises"
+                aria-expanded="false"
+                aria-controls="splitSearchWrap"
+                title="Search splits"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="m20 20-3.5-3.5"/>
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="split-head-icon-btn"
+                id="splitAddDayQuickBtn"
+                aria-label="Add new split day"
+                title="Add new split day"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="split-search-wrap" id="splitSearchWrap" hidden>
+            <input
+              type="search"
+              id="splitSearchInput"
+              class="input input-sm split-search-input"
+              placeholder="Filter days or exercises…"
+              autocomplete="off"
+              aria-label="Filter split days or exercises"
+            >
+          </div>
+          <ul class="split-list" id="splitList" aria-label="Ordered list of split days"></ul>
+        </div>
+
+        <!-- Add Day Form -->
+        <form class="add-day-form" id="addDayForm">
+          <div class="add-day-row">
+            <label class="visually-hidden" for="newDayName">Day name</label>
+            <input
+              type="text"
+              id="newDayName"
+              class="input"
+              placeholder="e.g. Push, Upper, Arms, Rest…"
+              maxlength="28"
+              required
+              autocomplete="off"
+            >
+            <button type="submit" class="btn btn-primary">Add</button>
+          </div>
+          <div class="add-day-options">
+            <label class="check-label">
+              <input type="checkbox" id="newDayIsRest">
+              <span>Rest day</span>
+            </label>
+            <div class="color-picker" id="newDayColors" role="radiogroup" aria-label="Day accent color"></div>
+          </div>
+        </form>
+      </aside>
+
+      <!-- Right panel: Calendar -->
+      <section class="panel calendar-panel" id="calendarPanel" aria-labelledby="calendarHeading">
+        <div class="calendar-header">
+          <div class="calendar-title-group">
+            <div class="calendar-title-row">
+              <h2 id="calendarHeading" class="calendar-month"></h2>
+              <div class="calendar-streak-badge" id="calendarStreakBadge" title="Consecutive completed workouts including up to 3 rest days in a row (4+ rest days resets streak)">
+                <svg class="streak-flame-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.7 2.2c.3 2.5-.9 4.5-2.4 6.1-1.6 1.7-3.3 3.4-3.3 6.2 0 3.2 2.5 5.8 5.6 6 3.5.2 6.4-2.6 6.4-6.1 0-2.6-1.2-4.8-2.9-6.6-.2 1.4-.9 2.5-2 3.1.4-2.8-.2-6.1-1.4-8.7z"/>
+                </svg>
+                <span class="streak-count" id="calendarStreakText">0-day streak</span>
+                <span class="streak-meta" id="calendarStreakMeta" hidden></span>
+              </div>
+            </div>
+            <p class="calendar-stats" id="monthStats"></p>
+          </div>
+          <div class="calendar-nav">
+            <div class="segmented segmented-cal-view" id="calViewToggle" role="radiogroup" aria-label="Calendar view">
+              <span class="segmented-pill-indicator" id="calViewPillIndicator" aria-hidden="true"></span>
+              <button type="button" role="radio" id="calViewWeekBtn" class="segmented-btn" aria-checked="true">Week</button>
+              <button type="button" role="radio" id="calViewMonthBtn" class="segmented-btn" aria-checked="false">Month</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-compact" id="startTodayBtn" title="Start today's workout in full-screen mode">
+              Start Today's Workout
+            </button>
+            <div class="nav-arrows">
+              <button type="button" class="icon-btn" id="prevMonthBtn" aria-label="Previous week" title="Previous week">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6"/>
+                </svg>
+              </button>
+              <button type="button" class="icon-btn" id="nextMonthBtn" aria-label="Next week" title="Next week">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calendar-legend" id="calendarLegend" aria-label="Split legend"></div>
+
+        <div class="calendar-weekdays" id="weekdayHeaders" aria-hidden="true"></div>
+        <div class="calendar-grid" id="calendarGrid" role="grid" aria-labelledby="calendarHeading"></div>
+
+        <!-- Feature 9: Yearly Consistency Heatmap (Last 52 Weeks) -->
+        <div class="card yearly-heatmap-card" id="yearlyHeatmapCard">
+          <div class="sets-section-head">
+            <div>
+              <h3 class="sets-section-title">Yearly Consistency</h3>
+              <p class="calendar-stats" id="yearlyHeatmapSummary" style="margin-top:2px;">Last 52 weeks of training &amp; nutrition</p>
+            </div>
+          </div>
+          <div class="yearly-heatmap-wrap">
+            <div class="yearly-heatmap-grid" id="yearlyHeatmapGrid" role="group" aria-label="Yearly consistency heatmap"></div>
+          </div>
+          <div class="yearly-heatmap-tooltip" id="yearlyHeatmapTooltip" role="status" hidden></div>
+          <div class="volume-heatmap-legend" aria-label="Consistency intensity scale">
+            <span class="vh-leg-item"><i class="vh-swatch yc-0"></i>None</span>
+            <span class="vh-leg-item"><i class="vh-swatch yc-1"></i>Nutrition</span>
+            <span class="vh-leg-item"><i class="vh-swatch yc-2"></i>Workout</span>
+            <span class="vh-leg-item" title="Workout and nutrition target met"><i class="vh-swatch yc-3"></i>+ Target</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Exercises Repository Panel -->
+      <section class="panel exercises-panel" id="exercisesPanel" aria-labelledby="exercisesHeading">
+        <div class="exercises-header">
+          <div>
+            <h2 id="exercisesHeading" class="calendar-month">Exercise Library</h2>
+            <p class="calendar-stats" id="exercisesSubtitle">Choose a muscle group to browse base exercises</p>
+          </div>
+          <div class="exercises-search-wrap">
+            <label for="exerciseSearchInput" class="visually-hidden">Search exercises</label>
+            <input
+              type="search"
+              id="exerciseSearchInput"
+              class="input"
+              placeholder="Search exercises…"
+              autocomplete="off"
+            >
+          </div>
+        </div>
+
+        <div class="repo-muscle-pills" id="repoMusclePills" role="tablist" aria-label="Filter exercises by muscle group"></div>
+
+        <div class="repo-equipment-pills" id="repoEquipmentPills" role="tablist" aria-label="Filter exercises by equipment"></div>
+
+        <div class="repo-focus-banner card" id="repoFocusBanner">
+          <div class="repo-focus-copy">
+            <span class="dialog-eyebrow">Target Focus</span>
+            <h3 class="repo-focus-title" id="repoFocusTitle">Full Body</h3>
+            <p class="repo-focus-sub" id="repoFocusSub">Tap a muscle group pill above or highlight directly on the body map</p>
+          </div>
+          <div class="repo-focus-svg-wrap" id="repoFocusSvgWrap"></div>
+        </div>
+
+        <form class="repo-add-custom" id="repoAddCustomForm">
+          <input
+            type="text"
+            id="repoCustomName"
+            class="input input-sm"
+            placeholder="Add a custom exercise (e.g. Back Rows)…"
+            maxlength="48"
+            required
+            autocomplete="off"
+          >
+          <div class="muscle-picker-dropdown" id="customMusclePicker">
+            <button
+              type="button"
+              class="preset-trigger muscle-picker-trigger"
+              id="customMuscleTrigger"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="customMusclePopover"
+            >
+              <span id="customMuscleTriggerText">Main: Chest</span>
+              <svg class="preset-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="muscle-picker-popover" id="customMusclePopover" hidden>
+              <div class="muscle-picker-section">
+                <span class="section-label-mini">Main muscle group(s)</span>
+                <div class="muscle-picker-pills" id="customPrimaryPills"></div>
+              </div>
+              <div class="muscle-picker-section">
+                <span class="section-label-mini">Other active muscle groups</span>
+                <div class="muscle-picker-pills" id="customSecondaryPills"></div>
+              </div>
+              <div class="muscle-picker-preview" id="customMusclePreview"></div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-xs">+ Add</button>
+        </form>
+
+        <div class="repo-grid" id="repoExerciseGrid"></div>
+      </section>
+
+      <!-- Calorie Calculator Panel -->
+      <section class="panel calories-panel" id="caloriesPanel" aria-labelledby="caloriesHeading">
+        <div class="exercises-header">
+          <div>
+            <h2 id="caloriesHeading" class="calendar-month">BMR Calculator</h2>
+            <p class="calendar-stats">Estimate your BMR, maintenance calories (TDEE), and gym macro targets</p>
+          </div>
+          <div class="bmr-header-controls">
+            <div class="segmented segmented-mini" role="radiogroup" aria-label="Calculator units">
+              <button type="button" role="radio" class="segmented-btn" id="calUnitMetricBtn" aria-checked="true">Metric (kg/cm)</button>
+              <button type="button" role="radio" class="segmented-btn" id="calUnitImperialBtn" aria-checked="false">Imperial (lb/in)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calories-layout">
+          <div class="card calories-form-card" id="calFormCard">
+            <div class="field">
+              <span class="section-label">Sex</span>
+              <div class="segmented" role="radiogroup" aria-label="Biological sex">
+                <button type="button" role="radio" class="segmented-btn" id="calSexMaleBtn" aria-checked="true">Male</button>
+                <button type="button" role="radio" class="segmented-btn" id="calSexFemaleBtn" aria-checked="false">Female</button>
+              </div>
+            </div>
+
+            <div class="cal-inputs-grid">
+              <div class="field">
+                <label for="calAgeInput" class="section-label">Age (years)</label>
+                <input type="number" id="calAgeInput" class="input" min="13" max="100" value="24">
+              </div>
+              <div class="field">
+                <label for="calWeightInput" class="section-label" id="calWeightLabel">Weight (kg)</label>
+                <input type="number" id="calWeightInput" class="input" min="30" max="350" step="0.5" value="75">
+              </div>
+              <div class="field">
+                <label for="calHeightInput" class="section-label" id="calHeightLabel">Height (cm)</label>
+                <input type="number" id="calHeightInput" class="input" min="100" max="250" step="0.5" value="178">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="calActivitySelect" class="section-label">Activity Level</label>
+              <select id="calActivitySelect" class="input">
+                <option value="1.2">Sedentary (little or no exercise)</option>
+                <option value="1.375">Lightly active (1–3 days / week)</option>
+                <option value="1.55" selected>Moderately active (3–5 days / week)</option>
+                <option value="1.725">Very active (6–7 days / week)</option>
+                <option value="1.9">Extra active (athlete / physical job)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <span class="section-label">Goal</span>
+              <div class="cal-goal-grid" id="calGoalGrid" role="radiogroup" aria-label="Calorie goal">
+                <button type="button" role="radio" class="cal-goal-btn" data-delta="-500" aria-checked="false">
+                  <strong>Cut</strong>
+                  <span>−500 kcal</span>
+                </button>
+                <button type="button" role="radio" class="cal-goal-btn" data-delta="-250" aria-checked="false">
+                  <strong>Lean Cut</strong>
+                  <span>−250 kcal</span>
+                </button>
+                <button type="button" role="radio" class="cal-goal-btn" data-delta="0" aria-checked="true">
+                  <strong>Maintain</strong>
+                  <span>0 kcal</span>
+                </button>
+                <button type="button" role="radio" class="cal-goal-btn" data-delta="250" aria-checked="false">
+                  <strong>Lean Bulk</strong>
+                  <span>+250 kcal</span>
+                </button>
+                <button type="button" role="radio" class="cal-goal-btn" data-delta="500" aria-checked="false">
+                  <strong>Bulk</strong>
+                  <span>+500 kcal</span>
+                </button>
+                <button type="button" role="radio" class="cal-goal-btn" data-goal="custom" id="calGoalCustomBtn" aria-checked="false">
+                  <strong>Custom</strong>
+                  <span id="calGoalCustomSub">Own target</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="calories-results-col" id="calResultsCol">
+            <div class="card cal-hero-card">
+              <span class="dialog-eyebrow">Daily Target</span>
+              <div class="cal-hero-value">
+                <input
+                  type="number"
+                  id="calTargetInput"
+                  class="cal-hero-input"
+                  min="800"
+                  max="10000"
+                  step="10"
+                  aria-label="Daily target calories"
+                  title="Click to enter a custom daily calorie target"
+                >
+                <small>kcal / day</small>
+              </div>
+              <div class="cal-hero-sub-row">
+                <p class="cal-hero-sub" id="calHeroSub">Mifflin–St Jeor estimate</p>
+                <button type="button" class="cal-reset-target-btn" id="calResetTargetBtn" hidden>Reset to auto</button>
+              </div>
+            </div>
+
+            <div class="ex-stats-strip">
+              <div class="ex-stat-card">
+                <span class="ex-stat-val" id="calBmrValue">—</span>
+                <span class="ex-stat-lbl">BMR (Rest)</span>
+              </div>
+              <div class="ex-stat-card">
+                <span class="ex-stat-val" id="calTdeeValue">—</span>
+                <span class="ex-stat-lbl">Maintenance</span>
+              </div>
+              <div class="ex-stat-card">
+                <span class="ex-stat-val" id="calDeltaValue">0</span>
+                <span class="ex-stat-lbl">Adjustment</span>
+              </div>
+            </div>
+
+            <div class="card cal-macros-card">
+              <div class="e1rm-card-head">
+                <span class="section-label" style="margin-bottom:0;">Daily Macros</span>
+                <span class="hint-inline">Drag handles to adjust ratio</span>
+              </div>
+              <div class="macro-presets-row">
+                <button type="button" class="preset-chip" data-p="30" data-c="40">30/40/30</button>
+                <button type="button" class="preset-chip" data-p="35" data-c="40">High Protein</button>
+                <button type="button" class="preset-chip" data-p="35" data-c="20">Low Carb</button>
+              </div>
+              <div class="macro-bar macro-slider-track" id="macroSliderTrack" aria-label="Adjust protein, carbs, and fat ratio">
+                <span class="macro-seg macro-protein" id="macroBarProtein"></span>
+                <span class="macro-seg macro-carbs" id="macroBarCarbs"></span>
+                <span class="macro-seg macro-fat" id="macroBarFat"></span>
+                <button
+                  type="button"
+                  class="macro-handle"
+                  id="macroHandle1"
+                  role="slider"
+                  aria-label="Protein percentage"
+                  aria-valuemin="10"
+                  aria-valuemax="80"
+                  title="Drag to adjust Protein / Carbs split"
+                ></button>
+                <button
+                  type="button"
+                  class="macro-handle"
+                  id="macroHandle2"
+                  role="slider"
+                  aria-label="Protein plus carbs percentage"
+                  aria-valuemin="20"
+                  aria-valuemax="90"
+                  title="Drag to adjust Carbs / Fat split"
+                ></button>
+              </div>
+              <div class="macro-cards-grid">
+                <div class="macro-stat">
+                  <span class="macro-dot macro-protein"></span>
+                  <div class="macro-stat-body">
+                    <div class="macro-input-wrap">
+                      <input type="number" id="calProteinInput" class="macro-gram-input" min="10" max="900" step="1" aria-label="Protein grams">
+                      <span class="macro-unit">g</span>
+                    </div>
+                    <small id="calProteinPct">Protein</small>
+                  </div>
+                </div>
+                <div class="macro-stat">
+                  <span class="macro-dot macro-carbs"></span>
+                  <div class="macro-stat-body">
+                    <div class="macro-input-wrap">
+                      <input type="number" id="calCarbsInput" class="macro-gram-input" min="10" max="1200" step="1" aria-label="Carbs grams">
+                      <span class="macro-unit">g</span>
+                    </div>
+                    <small id="calCarbsPct">Carbs</small>
+                  </div>
+                </div>
+                <div class="macro-stat">
+                  <span class="macro-dot macro-fat"></span>
+                  <div class="macro-stat-body">
+                    <div class="macro-input-wrap">
+                      <input type="number" id="calFatInput" class="macro-gram-input" min="10" max="500" step="1" aria-label="Fat grams">
+                      <span class="macro-unit">g</span>
+                    </div>
+                    <small id="calFatPct">Fat</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ui2-bmr-done-row ui2-only" id="ui2BmrDoneRow">
+            <button type="button" class="btn btn-primary ui2-bmr-done-btn" id="ui2CloseBmrBtn">Done</button>
+          </div>
+        </div>
+
+        <!-- Daily Food & Macro Intake Tracker -->
+        <section class="card food-tracker-section" id="foodTrackerSection" aria-labelledby="foodTrackerHeading">
+          <div class="food-tracker-head">
+            <div>
+              <h3 id="foodTrackerHeading" class="food-tracker-title">Daily Intake</h3>
+              <p class="calendar-stats">Log foods you ate to track remaining calories and macros</p>
+            </div>
+            <div class="food-tracker-controls">
+              <label for="foodLogDateInput" class="visually-hidden">Food log date</label>
+              <input type="date" id="foodLogDateInput" class="input input-sm">
+              <button
+                type="button"
+                class="btn btn-ghost btn-xs"
+                id="foodCopyYesterdayBtn"
+                title="Copy yesterday's meals into this date"
+                aria-label="Copy yesterday's meals"
+              >
+                Copy Yesterday
+              </button>
+              <button
+                type="button"
+                class="btn btn-ghost btn-xs food-graph-btn"
+                id="foodHistoryGraphBtn"
+                title="View daily calories eaten graph"
+                aria-label="View daily calories eaten graph"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 3v18h18"/>
+                  <rect x="7" y="10" width="3" height="7" rx="1"/>
+                  <rect x="12" y="6" width="3" height="11" rx="1"/>
+                  <rect x="17" y="13" width="3" height="4" rx="1"/>
+                </svg>
+                <span>Graph</span>
+              </button>
+              <button type="button" class="btn btn-ghost btn-xs" id="foodClearDayBtn" title="Clear foods for this date">Clear day</button>
+            </div>
+          </div>
+
+          <div class="intake-summary-grid">
+            <div class="intake-card intake-arc-card" id="intakeCardCal">
+              <div class="intake-arc-wrap">
+                <svg class="intake-arc-svg" viewBox="0 0 160 94" aria-hidden="true">
+                  <path class="intake-arc-track" d="M 16 84 A 64 64 0 0 1 144 84"/>
+                  <path class="intake-arc-fill arc-cal" id="intakeCalBar" d="M 16 84 A 64 64 0 0 1 144 84"/>
+                </svg>
+                <div class="intake-arc-center">
+                  <span class="intake-label">Calories</span>
+                  <div class="intake-numbers">
+                    <strong id="intakeCalEaten">0</strong>
+                    <span id="intakeCalTarget">/ 0 kcal</span>
+                  </div>
+                </div>
+              </div>
+              <span class="intake-status" id="intakeCalStatus">Under</span>
+            </div>
+
+            <div class="intake-card intake-arc-card" id="intakeCardProtein">
+              <div class="intake-arc-wrap">
+                <svg class="intake-arc-svg" viewBox="0 0 160 94" aria-hidden="true">
+                  <path class="intake-arc-track" d="M 16 84 A 64 64 0 0 1 144 84"/>
+                  <path class="intake-arc-fill arc-protein" id="intakeProteinBar" d="M 16 84 A 64 64 0 0 1 144 84"/>
+                </svg>
+                <div class="intake-arc-center">
+                  <span class="intake-label">Protein</span>
+                  <div class="intake-numbers">
+                    <strong id="intakeProteinEaten">0</strong>
+                    <span id="intakeProteinTarget">/ 0g</span>
+                  </div>
+                </div>
+              </div>
+              <span class="intake-status" id="intakeProteinStatus">Under</span>
+            </div>
+
+            <div class="intake-card intake-arc-card" id="intakeCardCarbs">
+              <div class="intake-arc-wrap">
+                <svg class="intake-arc-svg" viewBox="0 0 160 94" aria-hidden="true">
+                  <path class="intake-arc-track" d="M 16 84 A 64 64 0 0 1 144 84"/>
+                  <path class="intake-arc-fill arc-carbs" id="intakeCarbsBar" d="M 16 84 A 64 64 0 0 1 144 84"/>
+                </svg>
+                <div class="intake-arc-center">
+                  <span class="intake-label">Carbs</span>
+                  <div class="intake-numbers">
+                    <strong id="intakeCarbsEaten">0</strong>
+                    <span id="intakeCarbsTarget">/ 0g</span>
+                  </div>
+                </div>
+              </div>
+              <span class="intake-status" id="intakeCarbsStatus">Under</span>
+            </div>
+
+            <div class="intake-card intake-arc-card" id="intakeCardFat">
+              <div class="intake-arc-wrap">
+                <svg class="intake-arc-svg" viewBox="0 0 160 94" aria-hidden="true">
+                  <path class="intake-arc-track" d="M 16 84 A 64 64 0 0 1 144 84"/>
+                  <path class="intake-arc-fill arc-fat" id="intakeFatBar" d="M 16 84 A 64 64 0 0 1 144 84"/>
+                </svg>
+                <div class="intake-arc-center">
+                  <span class="intake-label">Fat</span>
+                  <div class="intake-numbers">
+                    <strong id="intakeFatEaten">0</strong>
+                    <span id="intakeFatTarget">/ 0g</span>
+                  </div>
+                </div>
+              </div>
+              <span class="intake-status" id="intakeFatStatus">Under</span>
+            </div>
+          </div>
+
+          <form class="food-add-form" id="foodAddForm">
+            <input
+              type="text"
+              id="foodNameInput"
+              class="input input-sm"
+              placeholder="Food name (e.g. Chicken breast 200g)"
+              maxlength="48"
+              required
+              autocomplete="off"
+            >
+            <label class="food-amount">Servings<input type="number" id="foodQtyInput" class="input input-sm" min="0.25" max="50" step="0.25" value="1" placeholder="Qty" aria-label="Quantity or pieces" title="Quantity / pieces multiplier"></label>
+            <label class="food-energy">Total kcal<input type="number" id="foodKcalInput" class="input input-sm" placeholder="kcal (auto)" aria-label="Calories (calculated automatically)" title="Calculated automatically from Protein, Carbs, and Fat" readonly disabled></label>
+            <input type="number" id="foodProteinInput" class="input input-sm" min="0" max="500" step="0.5" placeholder="Protein (g)" aria-label="Protein grams per unit">
+            <input type="number" id="foodCarbsInput" class="input input-sm" min="0" max="500" step="0.5" placeholder="Carbs (g)" aria-label="Carbs grams per unit">
+            <input type="number" id="foodFatInput" class="input input-sm" min="0" max="300" step="0.5" placeholder="Fat (g)" aria-label="Fat grams per unit">
+            <button type="submit" class="btn btn-primary btn-xs">+ Log Food</button>
+          </form>
+
+          <ul class="food-log-list" id="foodLogList" aria-label="Logged foods for selected date"></ul>
+
+          <!-- Unified Food Library & Live Nutrition Search -->
+          <div class="lebanese-lib-section" id="foodLibrarySection">
+            <div class="lebanese-lib-head">
+              <div class="food-lib-title-row">
+                <span class="section-label">Food Library <span class="lib-estimate-tag" id="foodLibSubtitleTag">(offline USDA + packaged &amp; live search)</span></span>
+              </div>
+              <div class="food-lib-toolbar">
+                <div class="food-lib-cat-tabs" role="tablist" aria-label="Food library collection">
+                  <button type="button" role="tab" class="food-cat-pill" id="foodLibTabLive" aria-selected="true">All</button>
+                  <button type="button" role="tab" class="food-cat-pill" id="foodLibTabWhole" aria-selected="false">Whole Foods</button>
+                  <button type="button" role="tab" class="food-cat-pill" id="foodLibTabSnacks" aria-selected="false">Snacks</button>
+                  <button type="button" role="tab" class="food-cat-pill" id="foodLibTabFastFood" aria-selected="false">Fast Food</button>
+                  <button type="button" role="tab" class="food-cat-pill" id="foodLibTabPackaged" aria-selected="false">Packaged</button>
+                  <button type="button" role="tab" class="food-cat-pill" id="foodLibTabLebanese" aria-selected="false">Lebanese</button>
+                  <button type="button" role="tab" class="food-cat-pill" id="foodLibTabSauces" aria-selected="false">Sauces</button>
+                  <button type="button" role="tab" class="food-cat-pill" id="foodLibTabCustom" aria-selected="false">Saved</button>
+                </div>
+                <div class="food-search-input-wrap">
+                  <label for="lebFoodSearchInput" class="visually-hidden">Search foods or enter barcode</label>
+                  <input
+                    type="search"
+                    id="lebFoodSearchInput"
+                    class="input input-sm leb-search-input"
+                    placeholder="Search 13,000+ local foods, brands, or barcode…"
+                    autocomplete="off"
+                    spellcheck="false"
+                  >
+                </div>
+              </div>
+              <div class="food-source-tabs" id="foodSourceTabs" role="tablist" aria-label="Nutrition data source filter">
+                <button type="button" role="tab" class="food-source-btn" id="foodSourceAllBtn" data-source="all" aria-selected="true">All</button>
+                <button type="button" role="tab" class="food-source-btn" id="foodSourceUsdaBtn" data-source="usda" aria-selected="false">Whole Foods (USDA)</button>
+                <button type="button" role="tab" class="food-source-btn" id="foodSourceOffBtn" data-source="openfoodfacts" aria-selected="false">Packaged (Open Food Facts)</button>
+              </div>
+            </div>
+            <div class="food-search-status" id="foodSearchStatus" aria-live="polite" hidden></div>
+            <div class="leb-food-grid" id="lebFoodGrid"></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Weight Tracker Panel -->
+      <section class="panel weight-panel" id="weightPanel" aria-labelledby="weightHeading">
+        <div class="exercises-header">
+          <div>
+            <h2 id="weightHeading" class="calendar-month">Weight Tracker</h2>
+            <p class="calendar-stats" id="weightSubtitle">Set your starting weight and goal to begin tracking</p>
+          </div>
+          <div class="weight-header-right">
+            <div class="weight-header-actions" id="weightHeaderActions" hidden>
+              <span class="mode-pill" id="weightGoalPill"></span>
+              <button type="button" class="btn btn-ghost btn-xs" id="weightEditGoalBtn">Edit Goal</button>
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary btn-xs split-io-btn share-trigger-btn"
+              id="shareProgressViewBtn"
+              title="Share your progress and workout split"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"/>
+                <circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>
+              </svg>
+              <span>Share</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 1: Starting Weight & Goal Weight Setup Card -->
+        <form class="card weight-setup-card" id="weightSetupCard">
+          <div class="weight-setup-head">
+            <span class="dialog-eyebrow">Weight Goal Setup</span>
+            <h3 class="weight-setup-title">Where are you starting from?</h3>
+            <p class="cal-hero-sub">Enter your starting weight and goal weight to track your progress bar and chart.</p>
+          </div>
+
+          <div class="weight-setup-grid">
+            <div class="field">
+              <label for="setupStartWeightInput" class="section-label" id="setupStartWeightLabel">Starting Weight (kg)</label>
+              <input type="number" id="setupStartWeightInput" class="input" min="20" max="400" step="0.1" required placeholder="e.g. 82.0">
+            </div>
+            <div class="field">
+              <label for="setupGoalWeightInput" class="section-label" id="setupGoalWeightLabel">Goal Weight (kg)</label>
+              <input type="number" id="setupGoalWeightInput" class="input" min="20" max="400" step="0.1" required placeholder="e.g. 75.0">
+            </div>
+            <div class="field">
+              <label for="setupStartDateInput" class="section-label">Start Date</label>
+              <input type="date" id="setupStartDateInput" class="input" required>
+            </div>
+          </div>
+
+          <div class="weight-setup-actions">
+            <button type="button" class="btn btn-ghost btn-xs" id="cancelWeightSetupBtn" hidden>Cancel</button>
+            <button type="submit" class="btn btn-primary" id="submitWeightSetupBtn">Start Tracking</button>
+          </div>
+        </form>
+
+        <!-- Step 2: Revamped Weight Tracker Dashboard -->
+        <div id="weightDashboard" hidden>
+          <!-- Progress Toward Goal Bar -->
+          <div class="card weight-progress-card">
+            <div class="e1rm-card-head">
+              <span class="section-label" style="margin-bottom: 0;">Goal Progress</span>
+              <span class="weight-progress-pct" id="wtProgressPct">0%</span>
+            </div>
+            <div class="weight-progress-track" aria-hidden="true">
+              <div class="weight-progress-fill" id="wtProgressFill"></div>
+            </div>
+            <div class="weight-progress-labels">
+              <span id="wtProgressStartLbl">Start: —</span>
+              <span id="wtProgressModeLbl">—</span>
+              <span id="wtProgressGoalLbl">Goal: —</span>
+            </div>
+          </div>
+
+          <div class="weight-stats-grid">
+            <div class="ex-stat-card">
+              <span class="ex-stat-val" id="wtStartVal">—</span>
+              <span class="ex-stat-lbl">Starting</span>
+            </div>
+            <div class="ex-stat-card">
+              <span class="ex-stat-val" id="wtCurrentVal">—</span>
+              <span class="ex-stat-lbl">Current</span>
+            </div>
+            <div class="ex-stat-card">
+              <span class="ex-stat-val" id="wtChangeVal">—</span>
+              <span class="ex-stat-lbl">Total Change</span>
+            </div>
+            <div class="ex-stat-card">
+              <span class="ex-stat-val" id="wtRemainingVal">—</span>
+              <span class="ex-stat-lbl">To Goal</span>
+            </div>
+          </div>
+
+          <div class="wt-avg7-summary-bar" id="wtAvg7SummaryBar" hidden>
+            <div class="wt-avg7-stat">
+              <span class="wt-avg7-lbl">7-Day Avg</span>
+              <strong class="wt-avg7-val" id="wtAvg7Val">—</strong>
+            </div>
+            <span class="wt-avg7-delta" id="wtAvg7Delta">vs last wk: —</span>
+          </div>
+
+          <div class="card e1rm-card" id="weightChartCard" style="margin-bottom: 14px;">
+            <div class="e1rm-card-head">
+              <div class="wt-chart-head-left">
+                <span class="section-label" style="margin-bottom: 0;">Weight Progress</span>
+                <button type="button" class="wt-avg7-toggle-pill is-active" id="wtAvg7Toggle" aria-pressed="true">7-Day Avg</button>
+              </div>
+              <div class="chart-legend">
+                <span class="chart-legend-item"><span class="legend-swatch swatch-actual"></span>Weigh-ins</span>
+                <span class="chart-legend-item" id="wtLegendAvg7"><span class="legend-swatch swatch-avg7"></span>7d Avg</span>
+                <span class="chart-legend-item" id="wtLegendProjected"><span class="legend-swatch swatch-projected"></span>Projected</span>
+                <span class="chart-legend-item"><span class="legend-swatch swatch-expected"></span>Goal</span>
+              </div>
+            </div>
+            <div class="e1rm-chart-wrap" id="weightChartWrap"></div>
+            <div class="wt-bmr-prompt" id="wtBmrPrompt" hidden>
+              <div class="wt-bmr-prompt-copy">
+                <strong class="wt-bmr-prompt-title" id="wtBmrPromptTitle">Enter your BMR &amp; kcal deficit to unlock Projected Weight</strong>
+                <p class="wt-bmr-prompt-desc" id="wtBmrPromptDesc">Fill in your age, height, activity level, and daily calorie deficit in the Calories tab to see your projected weight curve.</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-xs" id="wtGoToBmrBtn">Enter BMR &amp; Deficit &rarr;</button>
+            </div>
+            <p class="hint-inline wt-projection-note" id="wtProjectionNote"></p>
+          </div>
+
+          <form class="weight-log-form" id="weightLogForm">
+            <input type="date" id="wtDateInput" class="input input-sm" required aria-label="Weigh-in date">
+            <input type="number" id="wtWeightInput" class="input input-sm" min="20" max="400" step="0.1" required placeholder="Weight" aria-label="Body weight">
+            <input type="text" id="wtNoteInput" class="input input-sm" maxlength="60" placeholder="Optional note (e.g. Morning weigh-in)" aria-label="Weigh-in note">
+            <button type="submit" class="btn btn-primary btn-xs">+ Log Weight</button>
+          </form>
+
+          <ul class="food-log-list" id="weightHistoryList" aria-label="Weight history"></ul>
+        </div>
+      </section>
+
+      <!-- Sets Distribution Panel -->
+      <section class="panel sets-panel" id="setsPanel" aria-labelledby="setsHeading">
+        <div class="exercises-header sets-header">
+          <div>
+            <h2 id="setsHeading" class="calendar-month">Sets Distribution</h2>
+            <p class="calendar-stats" id="setsSubtitle">Working sets balance across your 9 core muscle groups</p>
+          </div>
+        </div>
+
+        <!-- Top Summary KPI Cards -->
+        <div class="sets-kpi-grid">
+          <div class="card sets-kpi-card">
+            <span class="sets-kpi-label">Sets Distribution</span>
+            <strong class="sets-kpi-value" id="setsKpiTotal">--</strong>
+            <span class="sets-kpi-sub" id="setsKpiSub">Sets: 0.0</span>
+          </div>
+          <div class="card sets-kpi-card">
+            <span class="sets-kpi-label">Workouts</span>
+            <strong class="sets-kpi-value" id="setsKpiWorkouts">0</strong>
+            <span class="sets-kpi-sub" id="setsKpiGroupsHit">Muscle Groups Hit: 0/9</span>
+          </div>
+        </div>
+
+        <div class="card sets-kpi-card sets-kpi-full">
+          <span class="sets-kpi-label">Average</span>
+          <div class="sets-kpi-avg-row">
+            <strong class="sets-kpi-value" id="setsKpiAvg">0.0</strong>
+            <span class="sets-kpi-sub">sets / workout</span>
+          </div>
+        </div>
+
+        <!-- 9-Axis Balanced Radar Chart Card -->
+        <div class="card sets-radar-card">
+          <div class="sets-radar-svg-wrap" id="setsRadarWrap" role="img" aria-label="9-axis muscle group sets distribution radar chart"></div>
+          <div class="sets-legend-grid" id="setsLegendGrid" aria-label="Muscle group percentages"></div>
+        </div>
+
+        <!-- Timeframe Pill Selector -->
+        <div class="sets-timeframe-bar" id="setsTimeframeBar" role="tablist" aria-label="Timeframe filter">
+          <button type="button" role="tab" class="sets-tf-btn" data-tf="7d" aria-selected="false">7d</button>
+          <button type="button" role="tab" class="sets-tf-btn is-active" data-tf="1M" aria-selected="true">1M</button>
+          <button type="button" role="tab" class="sets-tf-btn" data-tf="3M" aria-selected="false">3M</button>
+          <button type="button" role="tab" class="sets-tf-btn" data-tf="6M" aria-selected="false">6M</button>
+          <button type="button" role="tab" class="sets-tf-btn" data-tf="1Y" aria-selected="false">1Y</button>
+          <button type="button" role="tab" class="sets-tf-btn" data-tf="All" aria-selected="false">All</button>
+        </div>
+
+        <!-- Balance Warnings (Neglected / Possible Overtraining) -->
+        <div class="sets-warnings-wrap" id="setsWarningsWrap" aria-live="polite" hidden></div>
+
+        <!-- Deload / Fatigue Monitor Alert (Shown only when triggered) -->
+        <div class="fatigue-alert-card" id="fatigueAlertBanner" role="status" aria-live="polite" hidden>
+          <div class="fatigue-alert-body">
+            <strong class="fatigue-alert-title" id="fatigueAlertTitle">⚠️ Fatigue Detected</strong>
+            <p class="fatigue-alert-text" id="fatigueAlertText"></p>
+          </div>
+          <button type="button" class="icon-btn fatigue-dismiss-btn" id="fatigueDismissBtn" aria-label="Dismiss fatigue alert">&times;</button>
+        </div>
+
+        <!-- Feature 7: Weekly Muscle Volume Heatmap (Last 7 Days) -->
+        <div class="card volume-heatmap-card" id="weeklyVolumeHeatmapCard">
+          <div class="sets-section-head">
+            <div>
+              <h3 class="sets-section-title">Weekly Muscle Volume Heatmap</h3>
+              <p class="calendar-stats" style="margin-top:2px;">Working sets logged in the last 7 days (warm-ups excluded)</p>
+            </div>
+          </div>
+          <div class="volume-heatmap-svg-wrap" id="volumeHeatmapSvgWrap"></div>
+          <div class="volume-heatmap-detail-pill" id="volumeHeatmapDetailPill" hidden></div>
+          <div class="volume-heatmap-legend" aria-label="Weekly set volume intensity scale">
+            <span class="vh-leg-item"><i class="vh-swatch vh-0"></i>0</span>
+            <span class="vh-leg-item"><i class="vh-swatch vh-1"></i>1–5</span>
+            <span class="vh-leg-item"><i class="vh-swatch vh-2"></i>6–11</span>
+            <span class="vh-leg-item"><i class="vh-swatch vh-3"></i>12–17</span>
+            <span class="vh-leg-item"><i class="vh-swatch vh-4"></i>18+</span>
+          </div>
+        </div>
+
+        <!-- Detailed Breakdown -->
+        <div class="sets-section-block">
+          <div class="sets-section-head">
+            <h3 class="sets-section-title">Detailed Breakdown</h3>
+          </div>
+          <div class="sets-breakdown-list" id="setsBreakdownList"></div>
+        </div>
+
+        <!-- History -->
+        <div class="sets-section-block">
+          <div class="sets-section-head">
+            <h3 class="sets-section-title">History</h3>
+            <span class="sets-history-count" id="setsHistoryCount">0 records</span>
+          </div>
+          <div class="sets-history-list" id="setsHistoryList"></div>
+        </div>
+      </section>
+
+      <!-- Feature 11: Visual Plate Calculator Panel -->
+      <section class="panel plates-panel" id="platesPanel" aria-labelledby="platesHeading">
+        <div class="exercises-header">
+          <div>
+            <h2 id="platesHeading" class="calendar-month">Plate Calculator</h2>
+            <p class="calendar-stats" id="platesSubtitle">Load both sides equally. Drag the bar to change the view.</p>
+          </div>
+        </div>
+
+        <div class="card plates-hero-card">
+          <div class="plates-target-row">
+            <div class="plates-target-input-wrap">
+              <label for="platesTargetInput" class="section-label" id="platesTargetLabel">Target Weight (kg)</label>
+              <input type="number" id="platesTargetInput" class="input plates-target-input" min="0" max="1000" step="0.001" value="100" inputmode="decimal">
+            </div>
+            <div class="plates-steppers" aria-label="Quick weight steppers">
+              <button type="button" class="btn btn-ghost btn-xs plates-step-btn" data-step="-5">-5</button>
+              <button type="button" class="btn btn-ghost btn-xs plates-step-btn" data-step="-2.5">-2.5</button>
+              <button type="button" class="btn btn-ghost btn-xs plates-step-btn" data-step="2.5">+2.5</button>
+              <button type="button" class="btn btn-ghost btn-xs plates-step-btn" data-step="5">+5</button>
+            </div>
+          </div>
+
+          <div class="plates-bar-row">
+            <span class="section-label" style="margin-bottom:0;">Barbell Weight</span>
+            <div class="plates-bar-pills" id="platesBarPills">
+              <button type="button" class="plates-bar-btn is-active" data-bar="20">20 kg</button>
+              <button type="button" class="plates-bar-btn" data-bar="15">15 kg</button>
+              <button type="button" class="plates-bar-btn" data-bar="10">10 kg</button>
+              <button type="button" class="plates-bar-btn" data-bar="custom">Custom</button>
+            </div>
+            <input type="number" id="platesCustomBarInput" class="input input-sm plates-custom-bar" min="0" max="100" step="0.5" placeholder="Bar weight" hidden>
+            <button type="button" class="plates-bar-btn is-active" id="platesRimNumbersToggle" aria-pressed="true" title="Show or hide weight numbers on the plate rim">Rim Numbers</button>
+          </div>
+
+          <div class="plates-visual-stage" id="platesVisualStage" role="img" aria-label="Full barbell with matching plates on both sides"></div>
+
+          <div class="plates-summary-box" id="platesSummaryBox">
+            <strong id="platesPerSideText">Per side: 2×20kg</strong>
+            <span id="platesLoadedTotalText">Total loaded: 100 kg</span>
+          </div>
+          <div class="plates-remainder-warn" id="platesRemainderWarn" hidden></div>
+        </div>
+
+        <div class="card plates-inventory-card">
+          <div class="sets-section-head">
+            <h3 class="sets-section-title">Available Plates</h3>
+            <button type="button" class="btn btn-ghost btn-xs" id="resetPlateColors">Reset colors</button>
+          </div>
+          <p class="plate-color-hint">Tap a weight to include it or a color to change it.</p>
+          <form id="customPlateForm" class="custom-plate-form">
+            <label for="customPlateWeight" id="customPlateLabel">Custom plate (kg)</label>
+            <input class="input" type="number" id="customPlateWeight" inputmode="decimal" min="0.001" max="500" step="0.001" placeholder="e.g. 7.5" required>
+            <button class="btn btn-primary btn-compact" type="submit">+ Add plate</button>
+          </form>
+          <div class="plates-inventory-grid" id="platesInventoryGrid"></div>
+          <small class="plate-color-hint" id="plateSyncStatus" role="status"></small>
+        </div>
+      </section>
+
+      <!-- Optional AI Coach Tab -->
+      <section class="panel ai-panel" id="aiPanel" aria-labelledby="aiCoachHeading">
+        <div class="ai-header">
+          <div class="ai-header-left">
+            <div class="ai-avatar-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+                <path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="ai-title-row">
+                <h2 class="panel-title ai-title" id="aiCoachHeading">AI Coach</h2>
+                <span class="ai-optional-pill">Optional</span>
+              </div>
+              <div class="ai-model-meta">
+                <span class="ai-fallback-pill" id="aiFallbackPill" hidden></span>
+              </div>
+            </div>
+          </div>
+          <div class="ai-header-actions">
+            <button type="button" class="icon-btn ai-icon-btn" id="aiClearChatHeaderBtn" title="Hold to delete chat history" aria-label="Clear chat history" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 6h18"/>
+                <path d="M8 6V4h8v2"/>
+                <path d="M19 6l-1 14H6L5 6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- 1. API Key Gate & Onboarding Card -->
+        <div class="ai-gate-card card" id="aiGateCard">
+          <div class="ai-gate-head">
+            <span class="ai-gate-kicker">BYOK &middot; Client-Side AI Coach</span>
+            <h3 class="ai-gate-title">Connect Any AI Provider Key</h3>
+            <p class="ai-gate-sub">Bring your own key from Google Gemini, OpenAI, Anthropic, OpenRouter, Groq, DeepSeek, xAI, Mistral, or any OpenAI-compatible endpoint.</p>
+          </div>
+
+          <form class="ai-gate-form" id="aiGateForm" autocomplete="off">
+            <label for="aiGateProviderSelect" class="section-label">AI Provider</label>
+            <select id="aiGateProviderSelect" class="input ai-provider-select">
+              <option value="gemini">Google Gemini (AI Studio &middot; Free Tier)</option>
+              <option value="openai">OpenAI (GPT-4.1 / GPT-4o / o4-mini)</option>
+              <option value="anthropic">Anthropic (Claude Sonnet / Opus / Haiku)</option>
+              <option value="openrouter">OpenRouter (100+ Models &middot; Free &amp; Paid)</option>
+              <option value="groq">Groq (Llama / Mixtral &middot; Fast Free Tier)</option>
+              <option value="deepseek">DeepSeek (DeepSeek-V3 / R1)</option>
+              <option value="xai">xAI (Grok)</option>
+              <option value="mistral">Mistral AI</option>
+              <option value="custom">Custom OpenAI-Compatible Endpoint</option>
+            </select>
+
+            <div class="ai-custom-url-wrap" id="aiGateCustomUrlWrap" hidden>
+              <label for="aiGateCustomUrlInput" class="section-label">Base URL (OpenAI-Compatible)</label>
+              <input
+                type="url"
+                id="aiGateCustomUrlInput"
+                class="input"
+                placeholder="https://api.example.com/v1"
+                spellcheck="false"
+                autocomplete="off"
+              >
+            </div>
+
+            <label for="aiGateKeyInput" class="section-label" id="aiGateKeyLabel">Google AI Studio API Key</label>
+            <div class="ai-key-input-row">
+              <div class="ai-key-input-wrap">
+                <input
+                  type="password"
+                  id="aiGateKeyInput"
+                  class="input ai-key-input"
+                  placeholder="AIzaSy..."
+                  spellcheck="false"
+                  autocomplete="off"
+                  required
+                >
+                <button type="button" class="ai-eye-btn" id="aiGateEyeBtn" aria-label="Show API key" aria-pressed="false" title="Show/hide API key">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+              <button type="submit" class="btn btn-primary ai-verify-btn" id="aiGateVerifyBtn">Save &amp; Verify Key</button>
+            </div>
+
+            <div class="ai-gate-status" id="aiGateStatus" role="status" aria-live="polite" hidden></div>
+
+            <p class="ai-privacy-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <span>Your API key is stored <strong>in memory until reload or sign-out</strong> and sent directly from your device to your chosen AI provider &mdash; never uploaded to P-lift servers or Firestore.</span>
+            </p>
+          </form>
+
+          <details class="ai-tutorial-details" id="aiTutorialDetails">
+            <summary class="ai-tutorial-summary">
+              <span id="aiTutorialSummaryText">How to get a free Google AI Studio API key (3 steps)</span>
+              <svg class="ai-tutorial-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </summary>
+            <ol class="ai-tutorial-steps" id="aiTutorialSteps">
+              <li>Go to <a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer">aistudio.google.com</a> and sign in with a Google account.</li>
+              <li>Click <strong>&ldquo;Get API key&rdquo;</strong> &rarr; <strong>&ldquo;Create API key&rdquo;</strong> (no credit card needed for the free tier).</li>
+              <li>Copy the generated key and paste it into the field above.</li>
+            </ol>
+          </details>
+        </div>
+
+        <!-- 2. Chat Workspace (shown once key is verified) -->
+        <div class="ai-chat-shell" id="aiChatShell" hidden>
+          <div class="ai-context-strip" id="aiContextStrip">
+            <span class="ai-context-dot" aria-hidden="true"></span>
+            <span id="aiContextStripText">P-lift context active &middot; splits, e1RMs, weight &amp; macros synced</span>
+          </div>
+
+          <div class="ai-messages" id="aiMessages" role="log" aria-live="polite" aria-label="AI Coach conversation">
+            <!-- Empty state + starter chips rendered dynamically when history is empty -->
+          </div>
+
+          <div class="ai-starter-wrap" id="aiStarterWrap">
+            <p class="ai-starter-label">Ask your coach:</p>
+            <div class="ai-starter-chips" id="aiStarterChips">
+              <button type="button" class="ai-starter-chip" data-prompt="Build me a custom 4-day Upper/Lower hypertrophy split and make it ready to apply directly into P-lift.">Build a custom split</button>
+              <button type="button" class="ai-starter-chip" data-prompt="Create a specific daily calorie and macro intake plan tailored to my stats and goal, ready to apply in P-lift.">Create my calorie plan</button>
+              <button type="button" class="ai-starter-chip" data-prompt="Analyze my weak points and suggest next week's progressive overload targets based on my logs.">Analyze weak points</button>
+              <button type="button" class="ai-starter-chip" data-prompt="How do streaks, Sets Distribution warnings, and e1RM tracking work in P-lift?">How P-lift works</button>
+            </div>
+          </div>
+
+          <form class="ai-composer" id="aiComposerForm">
+            <label for="aiPromptInput" class="visually-hidden">Message AI Coach</label>
+            <div class="ai-prompt-wrap" id="aiPromptWrap" data-replicated-value="">
+              <textarea
+                id="aiPromptInput"
+                class="input ai-prompt-input"
+                rows="1"
+                placeholder="Ask about progressive overload, split volume, macros, or form…"
+                maxlength="4000"
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary ai-send-btn" id="aiSendBtn" aria-label="Send message">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 2 11 13"/>
+                <path d="M22 2 15 22l-4-9-9-4 20-7z"/>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Social Feed Tab -->
+      <section class="panel social-panel" id="socialPanel" aria-labelledby="socialHeading">
+        <div class="social-header">
+          <div>
+            <h2 id="socialHeading" class="calendar-month">Social</h2>
+            <p class="calendar-stats">Post updates, share workouts &amp; exercises, and celebrate progress</p>
+          </div>
+          <span class="social-sync-pill" id="socialSyncPill">Live Feed</span>
+        </div>
+
+        <!-- Coming Soon Gate (shown to all non-admin users on /socialbeta) -->
+        <div class="card social-coming-soon-card" id="socialComingSoonCard">
+          <div class="social-coming-soon-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <span class="ai-optional-pill">Social Beta</span>
+          <h3 class="social-coming-soon-title">Coming Soon</h3>
+          <p class="social-coming-soon-sub">P-lift Social is currently in private development and will open to everyone soon.</p>
+          <button type="button" class="btn btn-primary btn-xs" id="socialBackHomeBtn">Back to Calendar</button>
+        </div>
+
+        <!-- Admin-Only Social Workspace -->
+        <div class="social-admin-workspace" id="socialAdminWorkspace" hidden>
+          <!-- Global vs Personal Messages Switcher -->
+          <div class="social-section-tabs" id="socialSectionTabs" role="tablist" aria-label="Social sections">
+            <button type="button" role="tab" class="social-section-btn is-active" id="socialTabGlobalBtn" data-section="global" aria-selected="true">Global</button>
+            <button type="button" role="tab" class="social-section-btn" id="socialTabMessagesBtn" data-section="messages" aria-selected="false">Personal Messages</button>
+          </div>
+
+          <!-- Section 1: Global Feed -->
+          <div class="social-section-view" id="socialGlobalSection">
+        <!-- Composer Card -->
+        <div class="card social-composer-card">
+          <div class="social-mode-bar" id="socialModeBar" role="tablist" aria-label="Post type">
+            <button type="button" role="tab" class="social-mode-btn is-active" data-mode="post" aria-selected="true">Post</button>
+            <button type="button" role="tab" class="social-mode-btn" data-mode="workout" aria-selected="false">Share Workout</button>
+            <button type="button" role="tab" class="social-mode-btn" data-mode="exercise" aria-selected="false">Share Exercise</button>
+          </div>
+
+          <form class="social-composer-form" id="socialComposerForm">
+            <!-- Workout Picker (visible in workout mode) -->
+            <div class="social-picker-row" id="socialWorkoutPickerWrap" hidden>
+              <label for="socialWorkoutSelect" class="section-label">Choose Workout or Split</label>
+              <select id="socialWorkoutSelect" class="input input-sm"></select>
+            </div>
+
+            <!-- Exercise Picker (visible in exercise mode) -->
+            <div class="social-picker-row" id="socialExercisePickerWrap" hidden>
+              <label for="socialExerciseSelect" class="section-label">Choose Exercise</label>
+              <select id="socialExerciseSelect" class="input input-sm"></select>
+            </div>
+
+            <div class="social-composer-fields">
+              <label for="socialTitleInput" class="visually-hidden">Post headline</label>
+              <input
+                type="text"
+                id="socialTitleInput"
+                class="input input-sm"
+                maxlength="100"
+                placeholder="Headline (optional, e.g. Hit a new Bench PR!)"
+                autocomplete="off"
+              >
+              <label for="socialBodyInput" class="visually-hidden">Write your post</label>
+              <textarea
+                id="socialBodyInput"
+                class="input textarea social-textarea"
+                rows="3"
+                maxlength="1200"
+                placeholder="Share a workout win, training tip, or check-in…"
+                required
+              ></textarea>
+            </div>
+
+            <div class="social-composer-footer">
+              <span class="social-char-count" id="socialCharCount">0 / 1200</span>
+              <button type="submit" class="btn btn-primary btn-xs social-post-btn" id="socialPostSubmitBtn">Post to Social</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Feed Filter Bar -->
+        <div class="social-filter-bar" id="socialFilterBar" role="tablist" aria-label="Filter social feed">
+          <button type="button" role="tab" class="social-filter-chip is-active" data-filter="all" aria-selected="true">All</button>
+          <button type="button" role="tab" class="social-filter-chip" data-filter="post" aria-selected="false">Posts</button>
+          <button type="button" role="tab" class="social-filter-chip" data-filter="workout" aria-selected="false">Workouts</button>
+          <button type="button" role="tab" class="social-filter-chip" data-filter="exercise" aria-selected="false">Exercises</button>
+          <button type="button" role="tab" class="social-filter-chip" data-filter="progress" aria-selected="false">Progress</button>
+        </div>
+
+        <!-- Feed List -->
+        <div class="social-feed-list" id="socialFeedList" aria-live="polite"></div>
+          </div>
+
+          <!-- Section 2: Personal Messages -->
+          <div class="social-section-view" id="socialMessagesSection" hidden>
+            <div class="card social-composer-card">
+              <div class="social-mode-bar" id="dmModeBar" role="tablist" aria-label="Direct message type">
+                <button type="button" role="tab" class="social-mode-btn is-active" data-mode="message" aria-selected="true">Message</button>
+                <button type="button" role="tab" class="social-mode-btn" data-mode="workout" aria-selected="false">Send Workout</button>
+                <button type="button" role="tab" class="social-mode-btn" data-mode="exercise" aria-selected="false">Send Exercise</button>
+              </div>
+
+              <form class="social-composer-form" id="dmComposerForm">
+                <div class="social-picker-row">
+                  <label for="dmRecipientInput" class="section-label">Recipient Email</label>
+                  <input
+                    type="email"
+                    id="dmRecipientInput"
+                    class="input input-sm"
+                    placeholder="friend@example.com"
+                    maxlength="120"
+                    required
+                    autocomplete="off"
+                  >
+                </div>
+
+                <div class="social-picker-row" id="dmWorkoutPickerWrap" hidden>
+                  <label for="dmWorkoutSelect" class="section-label">Attach Workout or Split</label>
+                  <select id="dmWorkoutSelect" class="input input-sm"></select>
+                </div>
+
+                <div class="social-picker-row" id="dmExercisePickerWrap" hidden>
+                  <label for="dmExerciseSelect" class="section-label">Attach Exercise (with e1RM Graph &amp; Notes)</label>
+                  <select id="dmExerciseSelect" class="input input-sm"></select>
+                </div>
+
+                <div class="social-composer-fields">
+                  <label for="dmBodyInput" class="visually-hidden">Personal message</label>
+                  <textarea
+                    id="dmBodyInput"
+                    class="input textarea social-textarea"
+                    rows="2"
+                    maxlength="1200"
+                    placeholder="Write a personal message or coaching note…"
+                    required
+                  ></textarea>
+                </div>
+
+                <div class="social-composer-footer">
+                  <span class="social-char-count" id="dmCharCount">0 / 1200</span>
+                  <button type="submit" class="btn btn-primary btn-xs" id="dmSendBtn">Send Message</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="social-feed-list" id="socialMessagesList" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Split Day Exercise Editor Dialog -->
+  <dialog closedby="closerequest" class="app-dialog dialog-lg" id="splitDayDialog" aria-labelledby="splitDayDialogTitle">
+    <form method="dialog" class="dialog-inner" id="splitDayForm">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-eyebrow">Split Day Template</p>
+          <h3 class="dialog-title" id="splitDayDialogTitle">Edit Exercises</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeSplitDayBtn" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="dialog-body">
+        <div class="split-meta-edit">
+          <div class="field">
+            <label for="editSplitDayName" class="section-label">Day Name</label>
+            <input type="text" id="editSplitDayName" class="input" maxlength="28" required>
+          </div>
+          <label class="check-label rest-toggle-inline">
+            <input type="checkbox" id="editSplitDayIsRest">
+            <span>Rest day</span>
+          </label>
+        </div>
+
+        <div class="color-row-inline">
+          <span class="section-label">Accent Color</span>
+          <div class="color-picker" id="editSplitDayColors" role="radiogroup" aria-label="Edit day accent color"></div>
+        </div>
+
+        <div class="muscle-groups-section">
+          <div class="exercise-section-head">
+            <span class="section-label">Muscle Groups</span>
+            <span class="hint-inline">Organize exercises by target muscle</span>
+          </div>
+          <div class="muscle-chips" id="muscleGroupChips"></div>
+          <div class="add-muscle-row">
+            <label for="newMuscleGroupInput" class="visually-hidden">New muscle group name</label>
+            <input
+              type="text"
+              id="newMuscleGroupInput"
+              class="input input-sm"
+              placeholder="Add muscle group (e.g. Chest, Shoulders, Triceps)"
+              maxlength="28"
+              autocomplete="off"
+            >
+            <button type="button" class="btn btn-ghost btn-xs" id="addMuscleGroupBtn">+ Add Group</button>
+          </div>
+        </div>
+
+        <div class="exercise-section">
+          <div class="exercise-section-head">
+            <span class="section-label">Exercises &amp; Per-Set Goals</span>
+            <span class="hint-inline">Each set can have its own rep &amp; weight goal</span>
+          </div>
+
+          <div class="exercise-list" id="splitExerciseList"></div>
+
+          <div class="add-exercise-card">
+            <div class="add-ex-mode-row">
+              <div class="segmented segmented-mini" role="tablist" aria-label="Add exercise mode">
+                <button type="button" role="tab" class="segmented-btn" id="addExModeLibraryBtn" aria-selected="true">From Library</button>
+                <button type="button" role="tab" class="segmented-btn" id="addExModeCreateBtn" aria-selected="false">Create New</button>
+              </div>
+              <span class="hint-inline" id="addExModeHint">Pick from your 110+ exercise repository</span>
+            </div>
+
+            <!-- Mode 1: Pick from Repository -->
+            <div id="addExLibraryPane" class="add-ex-pane">
+              <div class="add-ex-search-row">
+                <input
+                  type="search"
+                  id="addExRepoSearch"
+                  class="input input-sm"
+                  placeholder="Search exercise library…"
+                  autocomplete="off"
+                >
+                <select id="addExRepoFilter" class="input input-sm add-ex-filter-select" aria-label="Filter repository by muscle group"></select>
+              </div>
+              <div class="add-ex-repo-list" id="addExRepoList" role="listbox" aria-label="Repository exercises"></div>
+            </div>
+
+            <!-- Mode 2: Create New in Repository + Add to Split -->
+            <div id="addExCreatePane" class="add-ex-pane" hidden>
+              <input
+                type="text"
+                id="newExName"
+                class="input input-sm"
+                placeholder="New exercise name (e.g. Bayesian Cable Curl)"
+                maxlength="48"
+                autocomplete="off"
+              >
+              <div class="add-ex-new-groups">
+                <div class="field">
+                  <label for="newExGroup" class="section-label-mini">Main muscle group</label>
+                  <select id="newExGroup" class="input input-sm"></select>
+                </div>
+                <div class="field">
+                  <label for="newExSideGroup" class="section-label-mini">Other active (optional)</label>
+                  <select id="newExSideGroup" class="input input-sm"></select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Shared Set/Weight/Reps & Submit Row -->
+            <div class="add-ex-goals-row">
+              <div class="field field-num">
+                <label for="newExSets" class="section-label-mini">Sets</label>
+                <input type="number" id="newExSets" class="input input-sm" min="1" max="15" value="3">
+              </div>
+              <div class="field field-num">
+                <label for="newExWeight" class="section-label-mini" id="newExWeightLabel">Weight (kg)</label>
+                <input type="number" id="newExWeight" class="input input-sm" min="0" step="0.5" placeholder="60">
+              </div>
+              <div class="field field-num">
+                <label for="newExReps" class="section-label-mini">Reps</label>
+                <div class="input-unit-wrap is-reps">
+                  <input type="number" id="newExReps" class="input input-sm" min="1" max="100" value="8">
+                  <span class="live-unit-suffix" aria-hidden="true">reps</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-xs align-end" id="addExerciseBtn">+ Add Selected</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <span class="footer-note" id="splitEditorFootNote">Changes apply to this split day template</span>
+        <div class="dialog-footer-right">
+          <button type="button" class="btn btn-ghost" id="cancelSplitDayBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Split Day</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Calendar Day Detail & Workout Logger Dialog -->
+  <dialog closedby="closerequest" class="app-dialog dialog-lg" id="dayDialog" aria-labelledby="dialogDateTitle">
+    <form method="dialog" class="dialog-inner" id="dayDialogForm">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-eyebrow" id="dialogEyebrow"></p>
+          <h3 class="dialog-title" id="dialogDateTitle"></h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeDialogBtn" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="dialog-body">
+        <div class="day-top-grid">
+          <div class="scheduled-preview" id="dialogPreview"></div>
+          <div class="override-this-day-box">
+            <label for="dialogOverrideSelect" class="override-box-label">Change split for THAT DAY ONLY</label>
+            <small class="override-box-sub">Only affects this date — future cycles stay unchanged</small>
+            <select id="dialogOverrideSelect" class="input input-sm"></select>
+            <button type="button" class="btn btn-ghost btn-xs temp-split-toggle-btn" id="toggleTempSplitBtn">
+              + Create temporary split for this day
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Temporary Split Builder (This Day Only) -->
+        <div class="temp-split-builder" id="tempSplitBuilder" hidden>
+          <div class="temp-split-head">
+            <div>
+              <strong class="temp-split-title">Temporary Split (This Day Only)</strong>
+              <small class="override-box-sub">Sets logged here still count toward each exercise's progress graph</small>
+            </div>
+            <button type="button" class="mini-btn" id="closeTempSplitBtn" aria-label="Hide temporary split builder">×</button>
+          </div>
+          <div class="temp-split-name-row">
+            <label for="tempSplitNameInput" class="section-label-mini">Session name</label>
+            <input type="text" id="tempSplitNameInput" class="input input-sm" maxlength="28" placeholder="e.g. Arms &amp; Core, Hotel Workout…">
+          </div>
+          <div class="temp-split-add-row">
+            <select id="tempSplitExSelect" class="input input-sm" aria-label="Choose exercise from library"></select>
+            <div class="input-unit-wrap is-reps">
+              <input type="number" id="tempSplitSets" class="input input-sm temp-num" min="1" max="15" value="3" aria-label="Sets" title="Sets">
+              <span class="live-unit-suffix" aria-hidden="true">sets</span>
+            </div>
+            <div class="input-unit-wrap">
+              <input type="number" id="tempSplitWeight" class="input input-sm temp-num" min="0" step="0.5" placeholder="0" aria-label="Goal weight" title="Goal weight">
+              <span class="live-unit-suffix" aria-hidden="true">kg</span>
+            </div>
+            <div class="input-unit-wrap is-reps">
+              <input type="number" id="tempSplitReps" class="input input-sm temp-num" min="1" max="100" value="10" aria-label="Goal reps" title="Goal reps">
+              <span class="live-unit-suffix" aria-hidden="true">reps</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-xs" id="addTempExBtn">+ Add</button>
+          </div>
+        </div>
+
+        <div class="swap-cycle-card" id="swapCycleCard" hidden>
+          <div class="swap-cycle-text">
+            <strong id="swapCycleTitle">Swap within this cycle</strong>
+            <small>Trades two days for this 1 cycle only—future cycles stay unchanged</small>
+          </div>
+          <div class="swap-cycle-controls">
+            <label class="visually-hidden" for="dialogSwapSelect">Choose day to swap with</label>
+            <select id="dialogSwapSelect" class="input input-sm"></select>
+            <button type="button" class="btn btn-ghost btn-xs" id="dialogSwapBtn">Swap</button>
+          </div>
+        </div>
+
+        <label class="toggle-row" for="dialogCompleted">
+          <span class="toggle-row-text">
+            <strong>Mark as completed</strong>
+            <small>Shows the green checkmark on this calendar date</small>
+          </span>
+          <input type="checkbox" id="dialogCompleted" class="switch-input">
+        </label>
+
+        <!-- Workout Logging Area -->
+        <div class="workout-log-section" id="workoutLogSection">
+          <div class="workout-log-head">
+            <span class="section-label">Workout Log — Goal vs Done</span>
+            <button type="button" class="btn btn-ghost btn-xs" id="fillAllGoalsBtn">Copy goals to done</button>
+          </div>
+          <div class="workout-log-list" id="workoutLogList"></div>
+        </div>
+
+        <div class="field">
+          <label for="dialogNote" class="section-label">Quick note</label>
+          <textarea
+            id="dialogNote"
+            class="input textarea"
+            rows="2"
+            placeholder="Optional: e.g. Hit PR on incline bench, swapped due to travel…"
+            maxlength="240"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="dialog-footer" style="justify-content: flex-end;">
+        <div class="dialog-footer-right">
+          <button type="button" class="btn btn-ghost" id="dialogStartWorkoutBtn">Start workout</button>
+          <button type="submit" class="btn btn-primary" id="dialogSaveBtn">Save Workout</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="appToast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Floating Bottom Tab Bar (Smooth Morphing 4-per-Row Island) -->
+  <nav class="bottom-tab-bar" id="bottomTabBar" aria-label="Main navigation">
+    <div class="tab-overflow-tray" id="tabOverflowTray" aria-hidden="true">
+      <div class="tab-overflow-grid" id="tabOverflowGrid">
+        <button type="button" class="tab-item" data-tab="weight" id="tabWeightBtn" aria-label="Weight Tracker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18"/>
+            <path d="m7 14 4-4 4 3 5-6"/>
+          </svg>
+          <span>Weight</span>
+        </button>
+
+        <button type="button" class="tab-item" data-tab="exercises" id="tabExercisesBtn" aria-label="Exercises">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            <path d="M9 10h6M12 7v6"/>
+          </svg>
+          <span>Exercises</span>
+        </button>
+
+        <button type="button" class="tab-item" data-tab="sets" id="tabSetsBtn" aria-label="Sets Distribution">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 20.66 7 20.66 17 12 22 3.34 17 3.34 7 12 2"/>
+            <polygon points="12 7 16.33 9.5 16.33 14.5 12 17 7.67 14.5 7.67 9.5 12 7"/>
+          </svg>
+          <span>Sets</span>
+        </button>
+
+        <button type="button" class="tab-item" data-tab="plates" id="tabPlatesBtn" aria-label="Plate Calculator">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
+          </svg>
+          <span>Plates</span>
+        </button>
+
+        <button type="button" class="tab-item" data-tab="ai" id="tabAiCoachBtn" aria-label="AI Coach" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l1.8 4.8L18.5 9.5l-4.7 1.7L12 16l-1.8-4.8L5.5 9.5l4.7-1.7L12 3z"/>
+            <path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/>
+          </svg>
+          <span>AI Coach</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="tab-primary-row" id="tabPrimaryRow">
+      <span class="tab-pill-indicator" id="tabPillIndicator" aria-hidden="true"></span>
+
+      <button type="button" class="tab-item is-active" data-tab="calendar" id="tabCalendarBtn" aria-label="Calendar" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <path d="M16 2v4M8 2v4M3 10h18"/>
+        </svg>
+        <span>Calendar</span>
+      </button>
+
+      <button type="button" class="tab-item" data-tab="split" id="tabSplitBtn" aria-label="Gym Split">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>
+        </svg>
+        <span>Gym Split</span>
+      </button>
+
+      <button type="button" class="tab-item" data-tab="calories" id="tabCaloriesBtn" aria-label="Calories">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+        </svg>
+        <span>Calories</span>
+      </button>
+
+      <button type="button" class="tab-item tab-more-btn" id="tabMoreBtn" aria-label="Expand navigation" aria-expanded="false" hidden>
+        <span class="tab-more-icon-slot" aria-hidden="true">
+          <svg class="tab-more-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m18 15-6-6-6 6"/>
+          </svg>
+        </span>
+        <span class="tab-more-label-wrap">
+          <span class="tab-more-label">Expand</span>
+          <svg class="tab-more-mini-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <path d="m18 15-6-6-6 6"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mid-Workout Swap Exercise Dialog -->
+  <dialog closedby="closerequest" class="app-dialog" id="swapExerciseDialog" aria-labelledby="swapExerciseTitle">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-eyebrow">Current workout</p>
+          <h3 class="dialog-title" id="swapExerciseTitle">Swap Exercise</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeSwapExerciseBtn" aria-label="Close exercise picker">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <input type="search" id="swapExerciseSearch" class="input" placeholder="Search exercises..." autocomplete="off">
+        <p class="calendar-stats" id="swapExerciseHint" style="margin:6px 0 10px;"></p>
+        <div class="swap-exercise-list" id="swapExerciseList"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Superset Link Dialog -->
+  <dialog closedby="closerequest" class="app-dialog" id="supersetPickerDialog" aria-labelledby="supersetPickerTitle">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-eyebrow">Superset Grouping</p>
+          <h3 class="dialog-title" id="supersetPickerTitle">Link Superset</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeSupersetPickerBtn" aria-label="Close superset picker">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <p class="calendar-stats" id="supersetPickerSub" style="margin:0 0 10px;">Select another exercise in today's workout to pair as a superset.</p>
+        <div class="swap-exercise-list" id="supersetPickerList"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Auto Warm-Up Generator Dialog -->
+  <dialog closedby="closerequest" class="app-dialog" id="warmupCalcDialog" aria-labelledby="warmupCalcTitle">
+    <form class="dialog-inner" id="warmupCalcForm">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-eyebrow">Ramp-Up Sets (Tagged W)</p>
+          <h3 class="dialog-title" id="warmupCalcTitle">Generate Warm-Up</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeWarmupCalcBtn" aria-label="Close warm-up generator">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <label for="warmupTargetWeightInput" class="section-label" id="warmupTargetWeightLabel">Target Working Weight (kg)</label>
+        <input type="number" id="warmupTargetWeightInput" class="input" min="0" max="1000" step="0.5" required inputmode="decimal">
+        <div class="warmup-preview-list" id="warmupPreviewList"></div>
+      </div>
+      <div class="dialog-footer" style="justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn btn-ghost" id="cancelWarmupCalcBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary">Add Warm-Up Sets</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Copy Yesterday's Meals Conflict Dialog -->
+  <dialog closedby="closerequest" class="app-dialog" id="copyMealsDialog" aria-labelledby="copyMealsTitle">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-eyebrow">Daily Nutrition</p>
+          <h3 class="dialog-title" id="copyMealsTitle">Copy Yesterday's Meals</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeCopyMealsBtn" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <p id="copyMealsDesc" style="margin:0;color:var(--text-muted);font-size:0.9rem;">Today already has meals logged. Would you like to append yesterday's meals or replace today's log?</p>
+      </div>
+      <div class="dialog-footer" style="justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-ghost" id="copyMealsCancelBtn">Cancel</button>
+        <button type="button" class="btn btn-ghost" id="copyMealsAppendBtn">Append</button>
+        <button type="button" class="btn btn-primary" id="copyMealsReplaceBtn">Replace</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Workout History Dialog -->
+  <dialog closedby="closerequest" class="app-dialog dialog-lg" id="historyDialog" aria-labelledby="historyDialogTitle">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-eyebrow">Saved Sessions</p>
+          <h3 class="dialog-title" id="historyDialogTitle">Workout History</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeHistoryBtn" aria-label="Close history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <div class="history-list" id="historyList"></div>
+      </div>
+      <div class="dialog-footer">
+        <span class="footer-note" id="historyCountNote"></span>
+        <div class="dialog-footer-right">
+          <button type="button" class="btn btn-ghost share-trigger-btn" id="shareHistoryBtn">Share</button>
+          <button type="button" class="btn btn-ghost" id="exportHistoryModalBtn">Export JSON</button>
+          <button type="button" class="btn btn-primary" id="doneHistoryBtn">Done</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Exercise Execution Info Dialog -->
+  <dialog closedby="closerequest" class="app-dialog dialog-lg" id="exerciseInfoDialog" aria-labelledby="exerciseInfoTitle">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-eyebrow">Exercise Log &amp; Progress</p>
+          <h3 class="dialog-title" id="exerciseInfoTitle">Exercise History</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeExerciseInfoBtn" aria-label="Close exercise info">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <div class="ex3d-host" id="exercise3DHost" hidden></div>
+        <div class="ex-stats-strip" id="exerciseInfoStats"></div>
+
+        <!-- e1RM Progress vs Expectation Chart -->
+        <section class="card e1rm-card" id="e1rmChartCard" aria-label="Estimated 1RM progress chart">
+          <div class="e1rm-card-head">
+            <div class="e1rm-head-top">
+              <div class="e1rm-head-title-block">
+                <span class="section-label e1rm-card-title">Estimated 1RM Progress</span>
+                <span class="hint-inline e1rm-formula-line">Formula: <code>w × (1 + reps / 30)</code></span>
+              </div>
+              <div class="e1rm-head-actions">
+                <div class="chart-zoom-controls" aria-label="Chart zoom controls">
+                  <button type="button" class="mini-btn chart-pan-btn" id="chartPanLeftBtn" title="Pan left" aria-label="Pan chart left">‹</button>
+                  <span class="chart-zoom-divider" aria-hidden="true"></span>
+                  <button type="button" class="mini-btn" id="chartZoomOutBtn" title="Zoom out" aria-label="Zoom out">−</button>
+                  <button type="button" class="chart-zoom-reset" id="chartZoomResetBtn" title="Reset zoom">All</button>
+                  <button type="button" class="mini-btn" id="chartZoomInBtn" title="Zoom in" aria-label="Zoom in">+</button>
+                  <span class="chart-zoom-divider" aria-hidden="true"></span>
+                  <button type="button" class="mini-btn chart-pan-btn" id="chartPanRightBtn" title="Pan right" aria-label="Pan chart right">›</button>
+                </div>
+                <button type="button" class="chart-fullscreen-btn e1rm-share-btn" id="e1rmChartShareBtn" aria-label="Share 1RM chart" title="Share graph">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+                    <polyline points="16 6 12 2 8 6"/>
+                    <line x1="12" y1="2" x2="12" y2="15"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="chart-legend e1rm-legend-row">
+              <span class="chart-legend-item"><span class="legend-swatch swatch-actual"></span>Actual</span>
+              <span class="chart-legend-item"><span class="legend-swatch swatch-expected"></span>Expected</span>
+            </div>
+          </div>
+
+          <div class="e1rm-chart-wrap" id="e1rmChartWrap"></div>
+
+          <div class="expectation-panel">
+            <div class="expectation-quick-row">
+              <div class="field field-num-wide">
+                <label for="expStartInput" class="section-label-mini" id="expStartLabel">Cycle 0 (kg)</label>
+                <input type="number" id="expStartInput" class="input input-sm" min="0" step="0.5" placeholder="80">
+              </div>
+              <div class="field field-num-wide">
+                <label for="expGainInput" class="section-label-mini" id="expGainLabel">+ / cycle (kg)</label>
+                <input type="number" id="expGainInput" class="input input-sm" step="0.5" placeholder="2.5">
+              </div>
+              <div class="field field-num">
+                <label for="expCyclesInput" class="section-label-mini">Cycles</label>
+                <input type="number" id="expCyclesInput" class="input input-sm" min="1" max="50" value="4">
+              </div>
+              <button type="button" class="btn btn-primary btn-xs align-end" id="applyExpectationBtn">Apply</button>
+              <button type="button" class="btn btn-ghost btn-xs align-end" id="clearExpectationBtn">Clear</button>
+            </div>
+            <p class="hint-inline" id="expSlopeHint" style="margin:6px 0 0;" hidden></p>
+          </div>
+        </section>
+
+        <div class="history-list" id="exerciseInfoList"></div>
+      </div>
+      <div class="dialog-footer">
+        <span class="footer-note" id="exerciseInfoFoot">All recorded executions</span>
+        <div class="dialog-footer-right">
+          <button type="button" class="btn btn-ghost share-trigger-btn" id="shareExerciseStatsBtn">Share</button>
+          <button type="button" class="btn btn-primary" id="doneExerciseInfoBtn">Done</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Create New Cycle Dialog -->
+  <dialog closedby="closerequest" class="app-dialog" id="newCycleDialog" aria-labelledby="newCycleDialogTitle">
+    <form method="dialog" class="dialog-inner" id="newCycleForm">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-eyebrow">Transition Plan</p>
+          <h3 class="dialog-title" id="newCycleDialogTitle">Create New Cycle</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeNewCycleBtn" aria-label="Close new cycle dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="dialog-body">
+        <div class="field">
+          <label for="archivePresetNameInput" class="section-label">Save current split under preset</label>
+          <input type="text" id="archivePresetNameInput" class="input" maxlength="32" autocomplete="off" placeholder="Auto-saves as current split name">
+        </div>
+
+        <div class="field">
+          <label for="newCycleNameInput" class="section-label">New split / cycle name</label>
+          <input type="text" id="newCycleNameInput" class="input" maxlength="36" required autocomplete="off" placeholder="e.g. Strength Block 2">
+        </div>
+
+        <div class="field">
+          <label for="newCycleStartInput" class="section-label">Start date (clears this day &amp; future)</label>
+          <input type="date" id="newCycleStartInput" class="input" required>
+        </div>
+
+        <div class="card cycle-summary-card">
+          <ul class="cycle-summary-list">
+            <li>Automatically saves your current split inside <strong>Your Presets</strong></li>
+            <li>Keeps all past, completed, and skipped workouts on the calendar</li>
+            <li>Clears only empty upcoming calendar days from the start date onward</li>
+            <li>Clears the active split order so you can build the new one</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-ghost" id="cancelNewCycleBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create New Cycle</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Quick Add Exercise to Split Day Dialog -->
+  <dialog closedby="closerequest" class="app-dialog" id="addToSplitDialog" aria-labelledby="addToSplitTitle">
+    <form method="dialog" class="dialog-inner" id="addToSplitForm">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-eyebrow" id="addToSplitGroupLabel">Muscle Group</p>
+          <h3 class="dialog-title" id="addToSplitTitle">Add to Split</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeAddToSplitBtn" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <div class="field">
+          <label for="addToSplitDaySelect" class="section-label">Target Split Day</label>
+          <select id="addToSplitDaySelect" class="input" required></select>
+        </div>
+        <div class="settings-row">
+          <div class="field">
+            <label for="addToSplitSets" class="section-label">Sets</label>
+            <input type="number" id="addToSplitSets" class="input" min="1" max="15" value="3">
+          </div>
+          <div class="field">
+            <label for="addToSplitReps" class="section-label">Rep Goal</label>
+            <div class="input-unit-wrap is-reps">
+              <input type="number" id="addToSplitReps" class="input" min="1" max="100" value="8">
+              <span class="live-unit-suffix" aria-hidden="true">reps</span>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="addToSplitWeight" class="section-label" id="addToSplitWeightLabel">Weight Goal (kg)</label>
+          <input type="number" id="addToSplitWeight" class="input" min="0" step="0.5" placeholder="Optional">
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-ghost" id="cancelAddToSplitBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary">Add Exercise</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Settings Dialog -->
+  <dialog closedby="closerequest" class="app-dialog" id="settingsDialog" aria-labelledby="settingsDialogTitle">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-eyebrow">Preferences</p>
+          <h3 class="dialog-title" id="settingsDialogTitle">Settings</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeSettingsBtn" aria-label="Close settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="settings-tabs-bar" id="settingsTabsBar" role="tablist" aria-label="Settings categories">
+        <button type="button" role="tab" class="settings-tab-btn is-active" data-stab-btn="general" aria-selected="true">General</button>
+        <button type="button" role="tab" class="settings-tab-btn" data-stab-btn="appearance" aria-selected="false">UI</button>
+        <button type="button" role="tab" class="settings-tab-btn" data-stab-btn="ai" aria-selected="false">AI Coach</button>
+        <button type="button" role="tab" class="settings-tab-btn" data-stab-btn="data" aria-selected="false">Data</button>
+        <button type="button" role="tab" class="settings-tab-btn" data-stab-btn="about" aria-selected="false">About</button>
+      </div>
+
+      <div class="dialog-body" id="settingsDialogBody" data-active-stab="general">
+        <section class="card settings-licenses" data-stab="about" aria-labelledby="foodSourcesHeading">
+          <h4 id="foodSourcesHeading">Data Sources</h4>
+          <details>
+            <summary>USDA FoodData Central</summary>
+            <p class="license-notice">Whole-food nutrition data comes from USDA FoodData Central, published by the U.S. Department of Agriculture, Agricultural Research Service. The data is in the public domain under CC0 1.0.</p>
+          </details>
+          <details>
+            <summary>Open Food Facts</summary>
+            <div class="license-notice">Packaged food data and photos come from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener noreferrer">Open Food Facts</a> contributors.
+
+Database — Open Database License (ODbL)
+Individual entries — Database Contents License (DbCL)
+Product photos — Creative Commons Attribution-ShareAlike (CC BY-SA)</div>
+          </details>
+        </section>
+        <section class="card settings-licenses" data-stab="about" aria-labelledby="licenseHeading">
+          <h4 id="licenseHeading">Open-source licenses</h4>
+          <details>
+            <summary>TalktoFit 3D &middot; MIT</summary>
+            <div class="license-notice">MIT License
+
+Copyright (c) 2026 Mustafa Cihat Aykaş
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</div>
+          </details>
+          <details>
+            <summary>Gym3D &middot; MIT</summary>
+            <div class="license-notice">MIT License
+
+Copyright (c) 2026 devteamdrew
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</div>
+          </details>
+          <details>
+            <summary>Three.js &middot; MIT</summary>
+            <div class="license-notice">The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.</div>
+          </details>
+        </section>
+        <div class="settings-inline-card card settings-account-card" data-stab="general">
+          <div>
+            <span class="section-label-mini">Signed in account</span>
+            <strong class="settings-row-title settings-username" id="settingsAccountUsername"></strong>
+            <small class="settings-row-sub" id="settingsAccountEmail">Synced to P-lift Cloud</small>
+          </div>
+          <button type="button" class="btn btn-danger-ghost btn-xs" id="settingsLogoutBtn">Log out</button>
+        </div>
+
+        <label class="toggle-row settings-ui2-row" for="settingsUi2Toggle" data-stab="appearance">
+          <span class="toggle-row-text">
+            <strong>Classic UI (1.0) <span class="ui2-beta-pill" id="settingsUi2Badge">LEGACY</span></strong>
+            <small>Switch back to the classic P-lift interface (<code>/ui1</code>)</small>
+          </span>
+          <input type="checkbox" id="settingsUi2Toggle" class="switch-input">
+        </label>
+
+        <div class="card ui1-only-setting" id="settingsAccentCard" data-stab="appearance">
+          <span class="section-label">App Accent Color</span>
+          <div class="accent-preset-grid" id="accentPresetGrid" role="radiogroup" aria-label="App accent color presets"></div>
+        </div>
+
+        <div class="card ui2-only settings-gradient-card" id="settingsGradientCard" data-stab="appearance">
+          <div class="settings-chart-colors-head">
+            <span class="section-label" style="margin-bottom: 0;">Gradient Color Theme</span>
+            <button type="button" class="btn btn-ghost btn-xs" id="ui2GradientResetBtn">Reset (Purple)</button>
+          </div>
+          <div class="ui2-gradient-grid" id="ui2GradientGrid" role="radiogroup" aria-label="Gradient color theme"></div>
+          <div class="ui2-custom-grad-panel">
+            <span class="section-label-mini">Custom RGB Gradient</span>
+            <div class="ui2-chart-colors-grid">
+              <label class="ui2-chart-color-row" for="ui2CustomGrad1">
+                <span>Primary Color</span>
+                <input type="color" id="ui2CustomGrad1" class="ui2-color-input" value="#8b5cf6">
+              </label>
+              <label class="ui2-chart-color-row" for="ui2CustomGrad2">
+                <span>Secondary Color</span>
+                <input type="color" id="ui2CustomGrad2" class="ui2-color-input" value="#7c3aed">
+              </label>
+              <label class="ui2-chart-color-row" for="ui2CustomGradBase">
+                <span>Background Base</span>
+                <input type="color" id="ui2CustomGradBase" class="ui2-color-input" value="#07050d">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card ui2-only settings-chart-colors-card" id="settingsChartColorsCard" data-stab="appearance">
+          <div class="settings-chart-colors-head">
+            <span class="section-label" style="margin-bottom: 0;">Graph Line Colors</span>
+            <button type="button" class="btn btn-ghost btn-xs" id="ui2ChartColorsResetBtn">Reset</button>
+          </div>
+          <div class="ui2-chart-colors-grid">
+            <label class="ui2-chart-color-row" for="ui2ChartActualColor">
+              <span>Weigh-ins / Actual</span>
+              <input type="color" id="ui2ChartActualColor" class="ui2-color-input" value="#a78bfa">
+            </label>
+            <label class="ui2-chart-color-row" for="ui2ChartProjectedColor">
+              <span>Projected</span>
+              <input type="color" id="ui2ChartProjectedColor" class="ui2-color-input" value="#34d399">
+            </label>
+            <label class="ui2-chart-color-row" for="ui2ChartGoalColor">
+              <span>Goal</span>
+              <input type="color" id="ui2ChartGoalColor" class="ui2-color-input" value="#fbbf24">
+            </label>
+            <label class="ui2-chart-color-row" for="ui2RadarLineColor">
+              <span>Sets Radar Line</span>
+              <input type="color" id="ui2RadarLineColor" class="ui2-color-input" value="#a78bfa">
+            </label>
+            <label class="ui2-chart-color-row" for="ui2RadarAreaColor">
+              <span>Sets Radar Area</span>
+              <input type="color" id="ui2RadarAreaColor" class="ui2-color-input" value="#8b5cf6">
+            </label>
+          </div>
+        </div>
+
+        <div class="card ui2-only settings-chart-colors-card" id="settingsStatusColorsCard" data-stab="appearance">
+          <div class="settings-chart-colors-head">
+            <span class="section-label" style="margin-bottom: 0;">Exercise Status Colors</span>
+            <button type="button" class="btn btn-ghost btn-xs" id="ui2StatusColorsResetBtn">Reset</button>
+          </div>
+          <div class="ui2-chart-colors-grid">
+            <label class="ui2-chart-color-row" for="ui2ExCompletedColor">
+              <span>Completed Exercise</span>
+              <input type="color" id="ui2ExCompletedColor" class="ui2-color-input" value="#34d399">
+            </label>
+            <label class="ui2-chart-color-row" for="ui2ExSkippedColor">
+              <span>Skipped Exercise</span>
+              <input type="color" id="ui2ExSkippedColor" class="ui2-color-input" value="#f87171">
+            </label>
+          </div>
+        </div>
+
+        <label class="toggle-row" for="settingsAutoSkipToggle" data-stab="general">
+          <span class="toggle-row-text">
+            <strong>Auto-mark missed days as Skipped</strong>
+            <small>Past workout days are marked Skipped if you didn't press Start Today</small>
+          </span>
+          <input type="checkbox" id="settingsAutoSkipToggle" class="switch-input">
+        </label>
+
+        <div class="settings-inline-card card" data-stab="appearance">
+          <div>
+            <strong class="settings-row-title">Appearance</strong>
+            <small class="settings-row-sub">Switch between dark and light mode</small>
+          </div>
+          <button type="button" class="btn btn-ghost btn-xs" id="settingsThemeBtn">Dark mode</button>
+        </div>
+
+        <label class="toggle-row" for="settingsAnatomyStyleToggle" data-stab="appearance">
+          <span class="toggle-row-text">
+            <strong>Detailed 22-Muscle Body Map</strong>
+            <small>Use the sculpted anatomical muscle map (turn off for the classic simple map)</small>
+          </span>
+          <input type="checkbox" id="settingsAnatomyStyleToggle" class="switch-input" checked>
+        </label>
+
+        <div class="settings-inline-card card" data-stab="general">
+          <div>
+            <strong class="settings-row-title">Weight Unit</strong>
+            <small class="settings-row-sub">Choose kilograms (kg) or pounds (lb)</small>
+          </div>
+          <button type="button" class="btn btn-ghost btn-xs" id="settingsUnitBtn">kg</button>
+        </div>
+
+        <div class="settings-inline-card card" data-stab="data">
+          <div>
+            <strong class="settings-row-title">Workout History</strong>
+            <small class="settings-row-sub">Browse or export all saved workout sessions</small>
+          </div>
+          <div class="settings-inline-actions">
+            <button type="button" class="btn btn-ghost btn-xs" id="exportHistoryBtn">Export</button>
+            <button type="button" class="btn btn-ghost btn-xs" id="settingsHistoryBtn">Open History</button>
+          </div>
+        </div>
+
+        <div class="settings-inline-card card" data-stab="data">
+          <div>
+            <strong class="settings-row-title">Full Data Backup</strong>
+            <small class="settings-row-sub">Export or restore your workouts, e1RMs, splits &amp; settings (no password data)</small>
+          </div>
+          <div class="settings-inline-actions">
+            <input type="file" id="restoreBackupFileInput" accept=".json,application/json" hidden>
+            <button type="button" class="btn btn-ghost btn-xs" id="exportBackupBtn">Export backup</button>
+            <button type="button" class="btn btn-ghost btn-xs" id="restoreBackupBtn">Restore backup</button>
+          </div>
+        </div>
+
+        <div class="settings-inline-card card" data-stab="data">
+          <div>
+            <strong class="settings-row-title">Download P-lift</strong>
+            <small class="settings-row-sub">Use your P-lift account to sync across devices.</small>
+          </div>
+          <div class="settings-inline-actions">
+            <a class="btn btn-ghost btn-xs" href="https://github.com/pkhhhh/P-lift-downloads/releases/latest/download/P-lift-Android.apk" target="_blank" rel="noopener noreferrer">Android APK</a>
+            <a class="btn btn-ghost btn-xs" href="https://github.com/pkhhhh/P-lift-downloads/releases/latest/download/P-lift-Windows.exe" target="_blank" rel="noopener noreferrer">Windows x64</a>
+          </div>
+        </div>
+        <div class="settings-inline-card card" data-stab="data">
+          <div>
+            <strong class="settings-row-title">App Tutorial &amp; Guide</strong>
+            <small class="settings-row-sub">Replay the interactive walkthrough or download the full PDF manual</small>
+          </div>
+          <div class="settings-inline-actions">
+            <button type="button" class="btn btn-ghost btn-xs" id="settingsPatchNotesBtn">What's New</button>
+            <button type="button" class="btn btn-ghost btn-xs" id="settingsRestartTutorialBtn">Restart Tutorial</button>
+            <button type="button" class="btn btn-primary btn-xs" id="settingsTutorialPdfBtn">Full App Tutorial (PDF)</button>
+          </div>
+        </div>
+
+        <!-- AI Coach Settings -->
+        <div class="card settings-ai-card" id="aiCoachSettingsCard" data-stab="ai">
+          <div class="settings-ai-head">
+            <span class="section-label" style="margin-bottom:0;">AI Coach Settings</span>
+            <span class="ai-optional-pill">Optional</span>
+          </div>
+
+          <label class="toggle-row" for="aiSettingsShowTabToggle">
+            <span class="toggle-row-text">
+              <strong>Show AI Coach tab</strong>
+              <small>Adds the optional AI Coach tab to the floating bottom bar</small>
+            </span>
+            <input type="checkbox" id="aiSettingsShowTabToggle" class="switch-input">
+          </label>
+
+          <div class="settings-ai-field">
+            <label for="aiSettingsProviderSelect" class="settings-row-title">AI Provider</label>
+            <small class="settings-row-sub">Bring your own API key from any supported provider or custom OpenAI-compatible endpoint</small>
+            <select id="aiSettingsProviderSelect" class="input input-sm">
+              <option value="gemini">Google Gemini (AI Studio)</option>
+              <option value="openai">OpenAI</option>
+              <option value="anthropic">Anthropic (Claude)</option>
+              <option value="openrouter">OpenRouter (100+ Models)</option>
+              <option value="groq">Groq</option>
+              <option value="deepseek">DeepSeek</option>
+              <option value="xai">xAI (Grok)</option>
+              <option value="mistral">Mistral AI</option>
+              <option value="custom">Custom OpenAI-Compatible</option>
+            </select>
+          </div>
+
+          <div class="settings-ai-field" id="aiSettingsCustomUrlWrap" hidden>
+            <label for="aiSettingsCustomUrlInput" class="settings-row-title">Custom Base URL</label>
+            <small class="settings-row-sub">OpenAI-compatible `/v1` endpoint (e.g. `https://api.together.xyz/v1` or `http://localhost:11434/v1`)</small>
+            <input
+              type="url"
+              id="aiSettingsCustomUrlInput"
+              class="input input-sm"
+              placeholder="https://api.example.com/v1"
+              spellcheck="false"
+              autocomplete="off"
+            >
+            <input
+              type="text"
+              id="aiSettingsCustomModelInput"
+              class="input input-sm"
+              placeholder="Optional custom model ID (e.g. llama3.3:latest)"
+              spellcheck="false"
+              autocomplete="off"
+              style="margin-top:6px;"
+            >
+          </div>
+
+          <div class="settings-ai-field">
+            <label for="aiSettingsKeyInput" class="settings-row-title" id="aiSettingsKeyLabel">Google AI Studio API Key</label>
+            <small class="settings-row-sub">Kept in this tab until reload or sign-out</small>
+            <div class="settings-ai-key-row">
+              <input
+                type="password"
+                id="aiSettingsKeyInput"
+                class="input input-sm"
+                placeholder="No key saved (AIzaSy...)"
+                spellcheck="false"
+                autocomplete="off"
+              >
+              <button type="button" class="btn btn-primary btn-xs" id="aiSettingsUpdateKeyBtn">Update Key</button>
+              <button type="button" class="btn btn-ghost btn-xs" id="aiSettingsClearKeyBtn">Clear Key</button>
+            </div>
+            <div class="ai-settings-key-status" id="aiSettingsKeyStatus" hidden></div>
+          </div>
+
+          <div class="settings-ai-field">
+            <label for="aiSettingsModelSelect" class="settings-row-title">Model Selection</label>
+            <small class="settings-row-sub">Auto picks the fastest low-latency model first and falls back seamlessly on rate limits</small>
+            <select id="aiSettingsModelSelect" class="input input-sm">
+              <option value="auto">Auto (Fastest Available with Fallback)</option>
+            </select>
+          </div>
+
+          <label class="toggle-row" for="aiSettingsContextToggle">
+            <span class="toggle-row-text">
+              <strong>Allow P-lift context</strong>
+              <small>Attach recent lifts, e1RMs, bodyweight trend, macro targets &amp; Sets Distribution to prompts</small>
+            </span>
+            <input type="checkbox" id="aiSettingsContextToggle" class="switch-input" checked>
+          </label>
+
+          <label class="toggle-row" for="aiSettingsAutoFallbackToggle">
+            <span class="toggle-row-text">
+              <strong>Auto-fallback on token limit</strong>
+              <small>Seamlessly continue mid-message on the next available model if token limit or rate limit hits</small>
+            </span>
+            <input type="checkbox" id="aiSettingsAutoFallbackToggle" class="switch-input" checked>
+          </label>
+
+          <div class="settings-ai-actions">
+            <button type="button" class="btn btn-ghost btn-xs" id="aiSettingsResetCooldownsBtn">Reset Cooldowns</button>
+            <button type="button" class="btn btn-ghost btn-xs" id="aiSettingsClearChatBtn">Clear Chat History</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-footer settings-footer">
+        <div class="social-links-row">
+          <a
+            href="https://github.com/pkhhhh/P-lift-source"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ig-link"
+            title="View P-lift on GitHub"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.04 11.04 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5Z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+        <button type="button" class="btn btn-primary" id="doneSettingsBtn">Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Share Sheet Dialog -->
+  <dialog closedby="closerequest" class="app-dialog share-sheet-dialog" id="shareSheetDialog" aria-labelledby="shareSheetTitle">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-eyebrow">Share Card &amp; Split</p>
+          <h3 class="dialog-title" id="shareSheetTitle">Share Progress</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeShareSheetBtn" aria-label="Close share sheet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="dialog-body">
+        <div class="share-preview-stage">
+          <canvas id="sharePreviewCanvas" class="share-preview-canvas" width="1080" height="1350" aria-label="Shareable P-lift stats and split card"></canvas>
+        </div>
+
+        <details class="share-text-details">
+          <summary class="share-text-summary">Preview text message</summary>
+          <pre class="share-text-preview" id="shareTextPreview"></pre>
+        </details>
+
+        <div class="share-actions-grid">
+          <button type="button" class="btn btn-primary share-action-btn" id="shareAddToSocialBtn" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <line x1="19" y1="8" x2="19" y2="14"/>
+              <line x1="22" y1="11" x2="16" y2="11"/>
+            </svg>
+            <span>Add to Social</span>
+          </button>
+
+          <button type="button" class="btn btn-primary share-action-btn" id="shareNativeBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"/>
+              <circle cx="6" cy="12" r="3"/>
+              <circle cx="18" cy="19" r="3"/>
+              <path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>
+            </svg>
+            <span>Share</span>
+          </button>
+
+          <button type="button" class="btn btn-ghost share-action-btn" id="shareCopyTextBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span>Copy text</span>
+          </button>
+
+          <button type="button" class="btn btn-ghost share-action-btn" id="shareImageBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            <span id="shareImageBtnText">Save as PDF</span>
+          </button>
+
+          <button type="button" class="btn btn-ghost share-action-btn" id="shareExportSplitBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Export split (JSON)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Import Split Preview & Confirmation Dialog -->
+  <dialog closedby="closerequest" class="app-dialog" id="importSplitPreviewDialog" aria-labelledby="importSplitPreviewTitle">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-eyebrow">Import Workout Split</p>
+          <h3 class="dialog-title" id="importSplitPreviewTitle">Review Split Before Replacing</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeImportSplitPreviewBtn" aria-label="Close split preview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <div class="card import-preview-meta">
+          <strong class="import-preview-name" id="importSplitPreviewName"></strong>
+          <span class="import-preview-sub" id="importSplitPreviewSub"></span>
+        </div>
+        <ul class="import-preview-list" id="importSplitPreviewList" aria-label="Preview of split days to import"></ul>
+        <p class="import-preview-note">
+          Replacing your split will only update your workout schedule. Your workout history, e1RM progress, calories, and weight logs stay untouched.
+        </p>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-ghost" id="cancelImportSplitBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="confirmImportSplitBtn">Replace Split</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Reusable Confirmation Dialog (Logout during workout, Restore backup, etc.) -->
+  <dialog closedby="closerequest" class="app-dialog" id="confirmActionDialog" aria-labelledby="confirmActionTitle">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-eyebrow" id="confirmActionEyebrow">Confirm</p>
+          <h3 class="dialog-title" id="confirmActionTitle">Are you sure?</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeConfirmActionBtn" aria-label="Close confirmation dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <p class="confirm-action-message" id="confirmActionMessage"></p>
+        <div class="card confirm-action-details" id="confirmActionDetails" hidden></div>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-ghost" id="cancelConfirmActionBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="okConfirmActionBtn">Confirm</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Full-Screen Live Workout View -->
+  <section class="live-overlay" id="liveWorkoutView" hidden aria-label="Full-screen workout session">
+    <div class="live-topbar">
+      <div class="live-title-group">
+        <span class="live-accent-bar" id="liveAccentBar"></span>
+        <div>
+          <p class="live-eyebrow" id="liveDateLabel"></p>
+          <h2 class="live-title" id="liveDayTitle">Workout</h2>
+        </div>
+      </div>
+
+      <div class="live-topbar-right">
+        <div class="live-elapsed" id="liveElapsed" title="Elapsed workout time">00:00</div>
+        <button type="button" class="btn btn-ghost btn-compact" id="liveExitBtn">Exit</button>
+        <button type="button" class="btn btn-primary btn-compact" id="liveFinishBtn">Finish &amp; Save</button>
+      </div>
+    </div>
+
+    <!-- Optional Collapsible Rest Timer Bar -->
+    <div class="live-rest-bar is-collapsed" id="liveRestBar">
+      <div class="live-rest-summary">
+        <label class="check-label rest-switch-label">
+          <input type="checkbox" id="restTimerToggle" class="switch-input switch-sm">
+          <span>Rest timer</span>
+        </label>
+
+        <div class="rest-summary-right">
+          <span class="rest-readout" id="restReadout">01:30</span>
+          <div class="rest-bar-track" aria-hidden="true">
+            <div class="rest-bar-fill" id="restBarFill"></div>
+          </div>
+          <button
+            type="button"
+            class="rest-expand-btn"
+            id="restTimerExpandBtn"
+            aria-expanded="false"
+            aria-controls="liveRestDrawer"
+            aria-label="Expand rest timer controls"
+            title="Show rest timer controls"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="live-rest-drawer" id="liveRestDrawer">
+        <div class="live-rest-drawer-inner">
+          <div class="rest-presets" id="restPresetsWrap">
+            <button type="button" class="preset-chip" data-seconds="60">60s</button>
+            <button type="button" class="preset-chip" data-seconds="90">90s</button>
+            <button type="button" class="preset-chip" data-seconds="120">120s</button>
+            <button type="button" class="preset-chip" data-seconds="180">180s</button>
+            <div class="rest-custom-wrap">
+              <input
+                type="number"
+                id="restCustomInput"
+                class="input input-sm rest-custom-input"
+                min="10"
+                max="900"
+                step="5"
+                inputmode="numeric"
+                aria-label="Custom rest duration in seconds"
+                title="Custom rest seconds"
+              >
+              <span class="hint-inline">sec</span>
+            </div>
+          </div>
+
+          <div class="rest-action-btns">
+            <button type="button" class="btn btn-ghost btn-xs" id="restMinusBtn">-15s</button>
+            <button type="button" class="btn btn-primary btn-xs" id="restStartPauseBtn">Start</button>
+            <button type="button" class="btn btn-ghost btn-xs" id="restPlusBtn">+15s</button>
+            <button type="button" class="btn btn-ghost btn-xs" id="restResetBtn">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="live-content" id="liveContent">
+      <div class="live-focus-shell">
+        <div class="live-exercise-list" id="liveExerciseList"></div>
+        <button type="button" class="btn btn-ghost" id="liveAddExerciseBtn">+ Add Exercise</button>
+        <nav class="live-exercise-nav" id="liveExerciseNav" aria-label="Exercise navigation" hidden>
+          <button type="button" class="btn btn-ghost btn-compact live-nav-btn" id="livePrevExBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Previous</span>
+          </button>
+          <span class="live-nav-progress" id="liveExProgress" aria-live="polite">1 / 1</span>
+          <button type="button" class="btn btn-ghost btn-compact live-nav-btn" id="liveNextExBtn">
+            <span>Next</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- New User Welcome Dialog -->
+  <dialog closedby="closerequest" class="app-dialog welcome-dialog" id="welcomeDialog" aria-labelledby="welcomeTitle">
+    <div class="dialog-inner welcome-inner">
+      <div class="welcome-hero">
+        <div class="brand-mark welcome-logo" aria-hidden="true">
+          <img src="/logo.png?v=2" alt="" class="brand-logo-img">
+        </div>
+        <p class="dialog-eyebrow">Welcome to P-lift</p>
+        <h3 class="welcome-title" id="welcomeTitle">Welcome to P-lift!</h3>
+        <p class="welcome-subtitle">Everything you need to plan your training, track strength, and hit your nutrition goals — synced across your devices.</p>
+      </div>
+
+      <div class="dialog-body welcome-features">
+        <div class="welcome-feature-item">
+          <span class="welcome-feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </span>
+          <div>
+            <strong>Calendar, Live Workouts &amp; Streaks</strong>
+            <p>View your split week-by-week or monthly, start workouts with a rest timer, and build your daily streak.</p>
+          </div>
+        </div>
+
+        <div class="welcome-feature-item">
+          <span class="welcome-feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>
+          </span>
+          <div>
+            <strong>Custom Gym Splits &amp; PDF Share</strong>
+            <p>Build or import custom splits, drag to reorder days, save per-exercise notes, and export detailed split PDFs.</p>
+          </div>
+        </div>
+
+        <div class="welcome-feature-item">
+          <span class="welcome-feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>
+          </span>
+          <div>
+            <strong>Exercise Library &amp; 1RM Progress Graphs</strong>
+            <p>Browse 110+ exercises with an interactive muscle map, add custom moves, and track estimated 1RM curves per cycle.</p>
+          </div>
+        </div>
+
+        <div class="welcome-feature-item">
+          <span class="welcome-feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+          </span>
+          <div>
+            <strong>BMR Calculator, Calories &amp; Weight Projection</strong>
+            <p>Calculate BMR &amp; macros, log Lebanese, Worldwide, Sauces, or custom foods, and view adaptive weight-loss projections.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="welcome-footer">
+        <button type="button" class="btn btn-primary welcome-cta-btn" id="welcomeGetStartedBtn">Get Started &rarr;</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- What's New / Patch Notes Dialog (shown once per release after login) -->
+  <dialog closedby="closerequest" class="app-dialog patch-notes-dialog" id="patchNotesDialog" aria-labelledby="patchNotesTitle">
+    <div class="dialog-inner patch-notes-inner">
+      <div class="dialog-header patch-notes-header">
+        <div>
+          <div class="patch-notes-kicker-row">
+            <span class="patch-notes-version-pill">v2.7 &middot; Update</span>
+            <span class="patch-notes-date">Dec 2026</span>
+          </div>
+          <h3 class="dialog-title" id="patchNotesTitle">What's New in P-lift</h3>
+          <p class="patch-notes-sub">13,200+ offline foods with photos, live Open Food Facts &amp; barcode search, and diverse category tabs.</p>
+        </div>
+        <button type="button" class="icon-btn" id="closePatchNotesBtn" aria-label="Close patch notes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="dialog-body patch-notes-body">
+        <div class="patch-notes-section">
+          <span class="section-label">Added Features</span>
+          <ul class="patch-notes-list">
+            <li>
+              <span class="patch-notes-badge is-new">NEW</span>
+              <div>
+                <strong>13,200+ Local Offline Food Database</strong>
+                <p>Bundled all 8,217 USDA FoodData Central whole foods (Foundation &amp; SR Legacy) plus 5,000 popular packaged groceries, snacks, fast foods, sauces, and Lebanese items for instant offline nutrition lookup.</p>
+              </div>
+            </li>
+            <li>
+              <span class="patch-notes-badge is-new">NEW</span>
+              <div>
+                <strong>Compressed Food Photos &amp; Lazy Thumbnails</strong>
+                <p>Every food card now displays a fast, lazy-loaded WebP thumbnail (5,000 compressed product photos plus studio category thumbnails for whole foods, Lebanese dishes, and sauces) with clean fallback icons.</p>
+              </div>
+            </li>
+            <li>
+              <span class="patch-notes-badge is-new">NEW</span>
+              <div>
+                <strong>Live Open Food Facts &amp; Barcode Search</strong>
+                <p>Search beyond the local catalog or enter any 8&ndash;14 digit barcode to pull live packaged macros and photos, backed by a 7-day local cache and offline Cache API photo storage.</p>
+              </div>
+            </li>
+            <li>
+              <span class="patch-notes-badge is-new">NEW</span>
+              <div>
+                <strong>Diverse Category Tabs &amp; Source Filters</strong>
+                <p>Browse across 8 horizontal category tabs &mdash; All, Whole Foods, Snacks, Fast Food, Packaged, Lebanese, Sauces, and Saved &mdash; plus USDA / Open Food Facts source filters and fast pagination.</p>
+              </div>
+            </li>
+            <li>
+              <span class="patch-notes-badge is-new">NEW</span>
+              <div>
+                <strong>Grams Logging &amp; Automatic Saved Library</strong>
+                <p>Log any per-100g food by exact grams (e.g. 150g) with automatic macro scaling. Every logged food is automatically saved to your personal Firestore Saved library for instant repeat access across devices.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="patch-notes-section">
+          <span class="section-label">Improvements &amp; Bug Fixes</span>
+          <ul class="patch-notes-list">
+            <li>
+              <span class="patch-notes-badge is-ui">UI</span>
+              <div>
+                <strong>Redesigned Food Library Toolbar &amp; Pill Bar</strong>
+                <p>Replaced the cramped tab switcher with a clean horizontal pill row, quick-search chips, skeleton loading cards, and persistent Open Food Facts attribution across Classic and UI 2.0 dark/light themes.</p>
+              </div>
+            </li>
+            <li>
+              <span class="patch-notes-badge is-fix">FIX</span>
+              <div>
+                <strong>Offline, Rate-Limit &amp; Macro Reliability</strong>
+                <p>Added 350ms debounced search, graceful offline and rate-limit notices with one-tap Retry, strict CSP allowlisting for Open Food Facts images, and numeric guards so NaN or undefined macros never appear.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dialog-footer patch-notes-footer">
+        <button type="button" class="btn btn-primary patch-notes-cta" id="gotItPatchNotesBtn">Got it, Let's Train</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Daily Calories Eaten Graph Dialog -->
+  <dialog closedby="closerequest" class="app-dialog dialog-lg" id="calorieHistoryDialog" aria-labelledby="calorieHistoryTitle">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-eyebrow">Daily Intake Trend</p>
+          <h3 class="dialog-title" id="calorieHistoryTitle">Daily Calories Eaten</h3>
+        </div>
+      </div>
+
+      <div class="dialog-body">
+        <div class="ex-stats-strip">
+          <div class="ex-stat-card">
+            <span class="ex-stat-val" id="calHistAvgVal">—</span>
+            <span class="ex-stat-lbl">Avg Daily</span>
+          </div>
+          <div class="ex-stat-card">
+            <span class="ex-stat-val" id="calHistTargetVal">—</span>
+            <span class="ex-stat-lbl">Daily Target</span>
+          </div>
+          <div class="ex-stat-card">
+            <span class="ex-stat-val" id="calHistDaysVal">0</span>
+            <span class="ex-stat-lbl">Days Logged</span>
+          </div>
+        </div>
+
+        <div class="sets-timeframe-bar cal-hist-tf-bar" id="calHistTimeframeBar" role="tablist" aria-label="Calorie history range">
+          <span class="sets-tf-pill" id="calHistTfPill" aria-hidden="true"></span>
+          <button type="button" role="tab" class="sets-tf-btn" data-range="7" aria-selected="false">7d</button>
+          <button type="button" role="tab" class="sets-tf-btn is-active" data-range="14" aria-selected="true">14d</button>
+          <button type="button" role="tab" class="sets-tf-btn" data-range="30" aria-selected="false">30d</button>
+          <button type="button" role="tab" class="sets-tf-btn" data-range="all" aria-selected="false">All</button>
+        </div>
+
+        <div class="card e1rm-card">
+          <div class="e1rm-card-head">
+            <span class="section-label" style="margin-bottom:0;">Daily Intake (% of Target)</span>
+            <div class="chart-legend">
+              <span class="chart-legend-item"><span class="sets-dot" style="background:#4ade80;"></span>Calories</span>
+              <span class="chart-legend-item"><span class="sets-dot" style="background:#c084fc;"></span>Protein</span>
+              <span class="chart-legend-item"><span class="sets-dot" style="background:#22d3ee;"></span>Carbs</span>
+              <span class="chart-legend-item"><span class="sets-dot" style="background:#fbbf24;"></span>Fats</span>
+            </div>
+          </div>
+          <div class="e1rm-chart-wrap" id="calorieHistoryChartWrap"></div>
+        </div>
+      </div>
+
+      <div class="dialog-footer" style="justify-content: flex-end; gap: 10px;">
+        <button type="button" class="btn btn-ghost share-trigger-btn" id="shareCalorieHistoryBtn">Share</button>
+        <button type="button" class="btn btn-primary" id="doneCalorieHistoryBtn">Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- iOS Safari "Add to Home Screen" Tutorial Dialog (shown after signup on iOS) -->
+  <dialog closedby="closerequest" class="app-dialog ios-install-dialog" id="iosInstallDialog" aria-labelledby="iosInstallTitle">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-eyebrow">Install P-lift on iPhone</p>
+          <h3 class="dialog-title" id="iosInstallTitle">Add P-lift to Your Home Screen</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeIosInstallBtn" aria-label="Close iOS install guide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="dialog-body">
+        <p class="ios-install-lead">Get the full-screen native app experience with instant launch and offline access:</p>
+        <ol class="ios-install-steps">
+          <li class="ios-install-step">
+            <span class="ios-step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12"/>
+                <path d="m8 7 4-4 4 4"/>
+                <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>
+              </svg>
+            </span>
+            <div>
+              <strong>1. Tap the Share button</strong>
+              <p>Tap the square-with-arrow icon at the bottom of Safari.</p>
+            </div>
+          </li>
+          <li class="ios-install-step">
+            <span class="ios-step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="4"/>
+                <path d="M12 8v8M8 12h8"/>
+              </svg>
+            </span>
+            <div>
+              <strong>2. Tap &ldquo;Add to Home Screen&rdquo;</strong>
+              <p>Scroll down the Share sheet and select <em>Add to Home Screen</em>.</p>
+            </div>
+          </li>
+          <li class="ios-install-step">
+            <span class="ios-step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+            </span>
+            <div>
+              <strong>3. Tap &ldquo;Add&rdquo;</strong>
+              <p>Confirm in the top-right corner &mdash; P-lift will appear right on your Home Screen.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-primary onboarding-primary-btn" id="doneIosInstallBtn">Got it</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Persistent Red "Stop Tutorial" Bar (shown during any onboarding/tutorial step) -->
+  <div class="onboarding-stop-bar" id="onboardingStopBar" role="region" aria-label="Tutorial controls" hidden>
+    <div class="onboarding-stop-bar-inner">
+      <div class="onboarding-progress-meta">
+        <span class="onboarding-step-pill" id="onboardingStepPill">Welcome</span>
+        <span class="onboarding-step-label" id="onboardingStepLabel">P-lift Guided Setup</span>
+      </div>
+      <button type="button" class="btn onboarding-stop-btn" id="onboardingStopBtn">Stop Tutorial</button>
+    </div>
+  </div>
+
+  <!-- Full-Screen Onboarding Modal Flow (Welcome / Step 1 Split / Step 3 BMR) -->
+  <section class="onboarding-overlay" id="onboardingOverlay" aria-modal="true" role="dialog" aria-labelledby="onboardingModalTitle" hidden>
+    <!-- Screen 0: /welcome -->
+    <div class="onboarding-card onboarding-welcome-card" id="onboardingWelcomeScreen" hidden>
+      <div class="onboarding-hero-brand">
+        <div class="brand-mark onboarding-logo" aria-hidden="true">
+          <img src="/logo.png?v=2" alt="" class="brand-logo-img">
+        </div>
+        <span class="dialog-eyebrow">Welcome to P-lift</span>
+        <h2 class="onboarding-title" id="onboardingModalTitle">Welcome to P-lift!</h2>
+        <p class="onboarding-subtitle">Let's set up your training split, tour the app, and dial in your BMR &amp; daily calories in under a minute.</p>
+      </div>
+
+      <div class="onboarding-feature-grid">
+        <div class="onboarding-feature-chip">
+          <strong>1. Pick a Split</strong>
+          <span>Choose a proven plan or start blank</span>
+        </div>
+        <div class="onboarding-feature-chip">
+          <strong>2. Calendar &amp; Library</strong>
+          <span>Track workouts, streaks &amp; 110+ lifts</span>
+        </div>
+        <div class="onboarding-feature-chip">
+          <strong>3. BMR &amp; Weight</strong>
+          <span>Auto-calc TDEE &amp; weight projections</span>
+        </div>
+        <div class="onboarding-feature-chip">
+          <strong>4. Calorie Rings</strong>
+          <span>Log daily foods &amp; hit every macro</span>
+        </div>
+      </div>
+
+      <div class="onboarding-actions">
+        <button type="button" class="btn btn-primary onboarding-primary-btn" id="onboardingStartBtn">Start Guided Setup &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Step 1: Choose a Prebuilt Split -->
+    <div class="onboarding-card onboarding-split-card" id="onboardingSplitScreen" hidden>
+      <div class="onboarding-card-head">
+        <span class="dialog-eyebrow">Step 1 of 4</span>
+        <h2 class="onboarding-title">Choose Your Workout Split</h2>
+        <p class="onboarding-subtitle">Pick a prebuilt program to load into your schedule, or start with a blank canvas.</p>
+      </div>
+
+      <div class="onboarding-split-list" id="onboardingSplitOptions" role="radiogroup" aria-label="Choose a workout split"></div>
+
+      <div class="onboarding-actions">
+        <button type="button" class="btn btn-primary onboarding-primary-btn" id="onboardingSaveSplitBtn">Save Split &amp; Continue &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Step 3: BMR Calculator Setup -->
+    <form class="onboarding-card onboarding-bmr-card" id="onboardingBmrForm" hidden>
+      <div class="onboarding-card-head">
+        <span class="dialog-eyebrow">Step 3 of 4</span>
+        <h2 class="onboarding-title">Set Up Your BMR &amp; Weight</h2>
+        <p class="onboarding-subtitle">We'll calculate your BMR &amp; daily calorie target and apply your weight as your Weight Tracker baseline.</p>
+      </div>
+
+      <div class="onboarding-bmr-grid">
+        <div class="field">
+          <span class="section-label-mini">Units</span>
+          <div class="segmented segmented-mini" role="radiogroup" aria-label="Onboarding units">
+            <button type="button" role="radio" class="segmented-btn" id="obUnitMetricBtn" aria-checked="true">Metric (kg/cm)</button>
+            <button type="button" role="radio" class="segmented-btn" id="obUnitImperialBtn" aria-checked="false">Imperial (lb/in)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="section-label-mini">Sex</span>
+          <div class="segmented segmented-mini" role="radiogroup" aria-label="Onboarding sex">
+            <button type="button" role="radio" class="segmented-btn" id="obSexMaleBtn" aria-checked="true">Male</button>
+            <button type="button" role="radio" class="segmented-btn" id="obSexFemaleBtn" aria-checked="false">Female</button>
+          </div>
+        </div>
+
+        <div class="onboarding-bmr-nums">
+          <div class="field">
+            <label for="obAgeInput" class="section-label-mini">Age</label>
+            <input type="number" id="obAgeInput" class="input input-sm" min="13" max="100" value="24" required>
+          </div>
+          <div class="field">
+            <label for="obWeightInput" class="section-label-mini" id="obWeightLabel">Weight (kg)</label>
+            <input type="number" id="obWeightInput" class="input input-sm" min="30" max="400" step="0.5" value="75" required>
+          </div>
+          <div class="field">
+            <label for="obHeightInput" class="section-label-mini" id="obHeightLabel">Height (cm)</label>
+            <input type="number" id="obHeightInput" class="input input-sm" min="48" max="250" step="0.5" value="178" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="obActivitySelect" class="section-label-mini">Activity Level</label>
+          <select id="obActivitySelect" class="input input-sm">
+            <option value="1.2">Sedentary (little or no exercise)</option>
+            <option value="1.375">Lightly active (1–3 days / week)</option>
+            <option value="1.55" selected>Moderately active (3–5 days / week)</option>
+            <option value="1.725">Very active (6–7 days / week)</option>
+            <option value="1.9">Extra active (athlete / physical job)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="obGoalSelect" class="section-label-mini">Calorie Goal</label>
+          <select id="obGoalSelect" class="input input-sm">
+            <option value="-500">Cut (−500 kcal / day)</option>
+            <option value="-250">Lean Cut (−250 kcal / day)</option>
+            <option value="0" selected>Maintain (0 kcal)</option>
+            <option value="250">Lean Bulk (+250 kcal / day)</option>
+            <option value="500">Bulk (+500 kcal / day)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="onboarding-bmr-preview">
+        <div class="onboarding-bmr-stat">
+          <strong id="obPreviewBmr">—</strong>
+          <span>BMR (Rest)</span>
+        </div>
+        <div class="onboarding-bmr-stat">
+          <strong id="obPreviewTdee">—</strong>
+          <span>Maintenance</span>
+        </div>
+        <div class="onboarding-bmr-stat is-accent">
+          <strong id="obPreviewTarget">—</strong>
+          <span>Daily Target</span>
+        </div>
+      </div>
+
+      <div class="onboarding-actions">
+        <button type="submit" class="btn btn-primary onboarding-primary-btn" id="onboardingSaveBmrBtn">Save BMR &amp; Continue &rarr;</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Interactive Spotlight Walkthrough (Step 2 Calendar/Library & Step 4 Calories) -->
+  <div class="onboarding-spotlight-backdrop" id="onboardingSpotlightBackdrop" hidden>
+    <div class="onboarding-spotlight-ring" id="onboardingSpotlightRing" aria-hidden="true"></div>
+    <div class="onboarding-tooltip-card" id="onboardingTooltipCard" role="dialog" aria-labelledby="onboardingTooltipTitle">
+      <span class="dialog-eyebrow" id="onboardingTooltipEyebrow">Step 2 of 4</span>
+      <h3 class="onboarding-tooltip-title" id="onboardingTooltipTitle">Calendar</h3>
+      <p class="onboarding-tooltip-body" id="onboardingTooltipBody"></p>
+      <div class="onboarding-tooltip-footer">
+        <span class="onboarding-tooltip-dots" id="onboardingTooltipDots" aria-hidden="true"></span>
+        <button type="button" class="btn btn-primary btn-xs" id="onboardingTooltipNextBtn">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+  <script type="module" src="/ui2.js"></script>
+</body>
+</html>

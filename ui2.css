@@ -1,0 +1,2581 @@
+/* ==========================================================================
+   P-lift UI 2.0 — Complete OLED & Dark Glassmorphic Design System (/ui2)
+   100% scoped to html[data-ui="v2"] so Classic UI (/) is untouched.
+   ========================================================================== */
+
+/* Small badge on the Settings toggle (visible in both Classic and UI 2.0) */
+.ui2-beta-pill {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, rgba(180, 167, 255, 0.24), rgba(103, 232, 249, 0.22));
+  color: #c8bfff;
+  border: 1px solid rgba(180, 167, 255, 0.35);
+  vertical-align: middle;
+}
+
+.settings-ui2-row {
+  background: linear-gradient(135deg, rgba(180, 167, 255, 0.08), rgba(103, 232, 249, 0.05));
+  border-color: rgba(180, 167, 255, 0.24) !important;
+}
+
+/* Hide UI 2.0-only elements whenever Classic UI is active */
+.ui2-only {
+  display: none !important;
+}
+
+html[data-ui="v2"] .ui2-only {
+  display: block !important;
+}
+
+/* Hide UI 1.0-only settings (like App Accent Color) whenever UI 2.0 is active */
+html[data-ui="v2"] .ui1-only-setting {
+  display: none !important;
+}
+
+/* ==========================================================================
+   1. Global OLED Pitch-Black Surface, Safe-Areas & Glassmorphic Tokens
+   ========================================================================== */
+
+html[data-ui="v2"] {
+  --grad-base: #07050d;
+  --grad-rgb: 139, 92, 246;
+  --grad-2-rgb: 124, 58, 237;
+  --grad-light-rgb: 167, 139, 250;
+  --grad-hex: #8b5cf6;
+  --grad-hex-2: #7c3aed;
+  --grad-hex-soft: #a78bfa;
+  --grad-hex-text: #c4b5fd;
+  --grad-card-end: 17, 12, 28;
+  --grad-logo-filter: none;
+  --bg: var(--grad-base);
+  --bg-elevated: rgba(var(--grad-rgb), 0.08);
+  --bg-surface: rgba(var(--grad-card-end), 0.88);
+  --bg-card: rgba(var(--grad-card-end), 0.86);
+  --bg-hover: rgba(var(--grad-rgb), 0.14);
+  --surface: rgba(var(--grad-card-end), 0.86);
+  --surface-2: rgba(var(--grad-card-end), 0.9);
+  --surface-3: rgba(var(--grad-card-end), 0.95);
+  --card: rgba(var(--grad-card-end), 0.86);
+  --border: rgba(var(--grad-light-rgb), 0.18);
+  --border-strong: rgba(var(--grad-light-rgb), 0.3);
+  --text: #f8f9fc;
+  --text-strong: #ffffff;
+  --text-muted: #a1a3b8;
+  --text-dim: #777991;
+  --text-soft: #777991;
+  --accent: var(--grad-hex-soft) !important;
+  --accent-rgb: var(--grad-rgb);
+  --accent-soft: rgba(var(--grad-rgb), 0.2) !important;
+  --accent-strong: var(--grad-hex-text);
+  --accent-text: #ffffff !important;
+  --ui2-glass: linear-gradient(180deg, rgba(var(--grad-rgb), 0.075), rgba(var(--grad-card-end), 0.9));
+  --ui2-glass-hi: linear-gradient(180deg, rgba(var(--grad-rgb), 0.115), rgba(var(--grad-card-end), 0.93));
+  --ui2-hairline: rgba(var(--grad-light-rgb), 0.16);
+  --ui2-glow: 0 0 14px rgba(var(--grad-rgb), 0.34);
+  --ui2-cal: var(--grad-hex-soft);
+  --ui2-cal-track: rgba(var(--grad-rgb), 0.2);
+  --ui2-pro: #c084fc;
+  --ui2-pro-ring: #7c5cc4;
+  --ui2-pro-track: rgba(124, 92, 196, 0.24);
+  --ui2-carb: #67e8f9;
+  --ui2-carb-ring: #44848e;
+  --ui2-carb-track: rgba(68, 132, 142, 0.24);
+  --ui2-fat: #fbbf24;
+  --ui2-fat-ring: #8f7232;
+  --ui2-fat-track: rgba(143, 114, 50, 0.26);
+  --ui2-warn: #fbbf24;
+  --ui2-over: #fb7185;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+  overflow-x: clip;
+  scrollbar-color: rgba(var(--grad-rgb), 0.42) transparent;
+}
+
+html[data-ui="v2"][data-gradient="none"] {
+  --grad-base: #000000;
+  --grad-rgb: 148, 163, 184;
+  --grad-2-rgb: 100, 116, 139;
+  --grad-light-rgb: 203, 213, 225;
+  --grad-hex: #3f3f46;
+  --grad-hex-2: #27272a;
+  --grad-hex-soft: #cbd5e1;
+  --grad-hex-text: #e2e8f0;
+  --grad-card-end: 12, 12, 14;
+  --grad-logo-filter: grayscale(1) brightness(1.05);
+}
+
+html[data-ui="v2"][data-gradient="none"] body {
+  background: #000000 !important;
+}
+
+html[data-ui="v2"][data-gradient="none"] .e1rm-chart-wrap,
+html[data-ui="v2"][data-gradient="none"] #setsPanel .sets-radar-card {
+  background: rgba(12, 12, 14, 0.92) !important;
+}
+
+html[data-ui="v2"][data-gradient="cyan"] {
+  --grad-base: #040a0d;
+  --grad-rgb: 6, 182, 212;
+  --grad-2-rgb: 8, 145, 178;
+  --grad-light-rgb: 103, 232, 249;
+  --grad-hex: #06b6d4;
+  --grad-hex-2: #0891b2;
+  --grad-hex-soft: #22d3ee;
+  --grad-hex-text: #a5f3fc;
+  --grad-card-end: 10, 22, 28;
+  --grad-logo-filter: hue-rotate(-78deg) saturate(1.15);
+}
+
+html[data-ui="v2"][data-gradient="emerald"] {
+  --grad-base: #040c08;
+  --grad-rgb: 16, 185, 129;
+  --grad-2-rgb: 5, 150, 105;
+  --grad-light-rgb: 110, 231, 183;
+  --grad-hex: #10b981;
+  --grad-hex-2: #059669;
+  --grad-hex-soft: #34d399;
+  --grad-hex-text: #a7f3d0;
+  --grad-card-end: 10, 26, 20;
+  --grad-logo-filter: hue-rotate(-118deg) saturate(1.12);
+}
+
+html[data-ui="v2"][data-gradient="blue"] {
+  --grad-base: #05080f;
+  --grad-rgb: 59, 130, 246;
+  --grad-2-rgb: 37, 99, 235;
+  --grad-light-rgb: 147, 197, 253;
+  --grad-hex: #3b82f6;
+  --grad-hex-2: #2563eb;
+  --grad-hex-soft: #60a5fa;
+  --grad-hex-text: #bfdbfe;
+  --grad-card-end: 12, 18, 34;
+  --grad-logo-filter: hue-rotate(-45deg) saturate(1.15);
+}
+
+html[data-ui="v2"][data-gradient="rose"] {
+  --grad-base: #0d0508;
+  --grad-rgb: 244, 63, 94;
+  --grad-2-rgb: 225, 29, 72;
+  --grad-light-rgb: 253, 164, 175;
+  --grad-hex: #f43f5e;
+  --grad-hex-2: #e11d48;
+  --grad-hex-soft: #fb7185;
+  --grad-hex-text: #fecdd3;
+  --grad-card-end: 30, 12, 18;
+  --grad-logo-filter: hue-rotate(82deg) saturate(1.2);
+}
+
+html[data-ui="v2"][data-gradient="amber"] {
+  --grad-base: #0c0904;
+  --grad-rgb: 245, 158, 11;
+  --grad-2-rgb: 217, 119, 6;
+  --grad-light-rgb: 252, 211, 77;
+  --grad-hex: #f59e0b;
+  --grad-hex-2: #d97706;
+  --grad-hex-soft: #fbbf24;
+  --grad-hex-text: #fde68a;
+  --grad-card-end: 28, 20, 8;
+  --grad-logo-filter: hue-rotate(138deg) saturate(1.25) brightness(1.06);
+}
+
+html[data-ui="v2"][data-gradient="sunset"] {
+  --grad-base: #0d0509;
+  --grad-rgb: 236, 72, 153;
+  --grad-2-rgb: 249, 115, 22;
+  --grad-light-rgb: 249, 168, 212;
+  --grad-hex: #ec4899;
+  --grad-hex-2: #f97316;
+  --grad-hex-soft: #f472b6;
+  --grad-hex-text: #fbcfe8;
+  --grad-card-end: 28, 12, 22;
+  --grad-logo-filter: hue-rotate(64deg) saturate(1.22);
+}
+
+html[data-ui="v2"] body {
+  background:
+    radial-gradient(640px 440px at 18% 0%, rgba(var(--grad-rgb), 0.085), transparent 62%),
+    radial-gradient(560px 420px at 88% 18%, rgba(var(--grad-2-rgb), 0.05), transparent 64%),
+    radial-gradient(600px 460px at 50% 96%, rgba(var(--grad-rgb), 0.06), transparent 66%),
+    var(--grad-base) !important;
+  background-attachment: fixed !important;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  overflow-x: clip;
+}
+
+/* Gradient Theme Picker in Settings */
+html[data-ui="v2"] .settings-gradient-card {
+  display: flex !important;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ui2-gradient-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 8px;
+}
+
+.ui2-gradient-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+.ui2-gradient-btn:hover {
+  border-color: rgba(var(--grad-light-rgb), 0.4);
+  color: #ffffff;
+}
+
+.ui2-gradient-btn.is-active {
+  border-color: rgba(var(--grad-light-rgb), 0.65);
+  background: rgba(var(--grad-rgb), 0.18);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(var(--grad-rgb), 0.35);
+}
+
+.ui2-gradient-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
+}
+
+.ui2-gradient-label {
+  white-space: nowrap;
+}
+
+.ui2-custom-grad-panel {
+  border-top: 1px solid rgba(var(--grad-light-rgb), 0.16);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Tabbed Settings Dialog */
+.settings-licenses h4 { margin: 0 0 12px; }
+.settings-licenses details { border-top: 1px solid rgba(var(--grad-light-rgb), .22); }
+.settings-licenses summary { cursor: pointer; padding: 14px 0; font-weight: 700; }
+.license-notice { white-space: pre-line; overflow-wrap: anywhere; font-size: .95rem; line-height: 1.6; padding-bottom: 16px; }
+.settings-tabs-bar {
+  display: grid;
+  grid-template-columns: 1.25fr .65fr 1.45fr .85fr 1fr;
+  overflow-x: auto;
+  gap: 4px;
+  padding: 4px;
+  margin: 0 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(var(--grad-light-rgb), 0.18);
+  flex-shrink: 0;
+}
+
+.settings-tab-btn {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 9px 4px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+.settings-tab-btn:hover {
+  color: #ffffff;
+}
+
+.settings-tab-btn.is-active {
+  background: linear-gradient(135deg, var(--grad-hex), var(--grad-hex-2));
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(var(--grad-rgb), 0.35);
+}
+
+#settingsDialogBody[data-active-stab="about"] > [data-stab]:not([data-stab="about"]),
+#settingsDialogBody[data-active-stab="general"] > [data-stab]:not([data-stab="general"]),
+#settingsDialogBody[data-active-stab="appearance"] > [data-stab]:not([data-stab="appearance"]),
+#settingsDialogBody[data-active-stab="ai"] > [data-stab]:not([data-stab="ai"]),
+#settingsDialogBody[data-active-stab="data"] > [data-stab]:not([data-stab="data"]) {
+  display: none !important;
+}
+
+/* Graph Line Color Pickers in Settings */
+html[data-ui="v2"] .settings-chart-colors-card {
+  display: flex !important;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-chart-colors-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ui2-chart-colors-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ui2-chart-color-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.ui2-color-input {
+  width: 40px;
+  height: 28px;
+  padding: 2px;
+  border-radius: 8px;
+  border: 1px solid rgba(var(--grad-light-rgb), 0.28);
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+}
+
+/* Global safe-area & bottom nav clearance — outer page scroll ONLY */
+html[data-ui="v2"] .app-shell {
+  padding-top: calc(12px + env(safe-area-inset-top, 0px)) !important;
+  padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)) !important;
+  overflow: visible !important;
+  max-width: 100%;
+}
+
+html[data-ui="v2"] .workspace,
+html[data-ui="v2"] .workspace[data-view="exercises"] > #exercisesPanel,
+html[data-ui="v2"] .workspace[data-view="calendar"] > #calendarPanel,
+html[data-ui="v2"] .workspace[data-view="split"] > #builderPanel,
+html[data-ui="v2"] .workspace[data-view="weight"] > #weightPanel,
+html[data-ui="v2"] .workspace[data-view="calories"] > #caloriesPanel,
+html[data-ui="v2"] .workspace[data-view="sets"] > #setsPanel,
+html[data-ui="v2"] .workspace[data-view="ai"] > #aiPanel,
+html[data-ui="v2"] .workspace[data-view="social"] > #socialPanel {
+  overflow: visible !important;
+  max-height: none !important;
+}
+
+/* AI Coach tab: lock outer page scrollbar so ONLY the chatbox (.ai-messages) scrolls */
+html[data-ui="v2"]:has(#mainWorkspace[data-view="ai"]),
+html[data-ui="v2"] body:has(#mainWorkspace[data-view="ai"]) {
+  overflow: hidden !important;
+  height: 100dvh;
+}
+
+html[data-ui="v2"] body:has(#mainWorkspace[data-view="ai"]) .app-shell {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden !important;
+  padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+html[data-ui="v2"] body:has(#mainWorkspace[data-view="ai"]) .workspace[data-view="ai"] {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden !important;
+}
+
+html[data-ui="v2"] body:has(#mainWorkspace[data-view="ai"]) #aiPanel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden !important;
+  padding-bottom: 0 !important;
+}
+
+html[data-ui="v2"] body:has(#mainWorkspace[data-view="ai"]) .ai-chat-shell {
+  flex: 1;
+  min-height: 0 !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+html[data-ui="v2"] body:has(#mainWorkspace[data-view="ai"]) .ai-messages {
+  flex: 1;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+}
+
+html[data-ui="v2"] body:has(#mainWorkspace[data-view="ai"]) .ai-composer {
+  position: relative !important;
+  bottom: auto !important;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   Topbar & Floating Bottom Island (UI 2.0)
+   ========================================================================== */
+
+html[data-ui="v2"] .topbar {
+  background: transparent;
+  border-bottom: 1px solid var(--ui2-hairline);
+  padding-top: 2px;
+  padding-bottom: 6px;
+  margin-bottom: 4px;
+}
+
+@media (max-width: 680px) {
+  html[data-ui="v2"] .topbar {
+    padding-bottom: 6px;
+    margin-bottom: 4px;
+  }
+
+  html[data-ui="v2"] .panel {
+    padding-top: 2px !important;
+  }
+}
+
+html[data-ui="v2"] .brand-title {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+html[data-ui="v2"] .brand-subtitle {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+html[data-ui="v2"] .brand-mark {
+  background: linear-gradient(135deg, rgba(var(--grad-rgb), 0.2), rgba(var(--grad-2-rgb), 0.1));
+  border: 1px solid rgba(var(--grad-light-rgb), 0.28);
+  box-shadow: none !important;
+  transition: background 220ms ease, border-color 220ms ease;
+}
+
+html[data-ui="v2"] .brand-mark .brand-logo-img {
+  filter: var(--grad-logo-filter, none);
+  transition: filter 220ms ease;
+}
+
+/* Login page (#authGate) follows the active gradient theme */
+html[data-ui="v2"] .auth-gate {
+  background:
+    radial-gradient(640px 440px at 18% 0%, rgba(var(--grad-rgb), 0.12), transparent 62%),
+    radial-gradient(560px 420px at 88% 18%, rgba(var(--grad-2-rgb), 0.08), transparent 64%),
+    radial-gradient(600px 460px at 50% 96%, rgba(var(--grad-rgb), 0.08), transparent 66%),
+    var(--grad-base) !important;
+}
+
+html[data-ui="v2"] .auth-card {
+  background: var(--ui2-glass) !important;
+  border: 1px solid rgba(var(--grad-light-rgb), 0.24) !important;
+}
+
+html[data-ui="v2"] .auth-brand-mark {
+  background: linear-gradient(135deg, rgba(var(--grad-rgb), 0.24), rgba(var(--grad-2-rgb), 0.12)) !important;
+  border: 1px solid rgba(var(--grad-light-rgb), 0.34) !important;
+  box-shadow: none !important;
+}
+
+html[data-ui="v2"] .auth-brand-mark img {
+  filter: var(--grad-logo-filter, none);
+}
+
+html[data-ui="v2"] .auth-link-btn {
+  color: var(--grad-hex-text) !important;
+}
+
+html[data-ui="v2"] .auth-link-btn:hover {
+  color: #ffffff !important;
+}
+
+html[data-ui="v2"] .auth-submit-btn {
+  background: linear-gradient(135deg, var(--grad-hex), var(--grad-hex-2)) !important;
+  border-color: rgba(var(--grad-light-rgb), 0.42) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 14px rgba(var(--grad-rgb), 0.34) !important;
+}
+
+/* Welcome landing page (#welcomeLanding) always stays base purple */
+html[data-ui="v2"] #welcomeLanding {
+  --grad-base: #07050d;
+  --grad-rgb: 139, 92, 246;
+  --grad-2-rgb: 124, 58, 237;
+  --grad-light-rgb: 167, 139, 250;
+  --grad-hex: #8b5cf6;
+  --grad-hex-2: #7c3aed;
+  --grad-hex-soft: #a78bfa;
+  --grad-hex-text: #c4b5fd;
+  --grad-card-end: 17, 12, 28;
+  --grad-logo-filter: none;
+  --accent: #a78bfa;
+  --accent-rgb: 139, 92, 246;
+  --accent-soft: rgba(139, 92, 246, 0.2);
+  --accent-strong: #c4b5fd;
+  --ui2-glass: linear-gradient(180deg, rgba(139, 92, 246, 0.08), rgba(17, 12, 28, 0.9));
+  --ui2-hairline: rgba(167, 139, 250, 0.18);
+  background:
+    radial-gradient(640px 440px at 18% 0%, rgba(139, 92, 246, 0.12), transparent 62%),
+    radial-gradient(560px 420px at 88% 18%, rgba(124, 58, 237, 0.08), transparent 64%),
+    #07050d !important;
+}
+
+html[data-ui="v2"] #welcomeLanding .brand-logo-img {
+  filter: none !important;
+}
+
+/* iOS Safari Zoom Lock & Rendering Tightening */
+html[data-ui="v2"],
+html[data-ui="v2"] body {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  touch-action: pan-x pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 768px) {
+  html[data-ui="v2"] input,
+  html[data-ui="v2"] textarea,
+  html[data-ui="v2"] select {
+    font-size: 16px !important;
+  }
+
+  html[data-ui="v2"] .dialog-body,
+  html[data-ui="v2"] .ai-messages,
+  html[data-ui="v2"] .bottom-tab-bar.is-scrollable {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+}
+
+/* iOS Safari fixes for background-attachment: fixed jitter & safe-area dialogs */
+@supports (-webkit-touch-callout: none) {
+  html[data-ui="v2"] body {
+    background: var(--grad-base) !important;
+    background-attachment: scroll !important;
+  }
+
+  html[data-ui="v2"]:not([data-gradient="none"]) body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(640px 440px at 18% 0%, rgba(var(--grad-rgb), 0.1), transparent 62%),
+      radial-gradient(560px 420px at 88% 18%, rgba(var(--grad-2-rgb), 0.06), transparent 64%),
+      radial-gradient(600px 460px at 50% 96%, rgba(var(--grad-rgb), 0.07), transparent 66%),
+      var(--grad-base);
+  }
+
+  html[data-ui="v2"] .app-dialog {
+    max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 20px);
+  }
+}
+
+/* Gradient fill for all text hold buttons (replaces red danger fill) */
+html[data-ui="v2"] .hold-delete-btn.is-text-btn::before,
+html[data-ui="v2"] .hold-delete-btn.is-hold-add::before,
+html[data-ui="v2"] .ui2-hold-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--grad-hex), var(--grad-hex-2)) !important;
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 140ms ease;
+}
+
+html[data-ui="v2"] .hold-delete-btn.is-text-btn.is-holding,
+html[data-ui="v2"] .hold-delete-btn.is-hold-add.is-holding,
+html[data-ui="v2"] .ui2-hold-btn.is-holding {
+  background: rgba(var(--grad-rgb), 0.22) !important;
+  border-color: rgba(var(--grad-light-rgb), 0.65) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 12px rgba(var(--grad-rgb), 0.35);
+}
+
+html[data-ui="v2"] .ui2-hold-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+html[data-ui="v2"] .ui2-hold-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-ui="v2"] .ui2-hold-btn.is-holding::before {
+  transform: scaleX(1);
+  transition: transform var(--hold-ms, 450ms) linear;
+}
+
+/* Day workout dialog gradient background & exercise status colors */
+html[data-ui="v2"] #dayDialog {
+  background:
+    radial-gradient(560px 360px at 15% 0%, rgba(var(--grad-rgb), 0.16), transparent 62%),
+    radial-gradient(480px 320px at 90% 100%, rgba(var(--grad-2-rgb), 0.12), transparent 64%),
+    var(--grad-base) !important;
+  border-color: rgba(var(--grad-light-rgb), 0.24) !important;
+}
+
+html[data-ui="v2"] .log-exercise-card.is-completed,
+html[data-ui="v2"] .live-ex-card.is-completed {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ex-completed-color, #34d399) 18%, transparent),
+    color-mix(in srgb, var(--ex-completed-color, #34d399) 7%, rgba(10, 12, 14, 0.9))
+  ) !important;
+  border-color: color-mix(in srgb, var(--ex-completed-color, #34d399) 52%, transparent) !important;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--ex-completed-color, #34d399) 14%, transparent);
+}
+
+html[data-ui="v2"] .log-exercise-card.is-skipped,
+html[data-ui="v2"] .live-ex-card.is-skipped {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ex-skipped-color, #f87171) 18%, transparent),
+    color-mix(in srgb, var(--ex-skipped-color, #f87171) 7%, rgba(14, 10, 12, 0.9))
+  ) !important;
+  border-color: color-mix(in srgb, var(--ex-skipped-color, #f87171) 52%, transparent) !important;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--ex-skipped-color, #f87171) 14%, transparent);
+}
+
+/* Split Day Editor Dialog (#splitDayDialog) redesign */
+html[data-ui="v2"] #splitDayDialog {
+  width: min(760px, calc(100vw - 16px));
+  max-width: calc(100vw - 16px);
+  background:
+    radial-gradient(560px 360px at 15% 0%, rgba(var(--grad-rgb), 0.16), transparent 62%),
+    radial-gradient(480px 320px at 90% 100%, rgba(var(--grad-2-rgb), 0.12), transparent 64%),
+    var(--grad-base) !important;
+  border: 1px solid rgba(var(--grad-light-rgb), 0.24) !important;
+  overflow: hidden;
+}
+
+html[data-ui="v2"] #splitDayDialog .dialog-inner,
+html[data-ui="v2"] #splitDayDialog .dialog-body {
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+html[data-ui="v2"] #splitDayDialog .dialog-eyebrow {
+  color: var(--grad-hex-text) !important;
+}
+
+html[data-ui="v2"] #splitDayDialog .split-meta-edit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 14px;
+}
+
+html[data-ui="v2"] #splitDayDialog .split-meta-edit > .field {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+html[data-ui="v2"] #splitDayDialog .rest-toggle-inline {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding-bottom: 10px;
+}
+
+html[data-ui="v2"] #splitDayDialog .color-row-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+html[data-ui="v2"] #splitDayDialog .color-picker {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+html[data-ui="v2"] #splitDayDialog .muscle-groups-section,
+html[data-ui="v2"] #splitDayDialog .add-exercise-card {
+  background: var(--ui2-glass);
+  border: 1px solid rgba(var(--grad-light-rgb), 0.18);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+html[data-ui="v2"] #splitDayDialog .exercise-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 10px;
+}
+
+html[data-ui="v2"] #splitDayDialog .exercise-section-head .hint-inline {
+  white-space: normal;
+  line-height: 1.3;
+}
+
+html[data-ui="v2"] #splitDayDialog .muscle-chip {
+  background: rgba(var(--grad-rgb), 0.14);
+  border-color: rgba(var(--grad-light-rgb), 0.28);
+  color: #f8fafc;
+}
+
+html[data-ui="v2"] #splitDayDialog .muscle-group-heading {
+  background: var(--ui2-glass);
+  border: 1px solid rgba(var(--grad-light-rgb), 0.2);
+  border-radius: 14px;
+}
+
+html[data-ui="v2"] #splitDayDialog .muscle-group-title {
+  color: var(--grad-hex-text);
+}
+
+html[data-ui="v2"] #splitDayDialog .exercise-card {
+  background: var(--ui2-glass);
+  border: 1px solid rgba(var(--grad-light-rgb), 0.18);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+html[data-ui="v2"] #splitDayDialog .exercise-card-head {
+  gap: 6px;
+  min-width: 0;
+}
+
+html[data-ui="v2"] #splitDayDialog .exercise-card-head .input {
+  min-width: 0;
+  flex: 1;
+}
+
+html[data-ui="v2"] #splitDayDialog .add-set-btn {
+  width: 100%;
+  justify-content: center;
+  border: 1px dashed rgba(var(--grad-light-rgb), 0.32);
+  background: rgba(var(--grad-rgb), 0.06);
+  color: var(--grad-hex-text);
+  border-radius: 10px;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+
+html[data-ui="v2"] #splitDayDialog .add-set-btn:hover {
+  background: rgba(var(--grad-rgb), 0.14);
+  border-color: rgba(var(--grad-light-rgb), 0.52);
+  color: #ffffff;
+}
+
+html[data-ui="v2"] #splitDayDialog .dialog-footer {
+  border-top: 1px solid rgba(var(--grad-light-rgb), 0.16);
+}
+
+/* Soft unified gradient wash across all tab panels */
+html[data-ui="v2"]:not([data-gradient="none"]) .workspace > .panel {
+  border-radius: 22px;
+  background:
+    radial-gradient(520px 240px at 14% 0%, rgba(var(--grad-rgb), 0.08), transparent 72%),
+    linear-gradient(180deg, rgba(var(--grad-2-rgb), 0.045), transparent 280px);
+}
+
+html[data-ui="v2"]:not([data-gradient="none"]) .bottom-tab-bar {
+  background:
+    linear-gradient(135deg, rgba(var(--grad-rgb), 0.14), rgba(var(--grad-card-end), 0.9)) !important;
+}
+
+html[data-ui="v2"]:not([data-gradient="none"]) .topbar-settings-btn {
+  background: linear-gradient(135deg, rgba(var(--grad-rgb), 0.16), rgba(var(--grad-card-end), 0.86));
+  border-color: rgba(var(--grad-light-rgb), 0.26);
+}
+
+/* Saved exercise notes inside Exercises tab cards */
+html[data-ui="v2"] .repo-card-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(var(--grad-rgb), 0.08);
+  border: 1px solid rgba(var(--grad-light-rgb), 0.18);
+}
+
+html[data-ui="v2"] .repo-card-note-item {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 0.76rem;
+  line-height: 1.35;
+}
+
+html[data-ui="v2"] .repo-card-note-tag {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--grad-hex-text);
+  background: rgba(var(--grad-rgb), 0.2);
+  border: 1px solid rgba(var(--grad-light-rgb), 0.28);
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+html[data-ui="v2"] .repo-card-note-text {
+  color: var(--text);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+html[data-ui="v2"] .history-set-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(var(--grad-rgb), 0.08);
+  border: 1px solid rgba(var(--grad-light-rgb), 0.18);
+}
+
+html[data-ui="v2"] .history-set-note-line {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 0.78rem;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+html[data-ui="v2"] .topbar-settings-btn {
+  background: var(--ui2-glass);
+  border: 1px solid var(--ui2-hairline);
+  color: #ffffff;
+  border-radius: 999px;
+}
+
+html[data-ui="v2"] .topbar-settings-btn:hover {
+  background: rgba(180, 167, 255, 0.15);
+  border-color: rgba(180, 167, 255, 0.35);
+  color: #d6cfff;
+}
+
+html[data-ui="v2"] .bottom-tab-bar {
+  background: rgba(var(--grad-card-end), 0.84) !important;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+  border: 1px solid rgba(var(--grad-light-rgb), 0.22) !important;
+  box-shadow:
+    0 14px 36px rgba(4, 2, 10, 0.82),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+}
+
+/* ==========================================================================
+   2. Soft Borderless Glassmorphic Surfaces, Controls & Dialogs (UI 2.0)
+   ========================================================================== */
+
+html[data-ui="v2"] .panel {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 2px 0 12px !important;
+}
+
+html[data-ui="v2"] .card,
+html[data-ui="v2"] .ex-stat-card,
+html[data-ui="v2"] .cal-hero-card,
+html[data-ui="v2"] .weight-setup-card,
+html[data-ui="v2"] .e1rm-card,
+html[data-ui="v2"] .repo-focus-banner,
+html[data-ui="v2"] .repo-card,
+html[data-ui="v2"] .split-item,
+html[data-ui="v2"] .food-log-item,
+html[data-ui="v2"] .leb-food-card,
+html[data-ui="v2"] .food-quick-bar,
+html[data-ui="v2"] .ai-context-strip,
+html[data-ui="v2"] .ai-gate-card {
+  background: var(--ui2-glass);
+  border: 1px solid var(--ui2-hairline);
+  border-radius: 18px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+html[data-ui="v2"] .food-cat-pill,
+html[data-ui="v2"] .food-source-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--ui2-hairline);
+}
+
+html[data-ui="v2"] .food-cat-pill[aria-selected="true"] {
+  background: linear-gradient(135deg, var(--grad-hex), var(--grad-hex-2));
+  color: #ffffff;
+  border-color: rgba(var(--grad-light-rgb), 0.48);
+  box-shadow: 0 2px 10px rgba(var(--grad-rgb), 0.28);
+}
+
+html[data-ui="v2"] .food-source-btn[aria-selected="true"] {
+  background: rgba(var(--grad-rgb), 0.16);
+  color: var(--grad-hex-text);
+  border-color: rgba(var(--grad-light-rgb), 0.36);
+}
+
+html[data-ui="v2"] .food-quick-chip {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--ui2-hairline);
+}
+
+html[data-ui="v2"] .food-quick-chip:hover {
+  background: rgba(var(--grad-rgb), 0.16);
+  border-color: rgba(var(--grad-light-rgb), 0.4);
+  color: var(--grad-hex-text);
+}
+
+html[data-ui="v2"] .food-amount-field {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--ui2-hairline);
+}
+
+html[data-ui="v2"] .ai-action-card {
+  background: linear-gradient(180deg, rgba(var(--grad-rgb), 0.14), rgba(var(--grad-card-end), 0.92));
+  border: 1px solid rgba(var(--grad-light-rgb), 0.24);
+  border-radius: 16px;
+}
+
+/* Dynamic Gradient Scrollbars & AI Coach Chatboxes */
+html[data-ui="v2"] ::-webkit-scrollbar-thumb {
+  background: rgba(var(--grad-rgb), 0.4) !important;
+  border-radius: 999px;
+}
+
+html[data-ui="v2"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--grad-rgb), 0.62) !important;
+}
+
+html[data-ui="v2"] .bottom-tab-bar.is-scrollable {
+  scrollbar-color: rgba(var(--grad-rgb), 0.55) transparent !important;
+}
+
+html[data-ui="v2"] .bottom-tab-bar.is-scrollable::-webkit-scrollbar-thumb {
+  background: rgba(var(--grad-rgb), 0.55) !important;
+}
+
+html[data-ui="v2"] .bottom-tab-bar.is-scrollable::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--grad-light-rgb), 0.8) !important;
+}
+
+html[data-ui="v2"] .bottom-tab-bar.is-scrollable::-webkit-scrollbar-button {
+  color: rgba(var(--grad-light-rgb), 0.65) !important;
+}
+
+html[data-ui="v2"] .ai-avatar-badge {
+  background: linear-gradient(135deg, var(--grad-hex), var(--grad-hex-2));
+  border-color: rgba(var(--grad-light-rgb), 0.42);
+  box-shadow: 0 0 14px rgba(var(--grad-rgb), 0.36);
+}
+
+html[data-ui="v2"] .ai-optional-pill {
+  color: var(--grad-hex-text);
+  background: rgba(var(--grad-rgb), 0.14);
+  border-color: rgba(var(--grad-light-rgb), 0.3);
+}
+
+html[data-ui="v2"] .ai-context-dot {
+  background: var(--grad-hex-soft);
+  box-shadow: 0 0 8px rgba(var(--grad-rgb), 0.6);
+}
+
+html[data-ui="v2"] .ai-msg.is-user .ai-msg-bubble {
+  background: linear-gradient(135deg, rgba(var(--grad-rgb), 0.28), rgba(var(--grad-2-rgb), 0.2));
+  border: 1px solid rgba(var(--grad-light-rgb), 0.34);
+  color: #f8fafc;
+  box-shadow: 0 8px 22px rgba(var(--grad-rgb), 0.22) !important;
+}
+
+html[data-ui="v2"] .ai-msg.is-assistant .ai-msg-bubble {
+  background: linear-gradient(180deg, rgba(var(--grad-rgb), 0.08), rgba(var(--grad-card-end), 0.9));
+  border-color: rgba(var(--grad-light-rgb), 0.18);
+}
+
+html[data-ui="v2"] .ai-action-kicker {
+  color: var(--grad-hex-text);
+}
+
+html[data-ui="v2"] .ai-starter-chip {
+  background: rgba(var(--grad-rgb), 0.1);
+  border-color: rgba(var(--grad-light-rgb), 0.28);
+  color: var(--grad-hex-text);
+}
+
+html[data-ui="v2"] .ai-starter-chip:hover {
+  background: rgba(var(--grad-rgb), 0.2);
+  border-color: rgba(var(--grad-light-rgb), 0.5);
+}
+
+html[data-ui="v2"] .ai-composer {
+  background: rgba(var(--grad-card-end), 0.92);
+  border-color: rgba(var(--grad-light-rgb), 0.24);
+}
+
+html[data-ui="v2"] .ai-prompt-input:focus {
+  border-color: rgba(var(--grad-light-rgb), 0.5);
+  box-shadow: 0 0 0 3px rgba(var(--grad-rgb), 0.16);
+}
+
+html[data-ui="v2"] .ai-send-btn {
+  background: linear-gradient(135deg, var(--grad-hex), var(--grad-hex-2));
+  border-color: rgba(var(--grad-light-rgb), 0.42);
+  box-shadow: 0 0 14px rgba(var(--grad-rgb), 0.36);
+}
+
+html[data-ui="v2"] .ai-send-btn:hover:not(:disabled) {
+  box-shadow: 0 0 18px rgba(var(--grad-rgb), 0.5);
+}
+
+html[data-ui="v2"] .calendar-month,
+html[data-ui="v2"] .split-name-input {
+  font-size: 1.28rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+html[data-ui="v2"] .calendar-stats,
+html[data-ui="v2"] .panel-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+html[data-ui="v2"] .input,
+html[data-ui="v2"] select.input,
+html[data-ui="v2"] textarea.input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--ui2-hairline);
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 16px;
+}
+
+html[data-ui="v2"] .input:focus {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(180, 167, 255, 0.5);
+  box-shadow: 0 0 0 3px rgba(180, 167, 255, 0.14);
+}
+
+html[data-ui="v2"] .btn-primary {
+  background: linear-gradient(135deg, var(--grad-hex), var(--grad-hex-2));
+  color: #ffffff;
+  font-weight: 700;
+  border: 1px solid rgba(var(--grad-light-rgb), 0.42);
+  border-radius: 999px;
+  box-shadow: 0 0 18px rgba(var(--grad-rgb), 0.45);
+}
+
+html[data-ui="v2"] .btn-primary:hover {
+  background: linear-gradient(135deg, var(--grad-hex-soft), var(--grad-hex));
+  border-color: rgba(var(--grad-light-rgb), 0.65);
+  color: #ffffff;
+  box-shadow: 0 0 22px rgba(var(--grad-rgb), 0.6);
+}
+
+html[data-ui="v2"] .btn-ghost,
+html[data-ui="v2"] .preset-trigger {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--ui2-hairline);
+  border-radius: 999px;
+  color: #d7dce8;
+}
+
+html[data-ui="v2"] .btn-ghost:hover,
+html[data-ui="v2"] .preset-trigger:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+html[data-ui="v2"] .icon-btn,
+html[data-ui="v2"] .mini-btn,
+html[data-ui="v2"] .chart-fullscreen-btn {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--ui2-hairline);
+  border-radius: 999px;
+  color: #cfd5e3;
+}
+
+html[data-ui="v2"] .icon-btn:hover,
+html[data-ui="v2"] .mini-btn:hover,
+html[data-ui="v2"] .chart-fullscreen-btn:hover {
+  background: rgba(180, 167, 255, 0.14);
+  border-color: rgba(180, 167, 255, 0.34);
+  color: #ffffff;
+}
+
+html[data-ui="v2"] .segmented {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--ui2-hairline);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+html[data-ui="v2"] .segmented-pill-indicator {
+  background: rgba(var(--grad-rgb), 0.24);
+  border: 1px solid rgba(var(--grad-light-rgb), 0.4);
+  border-radius: 999px;
+}
+
+html[data-ui="v2"] .segmented-btn[aria-checked="true"],
+html[data-ui="v2"] .segmented-btn[aria-selected="true"] {
+  color: #f8fafc;
+  font-weight: 700;
+}
+
+html[data-ui="v2"] .segmented:not(:has(.segmented-pill-indicator)) .segmented-btn[aria-checked="true"],
+html[data-ui="v2"] .segmented:not(:has(.segmented-pill-indicator)) .segmented-btn[aria-selected="true"] {
+  background: rgba(var(--grad-rgb), 0.22);
+  color: #f8fafc;
+  border-radius: 999px;
+}
+
+html[data-ui="v2"] .app-dialog {
+  background: #0c0e14;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.92);
+}
+
+html[data-ui="v2"] .app-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(10px);
+}
+
+html[data-ui="v2"] .calendar-streak-badge {
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.26);
+  color: #fde68a;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 0.74rem;
+}
+
+/* ==========================================================================
+   3. EXERCISES TAB (UI 2.0) — Compact Header, Scannable Cards & Muscle Map
+   ========================================================================== */
+
+html[data-ui="v2"] #exercisesPanel .exercises-header {
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+html[data-ui="v2"] #exercisesPanel .repo-muscle-pills {
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+html[data-ui="v2"] #exercisesPanel .repo-pill {
+  background: var(--ui2-glass);
+  border: 1px solid var(--ui2-hairline);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.76rem;
+  color: #c2c8d6;
+}
+
+html[data-ui="v2"] #exercisesPanel .repo-pill.is-active,
+html[data-ui="v2"] #exercisesPanel .repo-pill[aria-selected="true"] {
+  background: rgba(180, 167, 255, 0.2);
+  border-color: rgba(180, 167, 255, 0.42);
+  color: #ffffff;
+}
+
+html[data-ui="v2"] #exercisesPanel .repo-focus-banner {
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  gap: 10px;
+}
+
+html[data-ui="v2"] #exercisesPanel .repo-focus-svg-wrap {
+  max-height: 164px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+html[data-ui="v2"] #exercisesPanel .repo-focus-svg-wrap svg {
+  max-height: 158px;
+  width: auto;
+  margin: 0 auto;
+}
+
+html[data-ui="v2"] #exercisesPanel .repo-add-custom {
+  background: var(--ui2-glass);
+  border: 1px solid var(--ui2-hairline);
+  border-radius: 16px;
+  padding: 10px;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+html[data-ui="v2"] #exercisesPanel .repo-grid {
+  gap: 10px;
+  overflow: visible !important;
+  max-height: none !important;
+  padding-bottom: 12px;
+}
+
+html[data-ui="v2"] #exercisesPanel .repo-card {
+  padding: 12px 13px;
+  gap: 8px;
+}
+
+html[data-ui="v2"] #exercisesPanel .repo-card-name {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+html[data-ui="v2"] #exercisesPanel .repo-card-badges {
+  gap: 4px;
+}
+
+html[data-ui="v2"] #exercisesPanel .repo-card-group {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(180, 167, 255, 0.14);
+  color: #d6cfff;
+  border: 1px solid rgba(180, 167, 255, 0.24);
+}
+
+html[data-ui="v2"] #exercisesPanel .repo-card-group.is-secondary {
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text-muted);
+  border-color: var(--ui2-hairline);
+}
+
+html[data-ui="v2"] #exercisesPanel .repo-card-media {
+  height: 108px;
+  max-height: 108px;
+  padding: 4px 6px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+html[data-ui="v2"] #exercisesPanel .repo-card-media svg {
+  max-height: 100px;
+  width: auto;
+}
+
+/* Purple luminous muscle highlights in UI 2.0 anatomy map */
+html[data-ui="v2"] .anatomy-muscle.is-hit {
+  fill: var(--grad-hex-soft) !important;
+  stroke: var(--grad-hex-text) !important;
+  filter: drop-shadow(0 0 5px rgba(var(--grad-rgb), 0.55)) !important;
+}
+
+html[data-ui="v2"] .anatomy-muscle.is-secondary {
+  fill: rgba(var(--grad-rgb), 0.42) !important;
+  stroke: rgba(var(--grad-light-rgb), 0.62) !important;
+}
+
+html[data-ui="v2"] .anatomy-muscle.is-clickable:hover,
+html[data-ui="v2"] .anatomy-muscle.is-pair-hover,
+html[data-ui="v2"] .anatomy-muscle.is-clickable:focus-visible {
+  fill: rgba(var(--grad-light-rgb), 0.78) !important;
+  stroke: var(--grad-hex-text) !important;
+  filter: drop-shadow(0 0 6px rgba(var(--grad-rgb), 0.6)) !important;
+}
+
+html[data-ui="v2"] #exercisesPanel .repo-card-cue {
+  font-size: 0.77rem;
+  line-height: 1.38;
+  color: var(--text-muted);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+html[data-ui="v2"] #exercisesPanel .repo-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+html[data-ui="v2"] #exercisesPanel .repo-card-actions .btn-xs {
+  padding: 6px 11px;
+  font-size: 0.74rem;
+  min-height: 32px;
+}
+
+html[data-ui="v2"] #exercisesPanel .yt-form-link {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--ui2-hairline);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 0.74rem;
+  min-height: 32px;
+}
+
+/* ==========================================================================
+   4. CALENDAR TAB (UI 2.0) — Compact Header, 1-Row Scroll Legend & Tight Week
+   ========================================================================== */
+
+html[data-ui="v2"] #calendarPanel .calendar-header {
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+html[data-ui="v2"] #calendarPanel .calendar-nav {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+html[data-ui="v2"] #calendarPanel #startTodayBtn {
+  padding: 7px 14px;
+  font-size: 0.78rem;
+  min-height: 36px;
+}
+
+html[data-ui="v2"] #calendarPanel .nav-arrows .icon-btn {
+  width: 34px;
+  height: 34px;
+}
+
+/* Single horizontally scrollable legend strip — never wraps into 2 tall rows */
+html[data-ui="v2"] #calendarPanel .calendar-legend {
+  display: flex;
+  flex-wrap: nowrap !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  gap: 6px;
+  padding: 2px 0 6px;
+  margin-bottom: 8px;
+}
+
+html[data-ui="v2"] #calendarPanel .calendar-legend::-webkit-scrollbar {
+  display: none;
+}
+
+html[data-ui="v2"] #calendarPanel .legend-chip {
+  flex: 0 0 auto;
+  background: var(--ui2-glass);
+  border: 1px solid var(--ui2-hairline);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  color: #cfd5e3;
+  white-space: nowrap;
+}
+
+html[data-ui="v2"] #calendarPanel .calendar-weekdays {
+  margin-bottom: 6px;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+html[data-ui="v2"] #calendarPanel .calendar-grid {
+  gap: 6px;
+}
+
+/* ==========================================================================
+   5. GYM SPLIT TAB (UI 2.0) — Clean Header, Compact Action Row & Sleek Cards
+   ========================================================================== */
+
+html[data-ui="v2"] #builderPanel .panel-header {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+html[data-ui="v2"] #builderPanel .split-name-input {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 2px 4px;
+  margin-left: -4px;
+  border-radius: 10px;
+}
+
+html[data-ui="v2"] #builderPanel .split-name-input:focus {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(180, 167, 255, 0.45);
+}
+
+html[data-ui="v2"] #builderPanel .split-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  overflow: visible;
+  padding-bottom: 2px;
+}
+
+html[data-ui="v2"] #builderPanel .split-header-actions::-webkit-scrollbar {
+  display: none;
+}
+
+html[data-ui="v2"] #builderPanel .split-header-actions .btn,
+html[data-ui="v2"] #builderPanel .split-header-actions .preset-trigger {
+  flex: 0 0 auto;
+  padding: 6px 11px;
+  font-size: 0.74rem;
+  min-height: 34px;
+  white-space: nowrap;
+}
+
+html[data-ui="v2"] #builderPanel .settings-row {
+  background: var(--ui2-glass);
+  border: 1px solid var(--ui2-hairline);
+  border-radius: 16px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+
+html[data-ui="v2"] #builderPanel .split-list {
+  gap: 8px;
+  overflow: visible !important;
+  max-height: none !important;
+}
+
+html[data-ui="v2"] #builderPanel .split-item {
+  border-radius: 16px;
+  padding: 0;
+  background: var(--ui2-glass);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+html[data-ui="v2"] #builderPanel .split-item:hover {
+  background: var(--ui2-glass-hi);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+html[data-ui="v2"] #builderPanel .split-item-row {
+  padding: 10px 10px 10px 12px;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Hide redundant vertical bar dot in UI 2.0 when D1 pill is used */
+html[data-ui="v2"] #builderPanel .split-color-dot {
+  display: none;
+}
+
+html[data-ui="v2"] #builderPanel .split-day-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--grad-hex), var(--grad-hex-2));
+  min-width: 34px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 10px rgba(var(--grad-rgb), 0.35);
+}
+
+html[data-ui="v2"] #builderPanel .split-item-trigger {
+  padding: 0;
+  gap: 8px;
+  align-items: center;
+}
+
+html[data-ui="v2"] #builderPanel .split-item-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+html[data-ui="v2"] #builderPanel .split-item-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+html[data-ui="v2"] #builderPanel .split-item-excount {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(var(--grad-rgb), 0.14);
+  color: var(--grad-hex-text);
+  border: 1px solid rgba(var(--grad-light-rgb), 0.26);
+  flex-shrink: 0;
+}
+
+html[data-ui="v2"] #builderPanel .split-item-actions {
+  gap: 2px;
+  min-width: 82px;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+html[data-ui="v2"] #builderPanel .split-item-actions:has(.hold-delete-btn.is-holding) {
+  gap: 0;
+}
+
+html[data-ui="v2"] #builderPanel .split-item-actions .mini-btn {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-muted);
+  width: 26px;
+  height: 26px;
+}
+
+html[data-ui="v2"] #builderPanel .split-item-actions .mini-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+}
+
+html[data-ui="v2"] #builderPanel .split-list-wrap {
+  padding-bottom: 4px;
+}
+
+html[data-ui="v2"] #builderPanel .split-preview-chip.is-combined {
+  background: rgba(var(--grad-rgb), 0.16);
+  color: var(--grad-hex-text);
+  border: 1px solid rgba(var(--grad-light-rgb), 0.28);
+}
+
+html[data-ui="v2"] #builderPanel .split-preview-edit-btn {
+  background: rgba(var(--grad-rgb), 0.1);
+  border-color: rgba(var(--grad-light-rgb), 0.22);
+  color: var(--grad-hex-soft);
+}
+
+html[data-ui="v2"] #builderPanel .split-preview-edit-btn:hover,
+html[data-ui="v2"] #builderPanel .split-preview-edit-btn[aria-expanded="true"] {
+  background: rgba(var(--grad-rgb), 0.22);
+  border-color: rgba(var(--grad-light-rgb), 0.45);
+  color: #ffffff;
+}
+
+html[data-ui="v2"] #builderPanel .add-day-form {
+  background: var(--ui2-glass);
+  border: 1px solid var(--ui2-hairline);
+  border-radius: 18px;
+  padding: 12px;
+  margin-top: 12px;
+}
+
+/* ==========================================================================
+   6. WEIGHT TRACKER TAB (UI 2.0) — Unified Hero Progress + 4-Col Stat Strip
+   ========================================================================== */
+
+html[data-ui="v2"] #weightPanel .exercises-header {
+  margin-bottom: 12px;
+}
+
+/* Visually merge Goal Progress card + 4-column stat strip into ONE cohesive hero card */
+html[data-ui="v2"] #weightPanel .weight-progress-card {
+  margin-bottom: 0 !important;
+  border-radius: 20px 20px 0 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  background: var(--ui2-glass);
+  padding: 14px 16px 12px;
+}
+
+html[data-ui="v2"] #weightPanel .weight-progress-track {
+  background: rgba(255, 255, 255, 0.07);
+  height: 7px;
+  border-radius: 999px;
+}
+
+html[data-ui="v2"] #weightPanel .weight-progress-fill {
+  background: linear-gradient(90deg, #b4a7ff, #67e8f9);
+  border-radius: 999px;
+}
+
+html[data-ui="v2"] #weightPanel .weight-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  background: var(--ui2-glass);
+  border: 1px solid var(--ui2-hairline);
+  border-top: none;
+  border-radius: 0 0 20px 20px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+html[data-ui="v2"] #weightPanel .weight-stats-grid .ex-stat-card {
+  background: transparent !important;
+  border: none !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-radius: 0 !important;
+  padding: 10px 4px;
+  text-align: center;
+}
+
+html[data-ui="v2"] #weightPanel .weight-stats-grid .ex-stat-card:last-child {
+  border-right: none !important;
+}
+
+html[data-ui="v2"] #weightPanel .weight-stats-grid .ex-stat-val {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+html[data-ui="v2"] #weightPanel .weight-stats-grid .ex-stat-lbl {
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+html[data-ui="v2"] #weightPanel #weightChartCard,
+html[data-ui="v2"] .e1rm-card {
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--ui2-glass);
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  overflow: visible !important;
+}
+
+html[data-ui="v2"] #exerciseInfoDialog .e1rm-chart-wrap {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+html[data-ui="v2"] #exerciseInfoDialog #e1rmChartCard .chart-zoom-controls .mini-btn,
+html[data-ui="v2"] #exerciseInfoDialog #e1rmChartCard .e1rm-share-btn {
+  background: transparent;
+  border-color: transparent;
+}
+
+html[data-ui="v2"] #exerciseInfoDialog #e1rmChartCard .e1rm-share-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+html[data-ui="v2"][data-theme="light"] #exerciseInfoDialog #e1rmChartCard .chart-zoom-controls .mini-btn,
+html[data-ui="v2"][data-theme="light"] #exerciseInfoDialog #e1rmChartCard .e1rm-share-btn {
+  background: transparent;
+  border-color: transparent;
+  color: #475569;
+}
+
+html[data-ui="v2"][data-theme="light"] #exerciseInfoDialog #e1rmChartCard .e1rm-share-btn:hover {
+  background: rgba(15, 23, 42, 0.06);
+  color: #0f172a;
+}
+
+html[data-ui="v2"] .e1rm-chart-wrap {
+  background:
+    radial-gradient(ellipse 85% 60% at 50% 0%, rgba(var(--grad-rgb), 0.16), transparent 72%),
+    linear-gradient(180deg, rgba(var(--grad-2-rgb), 0.1), rgba(var(--grad-card-end), 0.72)) !important;
+  border: 1px solid rgba(var(--grad-light-rgb), 0.2) !important;
+  border-radius: 14px;
+}
+
+html[data-ui="v2"] .chart-grid-line {
+  stroke: rgba(var(--grad-light-rgb), 0.14) !important;
+}
+
+html[data-ui="v2"] #setsPanel .sets-radar-card {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 10%, rgba(var(--grad-rgb), 0.12), transparent 70%),
+    var(--ui2-glass);
+  border: 1px solid rgba(var(--grad-light-rgb), 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+html[data-ui="v2"] .sets-radar-grid-ring {
+  stroke: rgba(167, 139, 250, 0.18);
+}
+
+html[data-ui="v2"] .sets-radar-axis {
+  stroke: rgba(167, 139, 250, 0.16);
+}
+
+html[data-ui="v2"] .sets-radar-label {
+  fill: #c4b5fd;
+}
+
+html[data-ui="v2"] .sets-radar-poly {
+  fill: color-mix(in srgb, var(--radar-area, var(--grad-hex)) 28%, transparent) !important;
+  stroke: var(--radar-line, var(--grad-hex-soft)) !important;
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--radar-line, var(--grad-hex)) 55%, transparent));
+}
+
+html[data-ui="v2"] .sets-radar-center-dot {
+  fill: var(--radar-line, var(--grad-hex-soft)) !important;
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--radar-line, var(--grad-hex)) 75%, transparent));
+}
+
+html[data-ui="v2"] .sets-legend-pill {
+  background: rgba(139, 92, 246, 0.08);
+  border: 1px solid rgba(167, 139, 250, 0.18);
+}
+
+html[data-ui="v2"] .chart-empty-pill {
+  background: rgba(17, 12, 28, 0.9);
+  border-color: rgba(167, 139, 250, 0.26);
+  color: #ddd6fe;
+}
+
+html[data-ui="v2"] #weightPanel .weight-log-form {
+  background: var(--ui2-glass);
+  border: 1px solid var(--ui2-hairline);
+  border-radius: 18px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+html[data-ui="v2"] #weightPanel #weightHistoryList {
+  padding-bottom: 16px;
+}
+
+/* ==========================================================================
+   CALORIES TAB — UI 2.0 Circular Ring Hero (matches user reference)
+   ========================================================================== */
+
+html[data-ui="v2"] #caloriesPanel {
+  background: transparent;
+  border: none;
+  padding-top: 6px !important;
+}
+
+/* Hide classic BMR header/grid by default in UI 2.0 unless user taps the pencil icon */
+html[data-ui="v2"] #caloriesPanel:not(.ui2-bmr-open) > .exercises-header,
+html[data-ui="v2"] #caloriesPanel:not(.ui2-bmr-open) > .calories-layout {
+  display: none !important;
+}
+
+/* When user taps the pencil icon, show the BMR setup card cleanly below the rings */
+html[data-ui="v2"] #caloriesPanel.ui2-bmr-open {
+  display: flex;
+  flex-direction: column;
+}
+
+html[data-ui="v2"] #caloriesPanel.ui2-bmr-open .ui2-cal-hero {
+  order: 1;
+}
+
+html[data-ui="v2"] #caloriesPanel.ui2-bmr-open > .exercises-header {
+  order: 2;
+  margin-top: 12px;
+}
+
+html[data-ui="v2"] #caloriesPanel.ui2-bmr-open > .calories-layout {
+  order: 3;
+  margin-bottom: 18px;
+}
+
+html[data-ui="v2"] #caloriesPanel.ui2-bmr-open > #foodTrackerSection {
+  order: 4;
+}
+
+html[data-ui="v2"] .ui2-bmr-done-row {
+  grid-column: 1 / -1;
+  display: flex !important;
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+
+html[data-ui="v2"] .ui2-bmr-done-btn {
+  min-width: 132px;
+  min-height: 42px;
+  padding: 9px 24px;
+  font-size: 0.88rem;
+  justify-content: center;
+}
+
+@media (max-width: 680px) {
+  html[data-ui="v2"] .ui2-bmr-done-btn {
+    width: 100%;
+  }
+}
+
+/* Hide the classic v1 arc gauges in UI 2.0 (replaced by the 360-deg rings) */
+html[data-ui="v2"] #foodTrackerSection .intake-summary-grid {
+  display: none !important;
+}
+
+html[data-ui="v2"] #foodTrackerSection {
+  background: transparent;
+  border: none;
+  padding: 6px 0 0;
+  box-shadow: none;
+}
+
+/* ---- UI 2.0 Calories Ring Hero Layout ---- */
+.ui2-cal-hero {
+  position: relative;
+  padding: 6px 4px 18px;
+  text-align: center;
+}
+
+.ui2-cal-topbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  min-height: 36px;
+}
+
+.ui2-cal-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.ui2-edit-bmr-btn {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: #eef0f6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.ui2-edit-bmr-btn:hover {
+  background: rgba(180, 167, 255, 0.16);
+  border-color: rgba(180, 167, 255, 0.42);
+  color: #ffffff;
+}
+
+.ui2-edit-bmr-btn[aria-expanded="true"] {
+  background: rgba(180, 167, 255, 0.22);
+  border-color: rgba(180, 167, 255, 0.55);
+  color: #d7d0ff;
+}
+
+.ui2-edit-bmr-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ---- Hero Calories 360° Ring ---- */
+.ui2-hero-ring-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.ui2-hero-ring-wrap {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  --ui2-cal-live: #4ade80;
+  --ui2-cal-glow: rgba(74, 222, 128, 0.34);
+  --ui2-cal-track-live: rgba(74, 222, 128, 0.16);
+}
+
+.ui2-hero-ring-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 58%, var(--ui2-cal-glow) 68%, transparent 75%);
+  opacity: 0.6;
+  pointer-events: none;
+  filter: blur(5px);
+  transition: background 0.45s ease, opacity 0.35s ease;
+}
+
+.ui2-ring-svg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+.ui2-ring-track {
+  fill: none;
+  stroke: var(--ui2-cal-track-live, var(--ui2-cal-track));
+  stroke-width: 10;
+  transition: stroke 0.45s ease;
+}
+
+.ui2-ring-progress {
+  fill: none;
+  stroke: var(--ui2-cal-live, var(--ui2-cal));
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.45s ease, filter 0.45s ease;
+  filter: drop-shadow(0 0 4px var(--ui2-cal-glow)) drop-shadow(0 0 8px var(--ui2-cal-glow));
+}
+
+.ui2-hero-ring-wrap.is-near .ui2-ring-progress,
+.ui2-hero-ring-wrap.is-over .ui2-ring-progress {
+  stroke: var(--ui2-cal-live);
+  filter: drop-shadow(0 0 5px var(--ui2-cal-glow)) drop-shadow(0 0 9px var(--ui2-cal-glow));
+}
+
+.ui2-hero-ring-center {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  pointer-events: none;
+  text-shadow: none;
+}
+
+.ui2-flame-icon {
+  width: 26px;
+  height: 26px;
+  color: var(--ui2-cal-live, #ffffff);
+  margin-bottom: 4px;
+  filter: none;
+  transition: color 0.45s ease;
+}
+
+.ui2-hero-remaining {
+  font-size: 2.35rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--ui2-cal-live, #4ade80);
+  font-variant-numeric: tabular-nums;
+  text-shadow: none;
+  filter: none;
+  transition: color 0.45s ease;
+}
+
+.ui2-hero-unit {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #e2e5ee;
+  margin-top: 3px;
+}
+
+.ui2-hero-ratio {
+  font-size: 0.78rem;
+  color: #8f95a6;
+  margin-top: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ui2-hero-caption {
+  margin-top: 14px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+/* ---- 3-Column Macro Rings Row ---- */
+.ui2-macro-rings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.ui2-macro-ring-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ui2-macro-ring-wrap {
+  position: relative;
+  width: 98px;
+  height: 98px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ui2-macro-ring-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  opacity: 0.55;
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+.ui2-macro-ring-item[data-macro="protein"] .ui2-macro-ring-wrap::before {
+  background: radial-gradient(circle, transparent 58%, rgba(192, 132, 252, 0.4) 68%, transparent 76%);
+}
+
+.ui2-macro-ring-item[data-macro="carbs"] .ui2-macro-ring-wrap::before {
+  background: radial-gradient(circle, transparent 58%, rgba(103, 232, 249, 0.38) 68%, transparent 76%);
+}
+
+.ui2-macro-ring-item[data-macro="fat"] .ui2-macro-ring-wrap::before {
+  background: radial-gradient(circle, transparent 58%, rgba(251, 191, 36, 0.38) 68%, transparent 76%);
+}
+
+.ui2-macro-ring-wrap .ui2-ring-track {
+  stroke-width: 8;
+}
+
+.ui2-macro-ring-wrap .ui2-ring-progress {
+  stroke-width: 8;
+}
+
+.ui2-macro-ring-item[data-macro="protein"] .ui2-ring-track {
+  stroke: var(--ui2-pro-track);
+}
+.ui2-macro-ring-item[data-macro="protein"] .ui2-ring-progress {
+  stroke: #b57bff;
+  filter: drop-shadow(0 0 3px rgba(192, 132, 252, 0.5)) drop-shadow(0 0 7px rgba(192, 132, 252, 0.3));
+}
+.ui2-macro-ring-item[data-macro="protein"] .ui2-macro-icon,
+.ui2-macro-ring-item[data-macro="protein"] .ui2-macro-val {
+  color: #d88bff;
+}
+
+.ui2-macro-ring-item[data-macro="carbs"] .ui2-ring-track {
+  stroke: var(--ui2-carb-track);
+}
+.ui2-macro-ring-item[data-macro="carbs"] .ui2-ring-progress {
+  stroke: #56e0f5;
+  filter: drop-shadow(0 0 3px rgba(103, 232, 249, 0.48)) drop-shadow(0 0 7px rgba(103, 232, 249, 0.28));
+}
+.ui2-macro-ring-item[data-macro="carbs"] .ui2-macro-icon,
+.ui2-macro-ring-item[data-macro="carbs"] .ui2-macro-val {
+  color: #67e8f9;
+}
+
+.ui2-macro-ring-item[data-macro="fat"] .ui2-ring-track {
+  stroke: var(--ui2-fat-track);
+}
+.ui2-macro-ring-item[data-macro="fat"] .ui2-ring-progress {
+  stroke: #f5b938;
+  filter: drop-shadow(0 0 3px rgba(251, 191, 36, 0.48)) drop-shadow(0 0 7px rgba(251, 191, 36, 0.28));
+}
+.ui2-macro-ring-item[data-macro="fat"] .ui2-macro-icon,
+.ui2-macro-ring-item[data-macro="fat"] .ui2-macro-val {
+  color: #fbbf24;
+}
+
+.ui2-macro-ring-wrap.is-over::before {
+  background: radial-gradient(circle, transparent 58%, rgba(244, 63, 94, 0.45) 68%, transparent 76%) !important;
+  opacity: 0.65 !important;
+}
+
+.ui2-macro-ring-wrap.is-over .ui2-ring-track {
+  stroke: rgba(244, 63, 94, 0.22) !important;
+}
+
+.ui2-macro-ring-wrap.is-over .ui2-ring-progress {
+  stroke: #f43f5e !important;
+  filter: drop-shadow(0 0 4px rgba(244, 63, 94, 0.62)) drop-shadow(0 0 8px rgba(244, 63, 94, 0.34)) !important;
+}
+
+.ui2-macro-ring-wrap.is-over .ui2-macro-icon,
+.ui2-macro-ring-wrap.is-over .ui2-macro-val {
+  color: #fb7185 !important;
+}
+
+.ui2-macro-ring-center {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  pointer-events: none;
+  text-shadow: none;
+  filter: none;
+}
+
+.ui2-macro-icon {
+  width: 21px;
+  height: 21px;
+}
+
+.ui2-macro-val {
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.ui2-macro-label {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.ui2-macro-ratio {
+  margin-top: 2px;
+  font-size: 0.76rem;
+  color: #8f95a6;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mobile sizing polish (390px iPhone Safari) */
+@media (max-width: 480px) {
+  .ui2-hero-ring-wrap {
+    width: 196px;
+    height: 196px;
+  }
+
+  .ui2-hero-remaining {
+    font-size: 2.15rem;
+  }
+
+  .ui2-macro-ring-wrap {
+    width: 90px;
+    height: 90px;
+  }
+
+  .ui2-macro-val {
+    font-size: 1rem;
+  }
+
+  .ui2-macro-label {
+    font-size: 0.82rem;
+  }
+
+  html[data-ui="v2"] #weightPanel .weight-stats-grid .ex-stat-val {
+    font-size: 0.84rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui2-ring-progress {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   BRIGHT MODE (Light Theme) for UI 2.0 — Clean Frosted Alabaster + Crisp Ink
+   ========================================================================== */
+
+html[data-ui="v2"][data-theme="light"] {
+  --bg: #f6f7fb !important;
+  --bg-elevated: #ffffff !important;
+  --bg-surface: #ffffff !important;
+  --bg-card: #ffffff !important;
+  --bg-hover: #eef1f7 !important;
+  --surface: #ffffff;
+  --surface-2: #f1f4f9;
+  --surface-3: #e6ebf4;
+  --card: #ffffff;
+  --border: rgba(15, 23, 42, 0.09) !important;
+  --border-strong: rgba(15, 23, 42, 0.16) !important;
+  --text: #0f172a !important;
+  --text-strong: #020617 !important;
+  --text-muted: #475569 !important;
+  --text-dim: #64748b !important;
+  --text-soft: #64748b !important;
+  --accent: #6d56e8 !important;
+  --accent-rgb: 109, 86, 232;
+  --accent-soft: rgba(109, 86, 232, 0.12) !important;
+  --accent-strong: #5b44d6;
+  --accent-text: #ffffff !important;
+  --ui2-glass: #ffffff;
+  --ui2-glass-hi: #f8fafc;
+  --ui2-hairline: rgba(15, 23, 42, 0.08);
+  --ui2-cal: #6d56e8;
+  --ui2-cal-track: rgba(109, 86, 232, 0.14);
+  --ui2-pro: #7c3aed;
+  --ui2-pro-ring: #7c3aed;
+  --ui2-pro-track: rgba(124, 58, 237, 0.15);
+  --ui2-carb: #0891b2;
+  --ui2-carb-ring: #0891b2;
+  --ui2-carb-track: rgba(8, 145, 178, 0.15);
+  --ui2-fat: #d97706;
+  --ui2-fat-ring: #d97706;
+  --ui2-fat-track: rgba(217, 119, 6, 0.16);
+}
+
+html[data-ui="v2"][data-theme="light"] body {
+  background:
+    radial-gradient(640px 420px at 50% 0%, rgba(109, 86, 232, 0.08), transparent 68%),
+    radial-gradient(480px 360px at 85% 92%, rgba(8, 145, 178, 0.06), transparent 65%),
+    #f6f7fb !important;
+  color: #0f172a;
+}
+
+html[data-ui="v2"][data-theme="light"] .brand-title,
+html[data-ui="v2"][data-theme="light"] .calendar-month,
+html[data-ui="v2"][data-theme="light"] .split-name-input,
+html[data-ui="v2"][data-theme="light"] .ui2-cal-title,
+html[data-ui="v2"][data-theme="light"] .ui2-hero-caption,
+html[data-ui="v2"][data-theme="light"] .ui2-macro-label,
+html[data-ui="v2"][data-theme="light"] #exercisesPanel .repo-card-name,
+html[data-ui="v2"][data-theme="light"] #builderPanel .split-item-name,
+html[data-ui="v2"][data-theme="light"] #weightPanel .weight-stats-grid .ex-stat-val {
+  color: #0f172a;
+}
+
+html[data-ui="v2"][data-theme="light"] .ui2-flame-icon {
+  color: var(--ui2-cal-live, #16a34a);
+  filter: none;
+}
+
+html[data-ui="v2"][data-theme="light"] .ui2-hero-unit {
+  color: #334155;
+}
+
+html[data-ui="v2"][data-theme="light"] .ui2-hero-ratio,
+html[data-ui="v2"][data-theme="light"] .ui2-macro-ratio {
+  color: #64748b;
+}
+
+html[data-ui="v2"][data-theme="light"] .ui2-macro-ring-item[data-macro="protein"] .ui2-macro-icon,
+html[data-ui="v2"][data-theme="light"] .ui2-macro-ring-item[data-macro="protein"] .ui2-macro-val {
+  color: #7c3aed;
+}
+
+html[data-ui="v2"][data-theme="light"] .ui2-macro-ring-item[data-macro="carbs"] .ui2-macro-icon,
+html[data-ui="v2"][data-theme="light"] .ui2-macro-ring-item[data-macro="carbs"] .ui2-macro-val {
+  color: #0891b2;
+}
+
+html[data-ui="v2"][data-theme="light"] .ui2-macro-ring-item[data-macro="fat"] .ui2-macro-icon,
+html[data-ui="v2"][data-theme="light"] .ui2-macro-ring-item[data-macro="fat"] .ui2-macro-val {
+  color: #d97706;
+}
+
+html[data-ui="v2"][data-theme="light"] .card,
+html[data-ui="v2"][data-theme="light"] .ex-stat-card,
+html[data-ui="v2"][data-theme="light"] .cal-hero-card,
+html[data-ui="v2"][data-theme="light"] .weight-setup-card,
+html[data-ui="v2"][data-theme="light"] .e1rm-card,
+html[data-ui="v2"][data-theme="light"] .repo-focus-banner,
+html[data-ui="v2"][data-theme="light"] .repo-card,
+html[data-ui="v2"][data-theme="light"] .split-item,
+html[data-ui="v2"][data-theme="light"] .food-log-item,
+html[data-ui="v2"][data-theme="light"] .leb-food-card,
+html[data-ui="v2"][data-theme="light"] .food-quick-bar,
+html[data-ui="v2"][data-theme="light"] #weightPanel .weight-progress-card,
+html[data-ui="v2"][data-theme="light"] #weightPanel .weight-stats-grid,
+html[data-ui="v2"][data-theme="light"] #weightPanel #weightChartCard {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.08);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.045);
+}
+
+html[data-ui="v2"][data-theme="light"] .food-cat-pill,
+html[data-ui="v2"][data-theme="light"] .food-source-btn,
+html[data-ui="v2"][data-theme="light"] .food-quick-chip,
+html[data-ui="v2"][data-theme="light"] .food-amount-field {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #334155;
+}
+
+html[data-ui="v2"][data-theme="light"] .food-cat-pill[aria-selected="true"] {
+  background: #6d56e8;
+  border-color: #6d56e8;
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(109, 86, 232, 0.24);
+}
+
+html[data-ui="v2"][data-theme="light"] .food-source-btn[aria-selected="true"] {
+  background: rgba(109, 86, 232, 0.12);
+  border-color: rgba(109, 86, 232, 0.35);
+  color: #5b44d6;
+}
+
+html[data-ui="v2"][data-theme="light"] .food-source-badge.is-usda {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.28);
+}
+
+html[data-ui="v2"][data-theme="light"] .e1rm-chart-wrap {
+  background: #f8fafc !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+html[data-ui="v2"][data-theme="light"] .input,
+html[data-ui="v2"][data-theme="light"] select.input,
+html[data-ui="v2"][data-theme="light"] textarea.input {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.14);
+  color: #0f172a;
+}
+
+html[data-ui="v2"][data-theme="light"] .btn-primary {
+  background: #6d56e8;
+  color: #ffffff;
+  border-color: #6d56e8;
+  box-shadow: 0 4px 14px rgba(109, 86, 232, 0.28);
+}
+
+html[data-ui="v2"][data-theme="light"] .btn-primary:hover {
+  background: #5b44d6;
+}
+
+html[data-ui="v2"][data-theme="light"] .btn-ghost,
+html[data-ui="v2"][data-theme="light"] .preset-trigger,
+html[data-ui="v2"][data-theme="light"] .icon-btn,
+html[data-ui="v2"][data-theme="light"] .mini-btn,
+html[data-ui="v2"][data-theme="light"] .topbar-settings-btn,
+html[data-ui="v2"][data-theme="light"] .ui2-edit-bmr-btn,
+html[data-ui="v2"][data-theme="light"] .chart-fullscreen-btn,
+html[data-ui="v2"][data-theme="light"] #exercisesPanel .repo-pill,
+html[data-ui="v2"][data-theme="light"] #exercisesPanel .yt-form-link,
+html[data-ui="v2"][data-theme="light"] #calendarPanel .legend-chip {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #1e293b;
+}
+
+html[data-ui="v2"][data-theme="light"] #exercisesPanel .repo-pill.is-active,
+html[data-ui="v2"][data-theme="light"] #exercisesPanel .repo-pill[aria-selected="true"] {
+  background: #6d56e8;
+  border-color: #6d56e8;
+  color: #ffffff;
+}
+
+html[data-ui="v2"][data-theme="light"] #exercisesPanel .repo-card-group,
+html[data-ui="v2"][data-theme="light"] #builderPanel .split-item-excount {
+  background: rgba(109, 86, 232, 0.1);
+  color: #5b44d6;
+  border-color: rgba(109, 86, 232, 0.22);
+}
+
+html[data-ui="v2"][data-theme="light"] .segmented {
+  background: #eef1f7;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-ui="v2"][data-theme="light"] .segmented-pill-indicator,
+html[data-ui="v2"][data-theme="light"] .segmented:not(:has(.segmented-pill-indicator)) .segmented-btn[aria-checked="true"],
+html[data-ui="v2"][data-theme="light"] .segmented:not(:has(.segmented-pill-indicator)) .segmented-btn[aria-selected="true"] {
+  background: #6d56e8;
+  color: #ffffff;
+}
+
+html[data-ui="v2"][data-theme="light"] .segmented-btn[aria-checked="true"],
+html[data-ui="v2"][data-theme="light"] .segmented-btn[aria-selected="true"] {
+  color: #ffffff;
+}
+
+html[data-ui="v2"][data-theme="light"] .bottom-tab-bar {
+  background: rgba(255, 255, 255, 0.84) !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12) !important;
+}
+
+html[data-ui="v2"][data-theme="light"] .app-dialog {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.2);
+}
+
+html[data-ui="v2"][data-theme="light"] .app-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.42);
+}
+
+html[data-ui="v2"][data-theme="light"] .calendar-streak-badge {
+  background: rgba(217, 119, 6, 0.1);
+  border-color: rgba(217, 119, 6, 0.28);
+  color: #b45309;
+}
+
+html[data-ui="v2"][data-theme="light"] .anatomy-muscle.is-hit {
+  fill: #7c3aed !important;
+  stroke: #5b21b6 !important;
+  filter: drop-shadow(0 0 4px rgba(124, 58, 237, 0.35)) !important;
+}
+
+html[data-ui="v2"][data-theme="light"] .anatomy-muscle.is-secondary {
+  fill: rgba(124, 58, 237, 0.35) !important;
+  stroke: rgba(124, 58, 237, 0.55) !important;
+}
+
+/* Shared responsive controls and muscle explorer */
+:root { scrollbar-color: var(--accent) transparent; scrollbar-width: thin; }
+body:has(dialog[open]) { overflow: hidden; }
+dialog[open] { overscroll-behavior: contain; }
+:where(button, a, input, textarea, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+:is(.repo-card-name, .repo-focus-title, .dialog-title, .repo-card-cue) {
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+html[data-ui] #exercisesPanel #repoFocusBanner {
+  padding: clamp(14px, 3vw, 28px);
+  gap: 18px;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 78% 46%, var(--accent-soft), transparent 65%), var(--bg-card);
+}
+#repoFocusBanner .repo-focus-copy { min-width: 0; }
+#repoFocusBanner .repo-focus-title {
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  letter-spacing: -.035em;
+  text-transform: none;
+}
+#repoFocusBanner .repo-focus-sub { max-width: 36ch; line-height: 1.55; }
+html[data-ui] #exercisesPanel #repoFocusSvgWrap {
+  flex-direction: column;
+  max-height: none;
+  width: min(100%, 348px);
+  gap: 12px;
+}
+html[data-ui] #exercisesPanel #repoFocusSvgWrap svg {
+  width: 100%;
+  max-height: 285px;
+}
+.map-shortcuts { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+#repoFocusSvgWrap button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+#repoFocusSvgWrap .anatomy-muscle:focus-visible { stroke: var(--accent); stroke-width: 2; }
+html[data-ui] #exercisesPanel .repo-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 268px), 1fr));
+  gap: 16px;
+}
+html[data-ui] #exercisesPanel .repo-card { padding: 16px; gap: 12px; min-width: 0; }
+html[data-ui] #exercisesPanel .repo-card-name { font-size: 1.02rem; }
+html[data-ui] #exercisesPanel .repo-card-cue { line-height: 1.55; }
+.ex3d-canvas { cursor: grab; }
+.ex3d-canvas:active { cursor: grabbing; }
+.ex3d-card:has([data-role="error"]:not([hidden])) :is([class^="ex3d-hud"], .ex3d-sex-toggle, .ex3d-muscles) { display: none; }
+@media (max-width: 680px) {
+  #repoFocusBanner { flex-direction: column; text-align: center; }
+  .app-dialog .dialog-header { gap: 10px; flex-wrap: wrap; }
+  .app-dialog .dialog-header > * { min-width: 0; }
+  .ex3d-stage { min-height: 260px; }
+}
+@media (pointer: coarse), (max-width: 680px) {
+  html body :is(input:not([type=checkbox],[type=radio],[type=range]), select, textarea) {
+    font-size: 16px !important;
+  }
+  html body :is(.btn, .icon-btn, .repo-pill, .ex3d-sex-btn, .ex3d-icon-pill, .ex3d-speed-pill, .sets-tf-btn) {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+  html body :is(.icon-btn, .ex3d-icon-pill) { min-width: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* Keep the primary action below the date controls on compact screens. */
+#bottomTabBar.is-scrollable .tab-item { flex: 1 0 48px; min-width: 0; padding-inline: 1px; }
+#bottomTabBar.is-scrollable { scroll-snap-type: none; }
+html[data-ui] .workspace > .panel { padding-top: 16px; }
+html[data-ui] #repoFocusSvgWrap .anatomy-muscle:not(.is-hit, .is-secondary, .is-pair-hover) {
+  fill: color-mix(in srgb, var(--accent) 21%, #414054);
+}
+@media(max-width: 680px) {
+  html[data-ui] #calendarPanel .calendar-nav {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    width: 100%;
+  }
+  #calViewToggle { width: fit-content; align-self: center; }
+  #calendarPanel #startTodayBtn { grid-column: 1 / -1; grid-row: 2; min-height: 46px; font-size: .94rem; }
+  #calendarPanel .calendar-title-row { gap: 8px; }
+  #calendarPanel #monthStats { margin-top: 6px; }
+  html[data-ui] #foodAddForm { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+  #foodAddForm :is(#foodNameInput, button[type=submit]) { grid-column: 1 / -1; width: 100%; }
+  #foodAddForm input { min-width: 0; width: 100%; min-height: 44px; padding-inline: 6px; }
+  #foodAddForm input::placeholder { font-size: .81rem; }
+  #bottomTabBar.is-scrollable .tab-item span { font-size: .6rem; }
+}
+@media(max-width: 365px) {
+  #bottomTabBar.is-scrollable .tab-item { flex-basis: 44px; }
+  #bottomTabBar.is-scrollable .tab-item span { font-size: .55rem; }
+}
+
+#foodAddForm { align-items: end; }
+#foodAddForm label { display: grid; gap: 5px; min-width: 0; font-size: .78rem; color: var(--text-muted); }
+#foodAddForm #foodKcalInput { color: var(--accent); opacity: 1; font-weight: 700; }
+#foodAddForm :is(input, button) { min-width: 0; }
+@media(min-width: 821px) {
+  #foodAddForm { grid-template-columns: minmax(120px, 2fr) repeat(5,minmax(80px,1fr)) auto; }
+}
+
+/* Workout controls stay reachable when the keyboard reduces the viewport. */
+html[data-theme="dark"] .live-overlay {
+  background: radial-gradient(ellipse at 0 15%, var(--accent-soft), transparent 50%), #0c0914;
+}
+html[data-theme="dark"] .live-ex-card { background: #151122; border-color: #342948; }
+html[data-theme="dark"] .live-set-row { background: #1b1629; border-color: #322846; }
+html[data-theme="dark"] .live-set-row.is-done { background: rgba(16, 185, 129, 0.10); border-color: rgba(52, 211, 153, 0.42); }
+.live-title, .live-ex-title { overflow-wrap: anywhere; }
+.live-overlay { height: 100dvh; overflow-y: auto; }
+.live-content { min-height: min(240px, 55dvh); overscroll-behavior-y: auto; }
+@media(max-width: 720px) {
+  .live-topbar-right { width: 100%; gap: 8px; }
+  .live-topbar-right #liveFinishBtn { flex: 1; }
+  .live-topbar { gap: 10px; }
+  .live-topbar-right .live-elapsed { padding: 6px 8px; }
+}

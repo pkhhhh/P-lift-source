@@ -1,0 +1,631 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — P-lift Fitness Web App (projectId: p-lift)
+// ===============================================================
+//
+// Collection: users
+// Document ID: {userId} (MUST equal request.auth.uid)
+// Optional private subdocument: users/{userId}/preferences/plates
+// Access: Strictly private to the authenticated owner. No public access,
+//         no cross-user reads/writes, and no collection listing (anti-enumeration).
+//
+// Security Notes:
+//   - Deep validation of nested elements inside list/map collections (e.g.,
+//     split items, entries, foodLogs, weightLogs) is enforced client-side by
+//     the P-lift sanitizer; Firestore rules enforce top-level schema, enum,
+//     numeric range, and collection size bounds.
+//   - Abuse, bot, and quota protection relies on Firebase App Check rather
+//     than updatedAt-based write cooldowns (which conflict with Firestore
+//     offline persistence and queued writes).
+//
+// Top-level fields (strict hasOnly + hasAll on create and update):
+//   - schemaVersion: int (required, must equal 1)
+//   - uid: string (required, immutable, must equal {userId} and request.auth.uid)
+//   - clientWriteId: string (required, 1..64 chars, used to ignore local onSnapshot echo)
+//   - updatedAt: timestamp (required, must equal request.time via serverTimestamp())
+//   - onboardingCompleted: bool (optional)
+//   - state: map (required, <= 40 keys, strict P-lift app state schema):
+//       - theme: string ('dark' | 'light')
+//       - activeTab: string ('calendar' | 'split' | 'exercises' | 'calories' | 'weight' | 'sets' | 'plates' | 'ai')
+//       - accentColor: string ('sky' | 'indigo' | 'emerald' | 'amber' | 'rose' | 'violet')
+//       - bgColor: string ('midnight' | 'oled' | 'slate' | 'carbon' | 'espresso' | 'forest')
+//       - autoSkipMissed: bool
+//       - calendarView: string ('week' | 'month')
+//       - unit: string ('kg' | 'lb')
+//       - weekStartsOn: int (0 | 1)
+//       - repeatMode: string ('continuous' | 'weekly')
+//       - splitName: string (1..36 chars)
+//       - restTimerEnabled: bool
+//       - restTimerSeconds: number (10..900)
+//       - startDate: string (YYYY-MM-DD)
+//       - split: list (<= 31 items)
+//       - customPresets: list (<= 100 items)
+//       - customExercises: list (<= 500 items)
+//       - archivedDays: map (<= 3000 keys)
+//       - entries: map (<= 3000 keys)
+//       - exerciseExpectations: map (<= 500 keys)
+//       - calorieProfile: map (strict 12-key profile schema):
+//           - unit: string ('metric' | 'imperial')
+//           - sex: string ('male' | 'female')
+//           - age: number (13..100)
+//           - weight: number (> 0 and <= 2000)
+//           - height: number (> 0 and <= 400)
+//           - activity: number (1..2.5)
+//           - goalDelta: number (-5000..5000)
+//           - proteinPct: number (10..80)
+//           - carbsPct: number (10..80; proteinPct + carbsPct <= 100)
+//           - locked: bool
+//           - customTarget: number (800..10000) | null (optional)
+//           - bmrConfigured: bool (optional)
+//       - foodLogs: map (<= 3000 keys)
+//       - foodLibraryOverrides: map (<= 1000 keys)
+//       - customFoods: list (<= 500 items)
+//       - weightLogs: list (<= 3000 items)
+//       - startingWeight: number (20..2000) | null (optional)
+//       - goalWeight: number (20..2000) | null (optional)
+//       - weightStartDate: string (YYYY-MM-DD) | null (optional)
+//       - onboardingCompleted: bool (optional)
+//       - tutorialDismissed: bool (optional)
+//
+// Collection: socialPosts
+// Document ID: {postId} (auto-generated or client-generated post ID)
+// Access: Restricted exclusively to Admin users (requires the `admin: true`
+//         Firebase Auth custom claim with a verified email).
+//         Read, create, update, and delete all require isAdmin(). Create enforces
+//         strict schema, authorUid == request.auth.uid, server timestamp, and empty
+//         likes; update is restricted to toggling the caller's own UID in `likes`
+//         with full re-validation; delete requires authorUid == request.auth.uid.
+//
+// Fields (strict hasOnly + hasAll on create and update; `meta` optional):
+//   - authorUid: string (required, immutable, 1..128 chars, must equal request.auth.uid on create)
+//   - authorName: string (required, immutable, 1..48 chars)
+//   - type: string (required, immutable, 'post' | 'workout' | 'exercise' | 'weight' | 'calories')
+//   - title: string (required, immutable, 0..100 chars)
+//   - body: string (required, immutable, 1..1200 chars)
+//   - meta: map (optional, immutable, <= 16 keys; supports structured workout/exercise data
+//           such as `days` list <= 31 items, `e1rmSeries` list <= 500 items, strings/numbers)
+//   - likes: list<string> (required, [] on create, <= 500 entries; update restricted to self-toggle)
+//   - createdAt: timestamp (required, immutable, must equal request.time on create)
+//   - createdAtMs: number (required, immutable, > 0)
+//
+// Collection: socialMessages
+// Document ID: {msgId} (auto-generated or client-generated message ID)
+// Access: Restricted exclusively to Admin users (requires the `admin: true`
+//         Firebase Auth custom claim with a verified email) during Social Beta.
+//         Read, create, and delete require isAdmin(); updates
+//         are permanently disabled (direct messages are immutable). Delete also
+//         requires senderUid == request.auth.uid.
+//         NOTE: Contains email PII (senderEmail, recipientEmail); before opening
+//         beyond Admin, restrict reads strictly to sender/recipient with verified email.
+//
+// Fields (strict hasOnly + hasAll on create; `meta` optional):
+//   - senderUid: string (required, 1..128 chars, must equal request.auth.uid on create)
+//   - senderName: string (required, 1..48 chars)
+//   - senderEmail: string (required, valid email, 1..120 chars)
+//   - recipientEmail: string (required, valid email, 1..120 chars)
+//   - type: string (required, 'message' | 'workout' | 'exercise')
+//   - title: string (required, 0..100 chars)
+//   - body: string (required, 1..1200 chars)
+//   - meta: map (optional, <= 16 keys; supports shared workout `days` or exercise `e1rmSeries` & notes)
+//   - createdAt: timestamp (required, must equal request.time on create)
+//   - createdAtMs: number (required, > 0)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user has the admin custom claim and a verified email
+    function isAdmin() {
+      return isAuthenticated() &&
+        request.auth.token.email_verified == true &&
+        request.auth.token.admin == true;
+    }
+
+    // Check if the authenticated user owns the document path
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check if the authenticated user matches the existing document's uid
+    function isDocOwner() {
+      return isAuthenticated() && ('uid' in resource.data) && request.auth.uid == resource.data.uid;
+    }
+
+    // Verify uid has not been spoofed on create
+    function uidUnchanged() {
+      return ('uid' in request.resource.data) &&
+        request.resource.data.uid == request.auth.uid;
+    }
+
+    // Ensure uid cannot be modified on update
+    function uidNotModified() {
+      return ('uid' in resource.data) &&
+        ('uid' in request.resource.data) &&
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    // Validate a map contains ONLY the allowed fields
+    function hasOnlyAllowedFields(data, fields) {
+      return data is map && data.keys().hasOnly(fields);
+    }
+
+    // Validate a map contains ALL required fields
+    function hasRequiredFields(data, fields) {
+      return data is map && data.keys().hasAll(fields);
+    }
+
+    // Ensure specified fields did not change on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate string type and bounded length
+    function isValidString(val, minLen, maxLen) {
+      return val is string &&
+        val.size() >= minLen &&
+        val.size() <= maxLen;
+    }
+
+    // Validate YYYY-MM-DD date string format
+    function isValidIsoDate(val) {
+      return val is string &&
+        val.matches('^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$');
+    }
+
+    // Validate email address format
+    function isValidEmail(val) {
+      return val is string &&
+        val.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$');
+    }
+
+    // Validate list type and max length
+    function isValidList(val, maxSize) {
+      return val is list && val.size() <= maxSize;
+    }
+
+    // Validate map type and max key count
+    function isValidMapSize(val, maxKeys) {
+      return val is map && val.keys().size() <= maxKeys;
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ===============================================================
+
+    function isValidCalorieProfile(cp) {
+      return cp is map &&
+        cp.keys().hasOnly([
+          'unit',
+          'sex',
+          'age',
+          'weight',
+          'height',
+          'activity',
+          'goalDelta',
+          'proteinPct',
+          'carbsPct',
+          'locked',
+          'customTarget',
+          'bmrConfigured'
+        ]) &&
+        cp.keys().hasAll([
+          'unit',
+          'sex',
+          'age',
+          'weight',
+          'height',
+          'activity',
+          'goalDelta',
+          'proteinPct',
+          'carbsPct',
+          'locked'
+        ]) &&
+        cp.unit in ['metric', 'imperial'] &&
+        cp.sex in ['male', 'female'] &&
+        cp.age is number && cp.age >= 13 && cp.age <= 100 &&
+        cp.weight is number && cp.weight > 0 && cp.weight <= 2000 &&
+        cp.height is number && cp.height > 0 && cp.height <= 400 &&
+        cp.activity is number && cp.activity >= 1 && cp.activity <= 2.5 &&
+        cp.goalDelta is number && cp.goalDelta >= -5000 && cp.goalDelta <= 5000 &&
+        cp.proteinPct is number && cp.proteinPct >= 10 && cp.proteinPct <= 80 &&
+        cp.carbsPct is number && cp.carbsPct >= 10 && cp.carbsPct <= 80 &&
+        (cp.proteinPct + cp.carbsPct) <= 100 &&
+        cp.locked is bool &&
+        (!('customTarget' in cp) || cp.customTarget == null ||
+          (cp.customTarget is number && cp.customTarget >= 800 && cp.customTarget <= 10000)) &&
+        (!('bmrConfigured' in cp) || cp.bmrConfigured is bool);
+    }
+
+    function isValidState(s) {
+      return s is map &&
+        s.keys().size() <= 40 &&
+        s.keys().hasOnly([
+          'theme',
+          'activeTab',
+          'accentColor',
+          'bgColor',
+          'autoSkipMissed',
+          'calendarView',
+          'unit',
+          'weekStartsOn',
+          'repeatMode',
+          'splitName',
+          'restTimerEnabled',
+          'restTimerSeconds',
+          'startDate',
+          'split',
+          'customPresets',
+          'customExercises',
+          'archivedDays',
+          'entries',
+          'exerciseExpectations',
+          'calorieProfile',
+          'foodLogs',
+          'foodLibraryOverrides',
+          'customFoods',
+          'weightLogs',
+          'startingWeight',
+          'goalWeight',
+          'weightStartDate',
+          'onboardingCompleted',
+          'tutorialDismissed'
+        ]) &&
+        s.keys().hasAll([
+          'theme',
+          'activeTab',
+          'accentColor',
+          'bgColor',
+          'autoSkipMissed',
+          'calendarView',
+          'unit',
+          'weekStartsOn',
+          'repeatMode',
+          'splitName',
+          'restTimerEnabled',
+          'restTimerSeconds',
+          'startDate',
+          'split',
+          'customPresets',
+          'customExercises',
+          'archivedDays',
+          'entries',
+          'exerciseExpectations',
+          'calorieProfile',
+          'foodLogs',
+          'foodLibraryOverrides',
+          'customFoods',
+          'weightLogs'
+        ]) &&
+        s.theme in ['dark', 'light'] &&
+        s.activeTab in ['calendar', 'split', 'exercises', 'calories', 'weight', 'sets', 'plates', 'ai'] &&
+        s.accentColor in ['sky', 'indigo', 'emerald', 'amber', 'rose', 'violet'] &&
+        s.bgColor in ['midnight', 'oled', 'slate', 'carbon', 'espresso', 'forest'] &&
+        s.autoSkipMissed is bool &&
+        s.calendarView in ['week', 'month'] &&
+        s.unit in ['kg', 'lb'] &&
+        s.weekStartsOn is int && (s.weekStartsOn == 0 || s.weekStartsOn == 1) &&
+        s.repeatMode in ['continuous', 'weekly'] &&
+        isValidString(s.splitName, 1, 36) &&
+        s.restTimerEnabled is bool &&
+        s.restTimerSeconds is int && s.restTimerSeconds >= 10 && s.restTimerSeconds <= 900 &&
+        isValidIsoDate(s.startDate) &&
+        isValidList(s.split, 31) &&
+        isValidList(s.customPresets, 100) &&
+        isValidList(s.customExercises, 500) &&
+        isValidMapSize(s.archivedDays, 3000) &&
+        isValidMapSize(s.entries, 3000) &&
+        isValidMapSize(s.exerciseExpectations, 500) &&
+        isValidCalorieProfile(s.calorieProfile) &&
+        isValidMapSize(s.foodLogs, 3000) &&
+        isValidMapSize(s.foodLibraryOverrides, 1000) &&
+        isValidList(s.customFoods, 500) &&
+        isValidList(s.weightLogs, 3000) &&
+        (!('startingWeight' in s) || s.startingWeight == null ||
+          (s.startingWeight is number && s.startingWeight >= 20 && s.startingWeight <= 2000)) &&
+        (!('goalWeight' in s) || s.goalWeight == null ||
+          (s.goalWeight is number && s.goalWeight >= 20 && s.goalWeight <= 2000)) &&
+        (!('weightStartDate' in s) || s.weightStartDate == null ||
+          isValidIsoDate(s.weightStartDate)) &&
+        (!('onboardingCompleted' in s) || s.onboardingCompleted is bool) &&
+        (!('tutorialDismissed' in s) || s.tutorialDismissed is bool);
+    }
+
+    function isValidUserDoc(data, userId) {
+      return hasOnlyAllowedFields(data, [
+          'schemaVersion',
+          'uid',
+          'clientWriteId',
+          'updatedAt',
+          'state',
+          'onboardingCompleted'
+        ]) &&
+        hasRequiredFields(data, [
+          'schemaVersion',
+          'uid',
+          'clientWriteId',
+          'updatedAt',
+          'state'
+        ]) &&
+        data.schemaVersion is int &&
+        data.schemaVersion == 1 &&
+        data.uid is string &&
+        data.uid == userId &&
+        isValidString(data.clientWriteId, 1, 64) &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time &&
+        (!('onboardingCompleted' in data) || data.onboardingCompleted is bool) &&
+        isValidState(data.state);
+    }
+
+    // Validate optional structured metadata map for social posts and messages
+    // (supports structured workout `days` list, exercise `e1rmSeries` list, strings, numbers, etc.)
+    function isValidSocialMeta(meta) {
+      return isValidMapSize(meta, 16) &&
+        meta.keys().hasOnly([
+          'days', 'workoutKind', 'splitName', 'repeatMode', 'date',
+          'exerciseName', 'group', 'secondary', 'note', 'unit', 'sessionsCount',
+          'totalSets', 'bestE1RM', 'e1rmSeries', 'current', 'goal', 'avgKcal',
+          'target', 'daysCount'
+        ]) &&
+        (!('workoutKind' in meta) || meta.workoutKind in ['day', 'split']) &&
+        (!('repeatMode' in meta) || meta.repeatMode in ['continuous', 'weekly']) &&
+        (!('date' in meta) || isValidIsoDate(meta.date)) &&
+        (!('unit' in meta) || meta.unit in ['kg', 'lb']) &&
+        (!('secondary' in meta) || isValidList(meta.secondary, 4)) &&
+        (!('sessionsCount' in meta) || (meta.sessionsCount is int && meta.sessionsCount >= 0)) &&
+        (!('totalSets' in meta) || (meta.totalSets is int && meta.totalSets >= 0)) &&
+        (!('splitName' in meta) || isValidString(meta.splitName, 0, 80)) &&
+        (!('exerciseName' in meta) || isValidString(meta.exerciseName, 0, 120)) &&
+        (!('group' in meta) || isValidString(meta.group, 0, 64)) &&
+        (!('note' in meta) || isValidString(meta.note, 0, 240)) &&
+        (!('bestE1RM' in meta) || isValidString(meta.bestE1RM, 0, 64)) &&
+        (!('current' in meta) || isValidString(meta.current, 0, 64)) &&
+        (!('goal' in meta) || isValidString(meta.goal, 0, 64)) &&
+        (!('avgKcal' in meta) || isValidString(meta.avgKcal, 0, 64)) &&
+        (!('target' in meta) || isValidString(meta.target, 0, 64)) &&
+        (!('daysCount' in meta) || isValidString(meta.daysCount, 0, 64)) &&
+        (!('days' in meta) || isValidList(meta.days, 31)) &&
+        (!('e1rmSeries' in meta) || isValidList(meta.e1rmSeries, 500));
+    }
+
+    function isValidSocialPost(data) {
+      return hasOnlyAllowedFields(data, [
+          'authorUid',
+          'authorName',
+          'type',
+          'title',
+          'body',
+          'meta',
+          'likes',
+          'createdAt',
+          'createdAtMs'
+        ]) &&
+        hasRequiredFields(data, [
+          'authorUid',
+          'authorName',
+          'type',
+          'title',
+          'body',
+          'likes',
+          'createdAt',
+          'createdAtMs'
+        ]) &&
+        isValidString(data.authorUid, 1, 128) &&
+        isValidString(data.authorName, 1, 48) &&
+        data.type is string &&
+        data.type in ['post', 'workout', 'exercise', 'weight', 'calories'] &&
+        isValidString(data.title, 0, 100) &&
+        isValidString(data.body, 1, 1200) &&
+        (!('meta' in data) || isValidSocialMeta(data.meta)) &&
+        isValidList(data.likes, 500) &&
+        data.createdAt is timestamp &&
+        data.createdAtMs is int &&
+        data.createdAtMs > 0;
+    }
+
+    function isValidSocialMessage(data) {
+      return hasOnlyAllowedFields(data, [
+          'senderUid',
+          'senderName',
+          'senderEmail',
+          'recipientEmail',
+          'type',
+          'title',
+          'body',
+          'meta',
+          'createdAt',
+          'createdAtMs'
+        ]) &&
+        hasRequiredFields(data, [
+          'senderUid',
+          'senderName',
+          'senderEmail',
+          'recipientEmail',
+          'type',
+          'title',
+          'body',
+          'createdAt',
+          'createdAtMs'
+        ]) &&
+        isValidString(data.senderUid, 1, 128) &&
+        isValidString(data.senderName, 1, 48) &&
+        isValidString(data.senderEmail, 1, 120) &&
+        isValidEmail(data.senderEmail) &&
+        isValidString(data.recipientEmail, 1, 120) &&
+        isValidEmail(data.recipientEmail) &&
+        data.type is string &&
+        data.type in ['message', 'workout', 'exercise'] &&
+        isValidString(data.title, 0, 100) &&
+        isValidString(data.body, 1, 1200) &&
+        (!('meta' in data) || isValidSocialMeta(data.meta)) &&
+        data.createdAt is timestamp &&
+        data.createdAtMs is int &&
+        data.createdAtMs > 0;
+    }
+
+    // Verify that `likes` only added or removed request.auth.uid (no other elements altered)
+    function isValidLikeToggle(beforeLikes, afterLikes) {
+      let uid = request.auth.uid;
+      return beforeLikes is list &&
+        afterLikes is list &&
+        afterLikes.size() <= 500 &&
+        (
+          (
+            !(uid in beforeLikes) &&
+            (uid in afterLikes) &&
+            afterLikes.size() == beforeLikes.size() + 1 &&
+            afterLikes.toSet().difference(beforeLikes.toSet()) == [uid].toSet() &&
+            beforeLikes.toSet().difference(afterLikes.toSet()).size() == 0
+          ) ||
+          (
+            (uid in beforeLikes) &&
+            !(uid in afterLikes) &&
+            afterLikes.size() == beforeLikes.size() - 1 &&
+            beforeLikes.toSet().difference(afterLikes.toSet()) == [uid].toSet() &&
+            afterLikes.toSet().difference(beforeLikes.toSet()).size() == 0
+          )
+        );
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /users/{userId} {
+      // Single-document read restricted strictly to the authenticated owner
+      allow get: if isOwner(userId);
+
+      // Explicitly block collection queries / account enumeration
+      allow list: if false;
+
+      // Owner-only creation with strict schema, type, size, and server timestamp checks
+      allow create: if isOwner(userId) &&
+        uidUnchanged() &&
+        isValidUserDoc(request.resource.data, userId);
+
+      // Owner-only update with full re-validation and immutable uid protection
+      allow update: if isOwner(userId) &&
+        isDocOwner() &&
+        uidNotModified() &&
+        areImmutableFieldsUnchanged(['uid']) &&
+        isValidUserDoc(request.resource.data, userId);
+
+      // Owner-only deletion of their own profile/state document
+      allow delete: if isOwner(userId) && isDocOwner();
+    }
+
+    // Each size is optional. A missing field uses the catalog default.
+    function validPlate(plates, size) {
+      let item = plates.get(size, {});
+      return item is map &&
+        item.keys().hasOnly(['enabled', 'color']) &&
+        item.get('enabled', true) is bool &&
+        item.get('color', '#000000') is string &&
+        item.get('color', '#000000').matches('^#[0-9a-fA-F]{6}$');
+    }
+
+    function validPlatePreferences(data) {
+      let kg = data.get('kg', {});
+      let lb = data.get('lb', {});
+      return data.keys().hasOnly(['kg', 'lb']) &&
+        kg is map && lb is map &&
+        kg.keys().hasOnly(['25', '20', '15', '10', '5', '2.5', '1.25']) &&
+        lb.keys().hasOnly(['45', '35', '25', '10', '5', '2.5']) &&
+        validPlate(kg, '25') && validPlate(kg, '20') && validPlate(kg, '15') &&
+        validPlate(kg, '10') && validPlate(kg, '5') && validPlate(kg, '2.5') &&
+        validPlate(kg, '1.25') && validPlate(lb, '45') && validPlate(lb, '35') &&
+        validPlate(lb, '25') && validPlate(lb, '10') && validPlate(lb, '5') &&
+        validPlate(lb, '2.5');
+    }
+
+    // Custom sizes use thousandths of the selected unit in the document ID.
+    match /users/{userId}/customPlates/{size} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId) &&
+        size.matches('^(kg|lb)_([1-9][0-9]{0,4}|[1-4][0-9]{5}|500000)$') &&
+        request.resource.data.keys().hasOnly(['enabled', 'color', 'count']) &&
+        request.resource.data.enabled is bool &&
+        request.resource.data.color is string &&
+        request.resource.data.color.matches('^#[0-9a-fA-F]{6}$') &&
+        (request.resource.data.get('count', null) == null ||
+          request.resource.data.count in [0, 2, 4, 6, 8, 10, 12]);
+    }
+
+    match /users/{userId}/preferences/plates {
+      allow get, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId) && validPlatePreferences(request.resource.data);
+    }
+
+    match /socialPosts/{postId} {
+      // Exclusively readable and queryable by the single Admin user
+      allow read: if isAdmin();
+
+      // Exclusively creatable by the Admin user with strict schema,
+      // matching authorUid, empty likes list, and server-verified creation timestamp
+      allow create: if isAdmin() &&
+        isValidSocialPost(request.resource.data) &&
+        request.resource.data.authorUid == request.auth.uid &&
+        request.resource.data.likes.size() == 0 &&
+        request.resource.data.createdAt == request.time;
+
+      // Exclusively updatable by the Admin user to toggle their own UID in `likes`;
+      // all other fields remain immutable and the resulting doc must pass full validation
+      allow update: if isAdmin() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes']) &&
+        areImmutableFieldsUnchanged([
+          'authorUid',
+          'authorName',
+          'type',
+          'title',
+          'body',
+          'meta',
+          'createdAt',
+          'createdAtMs'
+        ]) &&
+        isValidLikeToggle(resource.data.likes, request.resource.data.likes) &&
+        isValidSocialPost(request.resource.data);
+
+      // Exclusively deletable by the Admin user who authored the post
+      allow delete: if isAdmin() &&
+        ('authorUid' in resource.data) &&
+        resource.data.authorUid == request.auth.uid;
+    }
+
+    match /socialMessages/{msgId} {
+      // Exclusively readable and queryable by the single Admin user during Social Beta
+      allow read: if isAdmin();
+
+      // Exclusively creatable by the Admin user with strict schema,
+      // matching senderUid, and server-verified creation timestamp
+      allow create: if isAdmin() &&
+        isValidSocialMessage(request.resource.data) &&
+        request.resource.data.senderUid == request.auth.uid &&
+        request.resource.data.senderEmail == request.auth.token.email.lower() &&
+        request.resource.data.createdAt == request.time;
+
+      // Direct messages are immutable
+      allow update: if false;
+
+      // Exclusively deletable by the Admin user who sent the message
+      allow delete: if isAdmin() &&
+        ('senderUid' in resource.data) &&
+        resource.data.senderUid == request.auth.uid;
+    }
+
+    // Default deny all unmatched paths and subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "plift-desktop",
+  "version": "1.1.0",
+  "description": "P-lift workout and nutrition tracker",
+  "main": "main.cjs",
+  "scripts": {
+    "postinstall": "node node_modules/electron/install.js",
+    "start": "electron .",
+    "build": "electron-builder --win nsis --x64",
+    "pack": "electron-builder --win --dir --x64",
+    "test": "node --check main.cjs && cd .. && node checks/logic.cjs && node checks/web.cjs && node checks/web.cjs --fixture",
+    "test:desktop": "cd .. && node checks/desktop.cjs && node checks/release.cjs",
+    "test:firebase": "cd .. && node checks/rules.cjs && node checks/web.cjs --emulator"
+  },
+  "keywords": [],
+  "author": "P-lift",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "electron": "45.8.2",
+    "electron-builder": "^26.18.0",
+    "firebase": "^13.5.1",
+    "playwright": "^1.66.1"
+  },
+  "productName": "P-lift",
+  "private": true,
+  "build": {
+    "appId": "com.plift.desktop",
+    "electronDist": "node_modules/electron/dist",
+    "files": [
+      "main.cjs",
+      "icon.ico"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "compression": "normal"
+  },
+  "overrides": {
+    "minimatch@>=7": "11.0.30",
+    "semver@7": "7.8.6",
+    "tar@7": "8.2.3"
+  }
+}
