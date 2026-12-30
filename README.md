@@ -13,6 +13,10 @@ Track workouts, meals and weight across devices. Sign in with the same P-lift ac
 
 The Windows installer is unsigned, so Windows may display an unknown publisher warning. The Android APK is signed. Both apps open the hosted sign-in screen and need an internet connection on first launch.
 
+## About me
+
+I'm a second-year Computer and Communications Engineering student, and P-lift is my first open-source project on GitHub. I used AI extensively while building it. I estimate that AI helped me write about 90% of the code.
+
 ## Source
 
 This snapshot includes the web app, [Windows client](windows-app/README.md), [Android client](android-app/) and Firestore rules. For a separate deployment, use your own Firebase project and update the hosted URLs in both clients. Keep signing keys and service credentials outside the repository.
